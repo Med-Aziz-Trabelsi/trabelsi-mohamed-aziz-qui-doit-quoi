@@ -2,6 +2,7 @@
 
 ## Phase 1 — Mise en place
 
+- **Nommage :** respecter les conventions standard des frameworks, outils et types de fichiers. Employer le français ASCII pour les noms métier définis par le projet; conserver les noms techniques et les préfixes Git conventionnels, notamment `feature/`.
 - **Dépôt de travail :** conserver le dépôt courant comme source de vérité. Toute migration future devra être décidée explicitement et préserver l'historique Git.
 - **Angular :** utiliser Angular CLI 21.2.24, compatible avec la version minimale Node.js 20.19 déclarée dans `frontend/package.json`. Les versions exactes des dépendances sont verrouillées dans `package-lock.json`.
 - **Tests Angular :** conserver le moteur Vitest généré par la version du CLI choisie.

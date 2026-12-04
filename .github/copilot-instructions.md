@@ -6,7 +6,8 @@
 - Angular : composants standalone, TypeScript strict, signaux, injection avec `inject()`, routage paresseux, formulaires reactifs et SCSS.
 - Backend : Spring Boot 3.x, Java 21, Maven, REST/JSON, DTO et validation.
 - Utiliser `BigDecimal` côté Java; ne jamais représenter une somme d'argent par `double`.
-- Préférer les noms français ASCII pour le code, les commentaires et les routes maîtrisés par le projet. Conserver les noms imposés par les frameworks et protocoles.
+- Suivre les conventions standard des langages et outils pour les branches, fichiers techniques et API de framework. Préférer des noms français ASCII pour les concepts métier et la logique que le projet définit.
+- Garder inchangés les noms techniques standard (`pom.xml`, `application.properties`, `package.json`, API de framework, champs de protocole et variables d'environnement).
 - Rédiger en français tous les textes visibles, messages, documents et descriptions Swagger.
 - Garder la logique métier et les appels HTTP dans les services, pas dans les composants.
 - Ne jamais exposer les entités JPA depuis les contrôleurs.
@@ -16,6 +17,6 @@
 - Ajouter des tests ciblant le comportement modifié; ne jamais supprimer ou affaiblir un test pour le faire passer.
 - Exécuter les vérifications pertinentes et distinguer clairement les tests réussis, échoués ou bloqués.
 - Mettre à jour `docs/avancement.md`, `docs/decisions.md` et `docs/questions-soutenance.md` à la fin de chaque phase.
-- Travailler sur une branche de fonctionnalité; proposer des messages de commit en français avec un préfixe Conventional Commits.
+- Utiliser le préfixe de branche conventionnel `feature/` avec une description française ASCII lorsque cela convient (ex. `feature/calcul-soldes`); proposer des messages de commit en français avec un préfixe Conventional Commits.
 - Ne jamais pousser, créer une Issue ou modifier un élément GitHub distant sans autorisation explicite.
 - Ne pas ajouter de fonctionnalité hors du cahier des charges sans demande.

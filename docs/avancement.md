@@ -2,15 +2,15 @@
 
 ## Terminé
 
-- Dépôt existant conservé et branche `fonctionnalite/mise-en-place` créée.
+- Dépôt existant conservé et branche `feature/mise-en-place` créée.
 - Squelettes Angular et Spring Boot créés.
 - Conventions, modèle de Pull Request et modèle d'Issue ajoutés.
 - Variables d'environnement d'exemple et règles Git ignore ajoutées.
 - README, instructions du depot et documents de suivi initialises.
 - Vérifications réussies : `npm run build`, `npm test` et `.\mvnw.cmd test` depuis `backend/`.
-- Backend de base implémenté sur `fonctionnalite/backend-base` : entités, dépôts, DTO validés, services, endpoints CRUD et gestion centralisée des erreurs.
+- Backend de base implémenté sur `feature/backend-base` : entités, dépôts, DTO validés, services, endpoints CRUD et gestion centralisée des erreurs.
 - Données de démonstration ajoutées et règles d'appartenance/cascade couvertes par des tests d'intégration.
-- Vérification réussie : `.\mvnw.cmd test` depuis `backend/` (6 tests).
+- Vérification réussie : `.\mvnw.cmd clean test` depuis `backend/` (7 tests).
 
 ## En cours
 
