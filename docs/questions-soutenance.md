@@ -197,3 +197,25 @@
 6. **Comment les identifiants d'administration et le secret JWT sont-ils protégés ?**
 
    Ils sont fournis au backend par des variables d'environnement et ne sont pas inscrits dans le dépôt. `.env.example` ne contient que des valeurs fictives, tandis que le fichier `.env` local est ignoré par Git.
+
+## Phase 10 — Finitions
+
+1. **Pourquoi conserver le rapport et le plan de présentation en Markdown avant leur export ?**
+
+   Le format Markdown facilite la relecture, les corrections et le suivi des sources avant de produire les versions finales.
+
+2. **Comment la démonstration montre-t-elle que le calcul monétaire est exact ?**
+
+   Une dépense de 10,00 € répartie entre trois participants produit des parts de 3,34 €, 3,33 € et 3,33 €. L'allocation des centimes restants est déterministe et la somme des soldes est nulle.
+
+3. **Que vérifie le lancement Docker depuis un clone propre ?**
+
+   Il confirme que les images se construisent, que PostgreSQL et l'API deviennent sains, que le frontend répond et que Swagger expose les routes attendues.
+
+4. **Pourquoi la capture Swagger et le scénario de démonstration font-ils partie des livrables ?**
+
+   La capture illustre le contrat OpenAPI et le scénario rend la présentation reproductible, de la création d'un groupe à l'explication des soldes.
+
+5. **Comment les outils d'assistance et les sources sont-ils présentés ?**
+
+   Le README et le rapport citent la documentation officielle consultée et déclarent l'utilisation de GitHub Copilot; le code et les choix doivent être expliqués pendant la soutenance.
