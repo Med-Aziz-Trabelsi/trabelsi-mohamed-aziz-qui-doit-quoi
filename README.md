@@ -60,3 +60,13 @@ Set-Location backend
 ```
 
 Le backend nécessite PostgreSQL pour fonctionner. L'environnement local Docker et la commande de démarrage complète seront documentés après la phase de conteneurisation.
+
+## API disponible
+
+- `GET`, `POST`, `PUT` et `DELETE /api/groupes`
+- `GET`, `POST`, `PUT` et `DELETE /api/membres` (filtre facultatif `groupeId`)
+- `GET`, `POST`, `PUT` et `DELETE /api/depenses` (filtre facultatif `groupeId`)
+
+Les ressources sont échangées sous forme de DTO JSON. Une dépense vérifie que son payeur et ses participants appartiennent au groupe choisi. Un membre associé à une dépense ne peut pas être supprimé ni déplacé vers un autre groupe.
+
+Une base vide est initialisée avec un groupe et des données de démonstration. La documentation Swagger sera ajoutée dans la phase dédiée.

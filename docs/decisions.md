@@ -9,3 +9,14 @@
 - **Maven :** inclure le Maven Wrapper afin que le projet ne dépende pas d'une installation Maven globale.
 - **Tests backend de démarrage :** utiliser H2 uniquement pour le profil de test; PostgreSQL reste la base de données d'exécution.
 - **Audit npm :** ne pas appliquer `npm audit fix --force`, car la solution proposée rétrograde Angular CLI en version 18.2.21. Les vulnérabilités restantes concernent les outils de développement; l'audit des dépendances de production est propre. Réévaluer le correctif lors d'une mise à jour compatible du CLI et de Node.js.
+
+## Phase 2 — Backend de base
+
+- **Entités et API :** exposer `Groupe`, `Membre` et `Depense` via des DTO dédiés; les entités JPA ne sortent pas des services.
+- **Suppression d'un groupe :** utiliser les cascades JPA du groupe vers ses membres et dépenses; une dépense référence ses membres sans cascade de suppression.
+- **Suppression ou déplacement d'un membre :** refuser avec HTTP 409 si le membre intervient dans une dépense afin de préserver l'appartenance au groupe.
+- **Validation :** appliquer Bean Validation aux DTO et vérifier dans le service les règles dépendant de plusieurs entités, notamment l'unicité des participants et leur appartenance au groupe.
+- **Données de démonstration :** créer un groupe d'exemple seulement lorsque la base ne contient encore aucun groupe.
+- **Erreurs API :** retourner le format `{horodatage, statut, message, chemin}` et des messages français pour les erreurs métier et de validation.
+- **Tests :** utiliser MockMvc avec H2 pour valider les parcours HTTP, la validation des requêtes, les conflits métier et les suppressions en cascade.
+- **Schéma initial :** laisser Hibernate mettre à jour le schéma PostgreSQL pendant le développement afin que le démarrage crée les tables nécessaires; la gestion des migrations pourra être introduite si le projet l'exige.
