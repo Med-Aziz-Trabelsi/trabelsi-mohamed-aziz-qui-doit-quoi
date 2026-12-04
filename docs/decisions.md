@@ -81,3 +81,5 @@
 - **Frontend :** conserver le jeton uniquement en mémoire, ajouter un intercepteur Bearer, protéger les routes fonctionnelles et proposer connexion/inscription; la déconnexion ou le rechargement efface la session.
 - **Routes publiques :** garder `/api/auth/**`, `/actuator/health`, Swagger UI et OpenAPI accessibles sans authentification.
 - **Tests :** vérifier les parcours d'inscription/connexion, l'élévation de rôle impossible, les réponses 401/409, l'accès ADMIN et l'isolation des groupes entre comptes.
+- **Configuration sensible :** fournir les identifiants initiaux et le secret JWT par variables d'environnement; `.env.example` ne contient que des valeurs fictives et `.env` reste ignoré par Git.
+- **Livraison :** regrouper les phases 6 à 9 dans la PR #11 afin de valider ensemble le frontend et l'authentification intégrée; fusionner cette PR en squash dans `main`.

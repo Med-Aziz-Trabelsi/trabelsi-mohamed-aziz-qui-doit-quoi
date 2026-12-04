@@ -193,3 +193,7 @@
 5. **Pourquoi le jeton Angular n'est-il pas stocké dans le navigateur ?**
 
    Le conserver seulement en mémoire évite qu'il survive dans le stockage local; la contrepartie est qu'un rechargement de page ferme la session.
+
+6. **Comment les identifiants d'administration et le secret JWT sont-ils protégés ?**
+
+   Ils sont fournis au backend par des variables d'environnement et ne sont pas inscrits dans le dépôt. `.env.example` ne contient que des valeurs fictives, tandis que le fichier `.env` local est ignoré par Git.
