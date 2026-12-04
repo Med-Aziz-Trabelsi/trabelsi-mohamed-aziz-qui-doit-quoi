@@ -2,7 +2,9 @@ package com.trabelsi.quidoitquoi.controleur;
 
 import com.trabelsi.quidoitquoi.dto.GroupeReponse;
 import com.trabelsi.quidoitquoi.dto.GroupeRequete;
+import com.trabelsi.quidoitquoi.dto.SoldeReponse;
 import com.trabelsi.quidoitquoi.service.GroupeService;
+import com.trabelsi.quidoitquoi.service.SoldeService;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
@@ -22,9 +24,11 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 public class GroupeControleur {
 
     private final GroupeService groupeService;
+    private final SoldeService soldeService;
 
-    public GroupeControleur(GroupeService groupeService) {
+    public GroupeControleur(GroupeService groupeService, SoldeService soldeService) {
         this.groupeService = groupeService;
+        this.soldeService = soldeService;
     }
 
     @GetMapping
@@ -35,6 +39,11 @@ public class GroupeControleur {
     @GetMapping("/{id}")
     public GroupeReponse obtenir(@PathVariable Long id) {
         return groupeService.obtenir(id);
+    }
+
+    @GetMapping("/{id}/soldes")
+    public List<SoldeReponse> calculerSoldes(@PathVariable Long id) {
+        return soldeService.calculerSoldes(id);
     }
 
     @PostMapping

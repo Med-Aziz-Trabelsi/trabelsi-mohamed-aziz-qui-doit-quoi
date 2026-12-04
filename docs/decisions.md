@@ -21,3 +21,10 @@
 - **Erreurs API :** retourner le format `{horodatage, statut, message, chemin}` et des messages français pour les erreurs métier et de validation.
 - **Tests :** utiliser MockMvc avec H2 pour valider les parcours HTTP, la validation des requêtes, les conflits métier et les suppressions en cascade.
 - **Schéma initial :** laisser Hibernate mettre à jour le schéma PostgreSQL pendant le développement afin que le démarrage crée les tables nécessaires; la gestion des migrations pourra être introduite si le projet l'exige.
+
+## Phase 3 — Calcul des soldes
+
+- **Précision monétaire :** convertir les montants validés en centimes entiers pour les répartitions; reconvertir en `BigDecimal` à l'échelle 2 pour les réponses.
+- **Centimes restants :** trier les participants par identifiant croissant et attribuer un centime supplémentaire aux premiers jusqu'à épuisement du reste.
+- **Solde :** calculer pour chaque membre le total payé moins les parts dues; chaque dépense répartie exactement conserve une somme de soldes nulle.
+- **API :** exposer les soldes avec `GET /api/groupes/{id}/soldes` et un DTO dédié.
