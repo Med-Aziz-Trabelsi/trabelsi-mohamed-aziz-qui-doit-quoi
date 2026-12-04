@@ -12,6 +12,9 @@
 - Garder la logique métier et les appels HTTP dans les services, pas dans les composants.
 - Ne jamais exposer les entités JPA depuis les contrôleurs.
 - Ne pas ajouter de secret; `.env` est local et `.env.example` ne contient que des valeurs fictives.
+- Ne jamais inclure dans les fichiers suivis ou les contenus GitHub des échanges privés, informations de compte, détails personnels, chemins locaux, état d'authentification, jetons ou observations propres au poste.
+- Garder les notes locales hors du dépôt ou dans des fichiers ignorés. Les commentaires et documents du projet gardent un ton professionnel et neutre, sans s'adresser directement à l'opérateur ni décrire un service d'assistance.
+- Limiter les Issues et Pull Requests aux informations utiles au projet; ne renseigner un responsable que lorsque le suivi de projet l'exige.
 - Respecter les phases du projet; ne pas commencer la suivante avant validation de la précédente.
 - Avant chaque phase, présenter un plan court et obtenir sa validation avant de commencer.
 - Ajouter des tests ciblant le comportement modifié; ne jamais supprimer ou affaiblir un test pour le faire passer.

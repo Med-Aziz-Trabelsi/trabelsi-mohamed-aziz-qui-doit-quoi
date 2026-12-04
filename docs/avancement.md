@@ -22,7 +22,6 @@
 
 ## Points a suivre
 
-- Le tableau de suivi et les Issues GitHub restent à initialiser selon l'organisation retenue pour le projet.
+- Le tableau GitHub Project est configuré; les phases 1 et 2 sont suivies par des Issues et Pull Requests dédiées.
 - La vérification Docker Compose est prévue après la mise en place de la conteneurisation.
 - `npm audit` signale des vulnérabilités dans l'outillage de développement Angular; `npm audit --omit=dev` ne signale aucune vulnérabilité de production. Une mise à jour forcée rétrograderait Angular vers une version majeure incompatible; elle n'a donc pas été appliquée.
-- Les tests backend ont été compilés pour Java 21 et exécutés avec le JDK 23 disponible; une vérification complémentaire sous JDK 21 reste souhaitable.
