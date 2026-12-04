@@ -25,6 +25,7 @@ docs/       Décisions, avancement et suivi GitHub
 ## Prérequis
 
 - Node.js compatible avec Angular 21 (voir `frontend/package.json`).
+- JDK 21 pour exécuter les tests backend hors Docker; le Maven Wrapper est fourni.
 - Docker Engine et Docker Compose v2.
 
 ## Vérifications du socle
@@ -63,7 +64,7 @@ Set-Location backend
 Depuis la racine du dépôt, créer le fichier local d'environnement à partir du modèle :
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Les valeurs du modèle sont fictives. Modifier les identifiants dans `.env` pour l'environnement local; ce fichier est ignoré par Git.
@@ -78,7 +79,7 @@ docker compose ps
 Accès locaux :
 
 - Application Angular : `http://localhost:4200`
-- API REST : `http://localhost:5000/api`
+- API REST : `http://localhost:5000/api/groupes` (et autres ressources sous `/api`)
 - Swagger UI : `http://localhost:5000/swagger`
 - Santé du backend : `http://localhost:5000/actuator/health`
 
