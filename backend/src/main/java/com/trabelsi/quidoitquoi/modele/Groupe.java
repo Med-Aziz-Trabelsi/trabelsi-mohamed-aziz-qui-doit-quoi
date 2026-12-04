@@ -7,6 +7,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
@@ -33,6 +36,10 @@ public class Groupe {
     @Column(nullable = false, updatable = false)
     private LocalDateTime dateCreation;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "proprietaire_id")
+    private Utilisateur proprietaire;
+
     @OneToMany(mappedBy = "groupe", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Membre> membres = new ArrayList<>();
 
@@ -46,6 +53,11 @@ public class Groupe {
         this.nom = nom;
         this.description = description;
         this.devise = devise;
+    }
+
+    public Groupe(String nom, String description, String devise, Utilisateur proprietaire) {
+        this(nom, description, devise);
+        this.proprietaire = proprietaire;
     }
 
     @PrePersist
@@ -85,6 +97,14 @@ public class Groupe {
 
     public LocalDateTime getDateCreation() {
         return dateCreation;
+    }
+
+    public Utilisateur getProprietaire() {
+        return proprietaire;
+    }
+
+    public void setProprietaire(Utilisateur proprietaire) {
+        this.proprietaire = proprietaire;
     }
 
     public List<Membre> getMembres() {

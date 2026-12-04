@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.time.OffsetDateTime;
 import java.util.stream.Collectors;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -15,6 +16,18 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 
 @RestControllerAdvice
 public class GestionnaireErreursGlobal {
+
+    @ExceptionHandler(IdentifiantsInvalidesException.class)
+    public ResponseEntity<ErreurReponse> traiterIdentifiantsInvalides(
+            IdentifiantsInvalidesException exception, HttpServletRequest requete) {
+        return construireReponse(HttpStatus.UNAUTHORIZED, exception.getMessage(), requete);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErreurReponse> traiterAccesRefuse(
+            AccessDeniedException exception, HttpServletRequest requete) {
+        return construireReponse(HttpStatus.FORBIDDEN, exception.getMessage(), requete);
+    }
 
     @ExceptionHandler(RessourceIntrouvableException.class)
     public ResponseEntity<ErreurReponse> traiterIntrouvable(

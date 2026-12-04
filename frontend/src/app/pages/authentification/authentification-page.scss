@@ -1,0 +1,103 @@
+.authentification {
+  width: min(100%, 440px);
+  margin: 56px auto;
+  padding: 36px;
+  border: 1px solid #e1e5df;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(32 35 31 / 6%);
+}
+
+.surtitre {
+  margin: 0 0 8px;
+  color: #155c39;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.description {
+  margin: 12px 0 28px;
+  color: #657067;
+  line-height: 1.55;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+input {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #cbd4cc;
+  border-radius: 9px;
+  font: inherit;
+}
+
+input:focus {
+  border-color: #155c39;
+  outline: 3px solid rgb(21 92 57 / 14%);
+}
+
+.bouton {
+  min-height: 46px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #155c39;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.bouton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.alerte,
+.erreur-champ {
+  color: #a52c26;
+}
+
+.alerte {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff0ef;
+}
+
+.erreur-champ {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.lien-alternatif {
+  margin: 24px 0 0;
+  color: #657067;
+  text-align: center;
+}
+
+.lien-alternatif a {
+  color: #155c39;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .authentification {
+    margin: 20px auto;
+    padding: 26px 22px;
+  }
+}

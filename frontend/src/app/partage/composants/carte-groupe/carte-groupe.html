@@ -1,0 +1,15 @@
+<article class="carte">
+  <div class="carte__contenu">
+    <h2><a [routerLink]="['/groupes', groupe.id]">{{ groupe.nom }}</a></h2>
+    <p>{{ groupe.description || 'Aucune description.' }}</p>
+    <span class="devise">{{ groupe.devise }}</span>
+  </div>
+  <div class="carte__actions" aria-label="Actions sur le groupe">
+    <a class="action action--secondaire" [routerLink]="['/groupes', groupe.id, 'modifier']">
+      Modifier
+    </a>
+    <button class="action action--danger" type="button" (click)="supprimer.emit(groupe)">
+      Supprimer
+    </button>
+  </div>
+</article>

@@ -1,0 +1,43 @@
+<section class="page" aria-labelledby="titre-page">
+  <a class="retour" routerLink="/groupes">Retour aux groupes</a>
+  <p class="page__surtitre">Groupe partagé</p>
+  <h1 id="titre-page">{{ groupeId() ? 'Modifier le groupe' : 'Créer un groupe' }}</h1>
+
+  @if (chargement()) {
+    <p class="etat">Chargement du groupe…</p>
+  } @else {
+    <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="soumettre()">
+      <label>
+        Nom du groupe
+        <input formControlName="nom" maxlength="100" autocomplete="off" />
+      </label>
+      @if (formulaire.controls.nom.touched && formulaire.controls.nom.hasError('required')) {
+        <p class="erreur-champ">Le nom du groupe est obligatoire.</p>
+      }
+
+      <label>
+        Description <span class="facultatif">(facultative)</span>
+        <textarea formControlName="description" rows="3" maxlength="500"></textarea>
+      </label>
+
+      <label>
+        Devise
+        <input formControlName="devise" maxlength="3" autocomplete="off" />
+      </label>
+      @if (formulaire.controls.devise.touched && formulaire.controls.devise.invalid) {
+        <p class="erreur-champ">Utilisez un code de devise composé de trois lettres majuscules.</p>
+      }
+
+      @if (erreur()) {
+        <p class="erreur-api" role="alert">{{ erreur() }}</p>
+      }
+
+      <div class="actions">
+        <a class="bouton bouton--secondaire" routerLink="/groupes">Annuler</a>
+        <button class="bouton bouton--principal" type="submit" [disabled]="enregistrement()">
+          {{ enregistrement() ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

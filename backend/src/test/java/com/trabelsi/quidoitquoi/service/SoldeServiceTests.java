@@ -6,11 +6,11 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.trabelsi.quidoitquoi.depot.DepenseDepot;
-import com.trabelsi.quidoitquoi.depot.GroupeDepot;
 import com.trabelsi.quidoitquoi.depot.MembreDepot;
 import com.trabelsi.quidoitquoi.dto.SoldeReponse;
 import com.trabelsi.quidoitquoi.exception.RessourceIntrouvableException;
 import com.trabelsi.quidoitquoi.modele.Depense;
+import com.trabelsi.quidoitquoi.modele.Groupe;
 import com.trabelsi.quidoitquoi.modele.Membre;
 import java.math.BigDecimal;
 import java.util.List;
@@ -19,9 +19,10 @@ import org.junit.jupiter.api.Test;
 class SoldeServiceTests {
 
     private final DepenseDepot depenseDepot = mock(DepenseDepot.class);
-    private final GroupeDepot groupeDepot = mock(GroupeDepot.class);
     private final MembreDepot membreDepot = mock(MembreDepot.class);
-    private final SoldeService soldeService = new SoldeService(depenseDepot, groupeDepot, membreDepot);
+    private final AccesGroupeService accesGroupeService = mock(AccesGroupeService.class);
+    private final SoldeService soldeService =
+            new SoldeService(depenseDepot, membreDepot, accesGroupeService);
 
     @Test
     void repartitLesCentimesRestantsSelonLesIdentifiantsEtEquilibreLesSoldes() {
@@ -32,7 +33,7 @@ class SoldeServiceTests {
         Membre participantQuatre = membre(4L, "Sam");
         Depense depense = mock(Depense.class);
 
-        when(groupeDepot.existsById(groupeId)).thenReturn(true);
+        when(accesGroupeService.trouverGroupeAccessible(groupeId)).thenReturn(mock(Groupe.class));
         when(membreDepot.findByGroupe_IdOrderByIdAsc(groupeId))
                 .thenReturn(List.of(payeur, participantDeux, participantTrois, participantQuatre));
         when(depenseDepot.findByGroupe_IdOrderByDateDescIdDesc(groupeId)).thenReturn(List.of(depense));
@@ -58,7 +59,7 @@ class SoldeServiceTests {
         Membre premierMembre = membre(5L, "Lina");
         Membre secondMembre = membre(6L, "Yanis");
 
-        when(groupeDepot.existsById(groupeId)).thenReturn(true);
+        when(accesGroupeService.trouverGroupeAccessible(groupeId)).thenReturn(mock(Groupe.class));
         when(membreDepot.findByGroupe_IdOrderByIdAsc(groupeId))
                 .thenReturn(List.of(premierMembre, secondMembre));
         when(depenseDepot.findByGroupe_IdOrderByDateDescIdDesc(groupeId)).thenReturn(List.of());
@@ -71,7 +72,8 @@ class SoldeServiceTests {
 
     @Test
     void refuseUnGroupeInexistant() {
-        when(groupeDepot.existsById(99L)).thenReturn(false);
+        when(accesGroupeService.trouverGroupeAccessible(99L))
+                .thenThrow(new RessourceIntrouvableException("Le groupe demandé n'existe pas."));
 
         assertThrows(RessourceIntrouvableException.class, () -> soldeService.calculerSoldes(99L));
     }

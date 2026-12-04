@@ -1,0 +1,73 @@
+<section class="authentification" aria-labelledby="titre-authentification">
+  <p class="surtitre">Qui Doit Quoi</p>
+  <h1 id="titre-authentification">
+    {{ inscription() ? 'Créer un compte' : 'Connexion' }}
+  </h1>
+  <p class="description">
+    {{
+      inscription()
+        ? 'Créez un compte pour organiser vos groupes et partager les dépenses.'
+        : 'Connectez-vous pour retrouver vos groupes et leurs dépenses.'
+    }}
+  </p>
+
+  @if (erreur()) {
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+  }
+
+  <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
+    <label for="email">Adresse courriel</label>
+    <input
+      id="email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      maxlength="254"
+      required
+    />
+    @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
+      <p class="erreur-champ">Saisissez une adresse courriel valide.</p>
+    }
+
+    <label for="motDePasse">Mot de passe</label>
+    <input
+      id="motDePasse"
+      type="password"
+      formControlName="motDePasse"
+      [attr.autocomplete]="inscription() ? 'new-password' : 'current-password'"
+      [attr.minlength]="inscription() ? 12 : null"
+      maxlength="64"
+      required
+    />
+    @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
+      <p class="erreur-champ">
+        {{
+          inscription()
+            ? 'Le mot de passe doit comporter au moins 12 caractères.'
+            : 'Saisissez votre mot de passe.'
+        }}
+      </p>
+    }
+
+    <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+      {{
+        envoiEnCours()
+          ? 'Veuillez patienter…'
+          : inscription()
+            ? 'Créer mon compte'
+            : 'Se connecter'
+      }}
+    </button>
+  </form>
+
+  <p class="lien-alternatif">
+    {{
+      inscription()
+        ? 'Vous avez déjà un compte ?'
+        : 'Vous n’avez pas encore de compte ?'
+    }}
+    <a [routerLink]="inscription() ? '/connexion' : '/inscription'">
+      {{ inscription() ? 'Se connecter' : 'Créer un compte' }}
+    </a>
+  </p>
+</section>

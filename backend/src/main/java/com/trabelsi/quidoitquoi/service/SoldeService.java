@@ -1,10 +1,8 @@
 package com.trabelsi.quidoitquoi.service;
 
 import com.trabelsi.quidoitquoi.depot.DepenseDepot;
-import com.trabelsi.quidoitquoi.depot.GroupeDepot;
 import com.trabelsi.quidoitquoi.depot.MembreDepot;
 import com.trabelsi.quidoitquoi.dto.SoldeReponse;
-import com.trabelsi.quidoitquoi.exception.RessourceIntrouvableException;
 import com.trabelsi.quidoitquoi.modele.Depense;
 import com.trabelsi.quidoitquoi.modele.Membre;
 import java.math.BigDecimal;
@@ -20,19 +18,20 @@ import org.springframework.transaction.annotation.Transactional;
 public class SoldeService {
 
     private final DepenseDepot depenseDepot;
-    private final GroupeDepot groupeDepot;
     private final MembreDepot membreDepot;
+    private final AccesGroupeService accesGroupeService;
 
-    public SoldeService(DepenseDepot depenseDepot, GroupeDepot groupeDepot, MembreDepot membreDepot) {
+    public SoldeService(
+            DepenseDepot depenseDepot,
+            MembreDepot membreDepot,
+            AccesGroupeService accesGroupeService) {
         this.depenseDepot = depenseDepot;
-        this.groupeDepot = groupeDepot;
         this.membreDepot = membreDepot;
+        this.accesGroupeService = accesGroupeService;
     }
 
     public List<SoldeReponse> calculerSoldes(Long groupeId) {
-        if (!groupeDepot.existsById(groupeId)) {
-            throw new RessourceIntrouvableException("Le groupe demandé n'existe pas.");
-        }
+        accesGroupeService.trouverGroupeAccessible(groupeId);
 
         List<Membre> membres = membreDepot.findByGroupe_IdOrderByIdAsc(groupeId);
         Map<Long, Long> soldesCentimes = new HashMap<>();

@@ -7,4 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface MembreDepot extends JpaRepository<Membre, Long> {
 
     List<Membre> findByGroupe_IdOrderByIdAsc(Long groupeId);
+
+    List<Membre> findAllByGroupe_IdInOrderByIdAsc(List<Long> groupesIds);
+
+    List<Membre> findByGroupe_Proprietaire_EmailIgnoreCaseOrderByIdAsc(String email);
 }

@@ -1,0 +1,31 @@
+.soldes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.solde {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.solde:last-child {
+  border-bottom: 0;
+}
+
+.solde--positif {
+  color: #17653e;
+}
+
+.solde--negatif {
+  color: #9c302a;
+}
+
+.vide {
+  color: #59615a;
+}
