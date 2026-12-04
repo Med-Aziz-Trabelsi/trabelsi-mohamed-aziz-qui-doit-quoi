@@ -22,17 +22,17 @@
 
 ## En cours
 
-- Phase 5 — conteneurisation Docker : configuration locale réalisée et vérifiée; publication en attente d'autorisation.
+- Phase 5 — conteneurisation Docker : configuration locale réalisée et vérifiée; PR #10 ouverte pour revue.
 - Images multi-étapes pour le backend Java 21 et le frontend Angular servi par Nginx.
 - Services PostgreSQL, backend et frontend configurés dans Docker Compose avec volume de données et contrôles de santé.
 - Vérifications réussies : `docker compose config --quiet`, `docker compose up --build -d`; les trois services démarrent, PostgreSQL et le backend sont sains, et l'application, Swagger ainsi que `GET /api/groupes` via le proxy répondent en HTTP 200.
 
 ## Prochaine etape
 
-- Revue finale de la phase 5 et publication après autorisation explicite; ne pas démarrer la phase suivante avant sa clôture.
+- Attendre la revue et la fusion de la PR #10; ne pas démarrer la phase suivante avant la clôture de la phase 5.
 
 ## Points a suivre
 
 - Le tableau GitHub Project est configuré; les phases 1 à 4 sont suivies par des Issues dédiées.
-- La phase 5 est suivie par l'Issue #9; aucun push ni PR n'a encore été effectué.
+- La phase 5 est suivie par l'Issue #9 et la PR #10.
 - `npm audit` signale des vulnérabilités dans l'outillage de développement Angular; `npm audit --omit=dev` ne signale aucune vulnérabilité de production. Une mise à jour forcée rétrograderait Angular vers une version majeure incompatible; elle n'a donc pas été appliquée.
