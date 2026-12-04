@@ -28,3 +28,10 @@
 - **Centimes restants :** trier les participants par identifiant croissant et attribuer un centime supplémentaire aux premiers jusqu'à épuisement du reste.
 - **Solde :** calculer pour chaque membre le total payé moins les parts dues; chaque dépense répartie exactement conserve une somme de soldes nulle.
 - **API :** exposer les soldes avec `GET /api/groupes/{id}/soldes` et un DTO dédié.
+
+## Phase 4 — Documentation Swagger
+
+- **Bibliothèque OpenAPI :** utiliser springdoc-openapi 2.10.1, la version documentée pour Spring Boot 3.
+- **Accès Swagger UI :** configurer `/swagger`; conserver `/v3/api-docs` pour le document OpenAPI JSON.
+- **Contrat API :** documenter chaque endpoint, paramètre, corps de requête et réponse en français; décrire chaque champ de DTO avec un exemple.
+- **Vérification :** tester la présence des chemins, opérations, réponses et schémas générés ainsi que l'accès à Swagger UI.
