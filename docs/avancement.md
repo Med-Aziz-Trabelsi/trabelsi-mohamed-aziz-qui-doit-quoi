@@ -35,13 +35,13 @@
 
 ## En cours
 
-- Phase 10 — Finitions : brouillons du rapport et de la présentation, scénario de démonstration, capture Swagger et README complétés localement (Issue #12).
+- Phase 10 — Finitions : brouillons du rapport et de la présentation, scénario de démonstration, capture Swagger et README complétés sur `feature/finitions-livrables` (Issue #12).
 - Vérification Docker depuis un clone propre réussie avec redirection temporaire des ports hôtes; vérification de disponibilité sur les ports par défaut à effectuer dans un environnement où ils sont libres.
-- Pull Request de phase 10 en préparation.
+- Pull Request #14 ouverte vers `main`; revue et fusion en attente.
 
 ## Prochaine etape
 
-- Publier la branche de phase 10, ouvrir la Pull Request associée à l'Issue #12 et effectuer le dernier lancement sur les ports par défaut lorsqu'ils seront disponibles.
+- Effectuer le dernier lancement sur les ports par défaut lorsqu'ils seront disponibles, puis traiter la revue de la PR #14.
 
 ## Points a suivre
 
