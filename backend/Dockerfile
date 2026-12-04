@@ -6,7 +6,7 @@ COPY backend/.mvn/ .mvn/
 COPY backend/mvnw backend/pom.xml ./
 RUN chmod +x mvnw
 COPY backend/src/ src/
-RUN ./mvnw -B -DskipTests package
+RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:21-jre-alpine
 

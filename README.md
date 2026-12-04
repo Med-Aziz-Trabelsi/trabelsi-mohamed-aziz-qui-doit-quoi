@@ -72,6 +72,12 @@ Les valeurs du modèle sont fictives. Modifier les identifiants dans `.env` pour
 Construire les images et démarrer PostgreSQL, le backend et le frontend :
 
 ```powershell
+docker compose up --build
+```
+
+Cette commande reste attachée au terminal. Pour démarrer les services en arrière-plan :
+
+```powershell
 docker compose up --build -d
 docker compose ps
 ```
