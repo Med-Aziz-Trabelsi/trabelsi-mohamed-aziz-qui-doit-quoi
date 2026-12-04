@@ -28,26 +28,27 @@
 - Vérifications réussies : `npm test` (19 tests dans 9 fichiers), `npm run build` sans avertissement et vérification manuelle des pages groupes, détails et formulaire de dépense avec le proxy API.
 - Phase 8 — couverture Angular étendue : tests CRUD des services, états de chargement/erreur, validateurs et formulaires, événements des composants, routes paresseuses et affichage des erreurs API.
 - Vérifications réussies : `npm test` (32 tests dans 12 fichiers) et `npm run build`.
+- Phases 6 à 9 fusionnées dans `main` via la PR #11 le 4 décembre 2026.
+- Vérifications locales avant fusion : backend (18 tests), frontend (37 tests), build Angular, configuration Docker Compose et `git diff --check`.
+- Smoke test Docker isolé réussi : authentification ADMIN, accès public santé/Swagger, inscription, création groupe/membre/dépense et isolation 401/404 entre comptes. Les conteneurs et le volume de vérification ont été supprimés sans toucher à l'environnement Docker existant.
 
 ## En cours
 
-- Aucune phase en cours.
+- Phase 10 — Finitions : préparation du rapport, de la présentation, du scénario de démonstration et des vérifications finales (Issue #12).
 
 ## Prochaine etape
 
-- Faire valider la phase 9 avant d'ouvrir la phase suivante.
+- Finaliser les livrables français, compléter le README et exécuter la vérification Docker depuis un clone propre.
 
 ## Points a suivre
 
 - Le tableau GitHub Project est configuré; les phases 1 à 4 sont suivies par des Issues dédiées.
 - La phase 5 est suivie par l'Issue #9 et la PR #10; sa validation Docker a réussi depuis un clone propre.
 - Les fondations de la phase 6 sont utilisées par les fonctionnalités CRUD ajoutées en phase 7.
-- La phase 7 est incluse dans les changements cumulés sur `feature/fondations-angular`; elle ne dispose pas d'une Issue ou d'une PR dédiée.
-- La phase 8 est terminée localement; sa couverture atteint 32 tests répartis dans 12 fichiers.
+- Les phases 6 à 9 ont été livrées ensemble via la PR #11; les phases 7 à 9 n'ont pas de PR dédiée.
 - L'administrateur initial est provisionné par `APP_ADMIN_EMAIL` et `APP_ADMIN_PASSWORD`; l'inscription publique ne permet pas de choisir un rôle. Le jeton Angular reste en mémoire.
 - `npm audit` signale des vulnérabilités dans l'outillage de développement Angular; `npm audit --omit=dev` ne signale aucune vulnérabilité de production. Une mise à jour forcée rétrograderait Angular vers une version majeure incompatible; elle n'a donc pas été appliquée.
-- Phase 9 — authentification JWT implémentée localement : inscription et connexion, mots de passe hachés avec BCrypt, jetons stateless, rôles ADMIN/UTILISATEUR, isolation des groupes et interface Angular protégée.
+- Phase 9 — authentification JWT implémentée et fusionnée : inscription et connexion, mots de passe hachés avec BCrypt, jetons stateless, rôles ADMIN/UTILISATEUR, isolation des groupes et interface Angular protégée.
 - Les groupes historiques sans propriétaire sont attribués à l'administrateur initial; les nouveaux groupes appartiennent au compte authentifié. Swagger, OpenAPI et la santé restent accessibles sans jeton.
-- Vérifications phase 9 réussies : `.\mvnw.cmd clean test` depuis `backend/` (18 tests), `npm test` depuis `frontend/` (37 tests), `npm run build` depuis `frontend/`, `docker compose --env-file .env.example config --quiet` et `git diff --check`.
-- Smoke test Docker isolé réussi : authentification ADMIN, accès public santé/Swagger, inscription, création groupe/membre/dépense et isolation 401/404 entre comptes. Les conteneurs et le volume de vérification ont été supprimés sans toucher à l'environnement Docker existant.
-- Les phases 6 à 9 restent à fusionner dans `main`; aucune Pull Request n'a été créée.
+- Aucun contrôle CI ni avis de revue n'a été remonté par GitHub lors de la fusion; les vérifications ont été exécutées localement.
+- Le cahier des charges de référence définit les livrables de la phase 10, notamment dans ses sections consacrées aux finitions, au README, au rapport et à la présentation.
