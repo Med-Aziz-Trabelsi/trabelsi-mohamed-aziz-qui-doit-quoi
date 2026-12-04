@@ -30,15 +30,18 @@
 - Vérifications réussies : `npm test` (32 tests dans 12 fichiers) et `npm run build`.
 - Phases 6 à 9 fusionnées dans `main` via la PR #11 le 4 décembre 2026.
 - Vérifications locales avant fusion : backend (18 tests), frontend (37 tests), build Angular, configuration Docker Compose et `git diff --check`.
-- Smoke test Docker isolé réussi : authentification ADMIN, accès public santé/Swagger, inscription, création groupe/membre/dépense et isolation 401/404 entre comptes. Les conteneurs et le volume de vérification ont été supprimés sans toucher à l'environnement Docker existant.
+- Smoke test Docker isolé réussi : authentification ADMIN, accès public santé/Swagger, inscription, création groupe/membre/dépense et isolation 401/404 entre comptes.
+- Vérifications Phase 10 réussies : backend (18 tests), frontend (37 tests), build Angular, configuration Compose, formatage Prettier des livrables et `git diff --check`.
 
 ## En cours
 
-- Phase 10 — Finitions : préparation du rapport, de la présentation, du scénario de démonstration et des vérifications finales (Issue #12).
+- Phase 10 — Finitions : brouillons du rapport et de la présentation, scénario de démonstration, capture Swagger et README complétés sur `feature/finitions-livrables` (Issue #12).
+- Vérification Docker depuis un clone propre réussie sur les ports par défaut 4200 et 5000 : base et backend sains, frontend HTTP 200, Swagger et routes OpenAPI accessibles.
+- Pull Request #14 ouverte vers `main`; revue et fusion en attente.
 
 ## Prochaine etape
 
-- Finaliser les livrables français, compléter le README et exécuter la vérification Docker depuis un clone propre.
+- Traiter la revue de la PR #14 et finaliser la phase après validation.
 
 ## Points a suivre
 
@@ -50,5 +53,5 @@
 - `npm audit` signale des vulnérabilités dans l'outillage de développement Angular; `npm audit --omit=dev` ne signale aucune vulnérabilité de production. Une mise à jour forcée rétrograderait Angular vers une version majeure incompatible; elle n'a donc pas été appliquée.
 - Phase 9 — authentification JWT implémentée et fusionnée : inscription et connexion, mots de passe hachés avec BCrypt, jetons stateless, rôles ADMIN/UTILISATEUR, isolation des groupes et interface Angular protégée.
 - Les groupes historiques sans propriétaire sont attribués à l'administrateur initial; les nouveaux groupes appartiennent au compte authentifié. Swagger, OpenAPI et la santé restent accessibles sans jeton.
-- Aucun contrôle CI ni avis de revue n'a été remonté par GitHub lors de la fusion; les vérifications ont été exécutées localement.
+- Aucun contrôle CI ni avis de revue n'a été remonté par GitHub lors de la fusion de la PR #11; les vérifications ont été exécutées localement.
 - Le cahier des charges de référence définit les livrables de la phase 10, notamment dans ses sections consacrées aux finitions, au README, au rapport et à la présentation.

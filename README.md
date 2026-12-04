@@ -111,3 +111,25 @@ Les routes de groupes, membres et dépenses exigent un jeton Bearer JWT. Swagger
 Une base vide est initialisée avec un administrateur, un groupe et des données de démonstration.
 
 Lorsque le backend est lancé directement, Swagger UI est disponible sur `http://localhost:8080/swagger` et le document OpenAPI JSON sur `http://localhost:8080/v3/api-docs`. Avec Docker Compose, le backend est accessible sur le port `5000`.
+
+## Documentation et soutenance
+
+Capture de l'interface Swagger UI :
+
+![Documentation Swagger UI de l'API](docs/swagger.png)
+
+- [Brouillon du rapport](rapport/rapport.md)
+- [Plan de présentation](presentation/plan.md)
+- [Scénario de démonstration](docs/scenario-demo.md)
+
+## Sources externes et outils
+
+- [Documentation Angular](https://angular.dev/)
+- [Référence Spring Boot](https://docs.spring.io/spring-boot/reference/)
+- [Documentation Java 21](https://docs.oracle.com/en/java/javase/21/)
+- [Documentation PostgreSQL 16](https://www.postgresql.org/docs/16/)
+- [Documentation Docker Compose](https://docs.docker.com/compose/)
+- [Documentation springdoc-openapi](https://springdoc.org/)
+- [Documentation GitHub Copilot](https://docs.github.com/en/copilot)
+
+GitHub Copilot a été utilisé comme outil d'assistance au développement. Les choix techniques et le code doivent être compris et validés avant la soutenance.

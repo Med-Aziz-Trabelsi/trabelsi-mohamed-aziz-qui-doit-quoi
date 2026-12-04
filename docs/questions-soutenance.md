@@ -27,15 +27,19 @@
 1. **Pourquoi les contrôleurs retournent-ils des DTO plutôt que des entités JPA ?**
 
    Les DTO définissent le contrat REST sans exposer la structure interne de persistance ni les relations lazy des entités.
+
 2. **Où sont vérifiées les règles qui impliquent plusieurs entités ?**
 
    Elles sont vérifiées dans les services, qui chargent les groupes et membres concernés avant d'enregistrer une dépense.
+
 3. **Pourquoi le payeur et chaque participant doivent-ils appartenir au groupe de la dépense ?**
 
    Cette règle garantit que les dépenses et les soldes futurs sont cohérents à l'intérieur d'un seul groupe.
+
 4. **Pourquoi un membre utilisé dans une dépense ne peut-il pas être supprimé ou déplacé ?**
 
    La dépense garde des références vers son payeur et ses participants; supprimer ou déplacer le membre rendrait ces références incohérentes.
+
 5. **Comment les erreurs de l'API restent-elles cohérentes ?**
 
    Un gestionnaire global traduit les erreurs métier, de validation et d'intégrité en réponses HTTP avec le même format JSON et un message explicite.
@@ -197,3 +201,25 @@
 6. **Comment les identifiants d'administration et le secret JWT sont-ils protégés ?**
 
    Ils sont fournis au backend par des variables d'environnement et ne sont pas inscrits dans le dépôt. `.env.example` ne contient que des valeurs fictives, tandis que le fichier `.env` local est ignoré par Git.
+
+## Phase 10 — Finitions
+
+1. **Pourquoi conserver le rapport et le plan de présentation en Markdown avant leur export ?**
+
+   Le format Markdown facilite la relecture, les corrections et le suivi des sources avant de produire les versions finales.
+
+2. **Comment la démonstration montre-t-elle que le calcul monétaire est exact ?**
+
+   Une dépense de 10,00 € répartie entre trois participants produit des parts de 3,34 €, 3,33 € et 3,33 €. L'allocation des centimes restants est déterministe et la somme des soldes est nulle.
+
+3. **Que vérifie le lancement Docker depuis un clone propre ?**
+
+   Il confirme que les images se construisent et que PostgreSQL, l'API, le frontend et Swagger fonctionnent depuis un clone propre sur les ports par défaut 4200 et 5000.
+
+4. **Pourquoi la capture Swagger et le scénario de démonstration font-ils partie des livrables ?**
+
+   La capture illustre le contrat OpenAPI et le scénario rend la présentation reproductible, de la création d'un groupe à l'explication des soldes.
+
+5. **Comment les outils d'assistance et les sources sont-ils présentés ?**
+
+   Le README et le rapport citent la documentation officielle consultée et déclarent l'utilisation de GitHub Copilot; le code et les choix doivent être expliqués pendant la soutenance.

@@ -83,3 +83,10 @@
 - **Tests :** vérifier les parcours d'inscription/connexion, l'élévation de rôle impossible, les réponses 401/409, l'accès ADMIN et l'isolation des groupes entre comptes.
 - **Configuration sensible :** fournir les identifiants initiaux et le secret JWT par variables d'environnement; `.env.example` ne contient que des valeurs fictives et `.env` reste ignoré par Git.
 - **Livraison :** regrouper les phases 6 à 9 dans la PR #11 afin de valider ensemble le frontend et l'authentification intégrée; fusionner cette PR en squash dans `main`.
+
+## Phase 10 — Finitions
+
+- **Formats des livrables :** conserver le rapport et le plan de présentation en Markdown pour permettre leur relecture avant export; garder les données personnelles ou institutionnelles sous forme de placeholders.
+- **Sources et assistance :** référencer les documentations officielles et déclarer l'utilisation de GitHub Copilot dans le README et le rapport.
+- **Vérification Docker :** conserver les ports par défaut du projet dans `docker-compose.yml`; le test final depuis un clone propre avec `docker compose up --build -d` a validé le démarrage sur les ports 4200 et 5000, la santé des services et l'accès à Swagger/OpenAPI.
+- **Formatage :** utiliser Prettier déjà présent dans les dépendances frontend pour vérifier les documents Markdown sans ajouter d'outil.
