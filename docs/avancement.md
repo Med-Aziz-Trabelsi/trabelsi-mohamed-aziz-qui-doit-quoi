@@ -36,12 +36,12 @@
 ## En cours
 
 - Phase 10 — Finitions : brouillons du rapport et de la présentation, scénario de démonstration, capture Swagger et README complétés sur `feature/finitions-livrables` (Issue #12).
-- Vérification Docker depuis un clone propre réussie avec redirection temporaire des ports hôtes; vérification de disponibilité sur les ports par défaut à effectuer dans un environnement où ils sont libres.
+- Vérification Docker depuis un clone propre réussie sur les ports par défaut 4200 et 5000 : base et backend sains, frontend HTTP 200, Swagger et routes OpenAPI accessibles.
 - Pull Request #14 ouverte vers `main`; revue et fusion en attente.
 
 ## Prochaine etape
 
-- Effectuer le dernier lancement sur les ports par défaut lorsqu'ils seront disponibles, puis traiter la revue de la PR #14.
+- Traiter la revue de la PR #14 et finaliser la phase après validation.
 
 ## Points a suivre
 

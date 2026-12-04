@@ -27,15 +27,19 @@
 1. **Pourquoi les contrôleurs retournent-ils des DTO plutôt que des entités JPA ?**
 
    Les DTO définissent le contrat REST sans exposer la structure interne de persistance ni les relations lazy des entités.
+
 2. **Où sont vérifiées les règles qui impliquent plusieurs entités ?**
 
    Elles sont vérifiées dans les services, qui chargent les groupes et membres concernés avant d'enregistrer une dépense.
+
 3. **Pourquoi le payeur et chaque participant doivent-ils appartenir au groupe de la dépense ?**
 
    Cette règle garantit que les dépenses et les soldes futurs sont cohérents à l'intérieur d'un seul groupe.
+
 4. **Pourquoi un membre utilisé dans une dépense ne peut-il pas être supprimé ou déplacé ?**
 
    La dépense garde des références vers son payeur et ses participants; supprimer ou déplacer le membre rendrait ces références incohérentes.
+
 5. **Comment les erreurs de l'API restent-elles cohérentes ?**
 
    Un gestionnaire global traduit les erreurs métier, de validation et d'intégrité en réponses HTTP avec le même format JSON et un message explicite.
@@ -210,7 +214,7 @@
 
 3. **Que vérifie le lancement Docker depuis un clone propre ?**
 
-   Il confirme que les images se construisent, que PostgreSQL et l'API deviennent sains, que le frontend répond et que Swagger expose les routes attendues.
+   Il confirme que les images se construisent et que PostgreSQL, l'API, le frontend et Swagger fonctionnent depuis un clone propre sur les ports par défaut 4200 et 5000.
 
 4. **Pourquoi la capture Swagger et le scénario de démonstration font-ils partie des livrables ?**
 

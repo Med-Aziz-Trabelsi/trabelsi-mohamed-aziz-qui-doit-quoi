@@ -120,19 +120,18 @@ La documentation OpenAPI décrit les contrôleurs, les paramètres, les corps de
 
 ## 7. Tests et vérifications
 
-| Vérification                                                                  | Résultat observé                                                                                                              |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `.\mvnw.cmd clean test` depuis `backend/`                                     | Réussi — 18 tests                                                                                                             |
-| `npm test` depuis `frontend/`                                                 | Réussi — 37 tests                                                                                                             |
-| `npm run build` depuis `frontend/`                                            | Réussi                                                                                                                        |
-| `docker compose --env-file .env.example config --quiet`                       | Réussi                                                                                                                        |
-| Vérification Prettier des documents Markdown livrés                           | Réussie                                                                                                                       |
-| `git diff --check`                                                            | Réussi                                                                                                                        |
-| Tests Docker isolés d'inscription, d'accès ADMIN et d'isolation entre comptes | Réussis                                                                                                                       |
-| Vérification Docker depuis un clone propre                                    | Réussie avec redirection temporaire des ports hôtes : backend sain, frontend HTTP 200 et chemins OpenAPI attendus accessibles |
+| Vérification                                                                   | Résultat observé                                                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `.\mvnw.cmd clean test` depuis `backend/`                                      | Réussi — 18 tests                                                                                                   |
+| `npm test` depuis `frontend/`                                                  | Réussi — 37 tests                                                                                                   |
+| `npm run build` depuis `frontend/`                                             | Réussi                                                                                                              |
+| `docker compose --env-file .env.example config --quiet`                        | Réussi                                                                                                              |
+| Vérification Prettier des documents Markdown livrés                            | Réussie                                                                                                             |
+| `git diff --check`                                                             | Réussi                                                                                                              |
+| Tests Docker isolés d'inscription, d'accès ADMIN et d'isolation entre comptes  | Réussis                                                                                                             |
+| Vérification Docker depuis un clone propre avec `docker compose up --build -d` | Réussie sur les ports par défaut : base et backend sains, frontend HTTP 200, Swagger et chemins OpenAPI accessibles |
 
 Les tests backend couvrent notamment les contrats HTTP, l'authentification, les accès et le calcul des soldes. Les tests Angular couvrent les services HTTP, les composants, les formulaires et les routes.
-La vérification depuis le clone propre a utilisé une redirection temporaire des ports hôtes pour isoler l'environnement; les ports par défaut déclarés dans Compose restent inchangés.
 
 ## 8. Gestion du projet
 
@@ -148,7 +147,7 @@ Le travail est organisé par phases et branches `feature/`, avec suivi par Issue
 
 ## 10. Bilan et perspectives
 
-Le périmètre obligatoire couvre la gestion des groupes, membres et dépenses, le calcul des soldes, la documentation API, les tests, l'authentification et le lancement conteneurisé. La phase de finitions a confirmé la construction et le démarrage depuis un clone propre avec un mapping isolé. Le lancement sur les ports par défaut reste à vérifier lorsque ceux-ci sont disponibles.
+Le périmètre obligatoire couvre la gestion des groupes, membres et dépenses, le calcul des soldes, la documentation API, les tests, l'authentification et le lancement conteneurisé. La phase de finitions a confirmé la construction et le démarrage depuis un clone propre sur les ports par défaut, ainsi que l'accès aux interfaces et aux routes de l'API.
 
 Les remboursements optimisés entre plusieurs membres sont une extension optionnelle et ne font pas partie du périmètre livré. Les évolutions éventuelles devront être décidées après la remise du projet et rester distinctes des exigences actuelles.
 

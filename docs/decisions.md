@@ -88,5 +88,5 @@
 
 - **Formats des livrables :** conserver le rapport et le plan de présentation en Markdown pour permettre leur relecture avant export; garder les données personnelles ou institutionnelles sous forme de placeholders.
 - **Sources et assistance :** référencer les documentations officielles et déclarer l'utilisation de GitHub Copilot dans le README et le rapport.
-- **Vérification Docker :** tester le démarrage depuis un clone propre avec un port mapping temporaire isolé lorsque nécessaire; conserver les ports par défaut du projet dans `docker-compose.yml`.
+- **Vérification Docker :** conserver les ports par défaut du projet dans `docker-compose.yml`; le test final depuis un clone propre avec `docker compose up --build -d` a validé le démarrage sur les ports 4200 et 5000, la santé des services et l'accès à Swagger/OpenAPI.
 - **Formatage :** utiliser Prettier déjà présent dans les dépendances frontend pour vérifier les documents Markdown sans ajouter d'outil.
