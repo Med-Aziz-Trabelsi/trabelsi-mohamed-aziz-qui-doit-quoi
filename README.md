@@ -12,7 +12,7 @@ Application web de partage des dépenses entre amis ou colocataires. Créez un g
 
 ## Avancement
 
-Les socles Angular et Spring Boot sont en place. L'API REST et sa documentation Swagger sont disponibles; la conteneurisation et l'interface fonctionnelle restent à réaliser.
+Les socles Angular et Spring Boot sont en place. L'API REST, sa documentation Swagger et l'environnement Docker Compose sont disponibles; l'interface fonctionnelle reste à réaliser.
 
 ## Structure
 
@@ -25,8 +25,8 @@ docs/       Décisions, avancement et suivi GitHub
 ## Prérequis
 
 - Node.js compatible avec Angular 21 (voir `frontend/package.json`).
-- JDK 21 pour le backend; le Maven Wrapper est fourni.
-- Docker Compose v2 lorsque la phase de conteneurisation sera terminée.
+- JDK 21 pour exécuter les tests backend hors Docker; le Maven Wrapper est fourni.
+- Docker Engine et Docker Compose v2.
 
 ## Vérifications du socle
 
@@ -59,7 +59,41 @@ Set-Location backend
 .\mvnw.cmd test
 ```
 
-Le backend nécessite PostgreSQL pour fonctionner. L'environnement local Docker et la commande de démarrage complète seront documentés après la phase de conteneurisation.
+## Lancement avec Docker Compose
+
+Depuis la racine du dépôt, créer le fichier local d'environnement à partir du modèle :
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Les valeurs du modèle sont fictives. Modifier les identifiants dans `.env` pour l'environnement local; ce fichier est ignoré par Git.
+
+Construire les images et démarrer PostgreSQL, le backend et le frontend :
+
+```powershell
+docker compose up --build
+```
+
+Cette commande reste attachée au terminal. Pour démarrer les services en arrière-plan :
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+Accès locaux :
+
+- Application Angular : `http://localhost:4200`
+- API REST : `http://localhost:5000/api/groupes` (et autres ressources sous `/api`)
+- Swagger UI : `http://localhost:5000/swagger`
+- Santé du backend : `http://localhost:5000/actuator/health`
+
+Le proxy Nginx transmet les requêtes `/api` du frontend au backend. Le volume nommé `postgres_data` conserve les données PostgreSQL lorsque les conteneurs sont arrêtés ou recréés. Pour arrêter les services sans supprimer les données :
+
+```powershell
+docker compose down
+```
 
 ## API disponible
 
@@ -71,4 +105,4 @@ Les ressources sont échangées sous forme de DTO JSON. Une dépense vérifie qu
 
 Une base vide est initialisée avec un groupe et des données de démonstration.
 
-Lorsque le backend est lancé, Swagger UI est disponible sur `http://localhost:8080/swagger` et le document OpenAPI JSON sur `http://localhost:8080/v3/api-docs`.
+Lorsque le backend est lancé directement, Swagger UI est disponible sur `http://localhost:8080/swagger` et le document OpenAPI JSON sur `http://localhost:8080/v3/api-docs`. Avec Docker Compose, le backend est accessible sur le port `5000`.

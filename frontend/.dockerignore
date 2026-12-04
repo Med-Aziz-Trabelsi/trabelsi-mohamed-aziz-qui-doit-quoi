@@ -1,0 +1,7 @@
+.git
+.angular
+.env
+.env.*
+coverage
+dist
+node_modules

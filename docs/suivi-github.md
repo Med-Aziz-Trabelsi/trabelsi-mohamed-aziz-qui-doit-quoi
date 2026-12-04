@@ -6,7 +6,7 @@ Nom : **Suivi du projet - Qui Doit Quoi**
 
 Colonnes requises : **Backlog**, **À faire**, **En cours**, **En revue**, **Terminé**.
 
-Le tableau GitHub privé est configuré avec ces colonnes. Les phases 1 à 4 sont suivies par les Issues #1, #3, #5 et #7.
+Le tableau GitHub privé est configuré avec ces colonnes. Les phases 1 à 4 sont suivies par les Issues #1, #3, #5 et #7; leurs PRs (#2, #4, #6 et #8) sont fusionnées.
 
 Chaque Issue précise une description et un état; un responsable ou une échéance ne sont ajoutés que lorsque le suivi du projet l'exige.
 

@@ -83,3 +83,25 @@
 5. **Comment vérifier que la documentation couvre l'API ?**
 
    Les tests examinent `/v3/api-docs` pour vérifier tous les chemins, opérations, réponses et champs de DTO, puis testent l'accès à `/swagger`.
+
+## Phase 5 — Conteneurisation Docker
+
+1. **Pourquoi utiliser des constructions multi-étapes ?**
+
+   Elles séparent les outils de compilation de l'image d'exécution et évitent d'embarquer Maven ou Node.js dans les conteneurs qui servent l'application.
+
+2. **Comment les services se trouvent-ils dans Docker Compose ?**
+
+   Ils communiquent sur le réseau Compose en utilisant leurs noms de service, par exemple `db` pour PostgreSQL et `backend` pour l'API.
+
+3. **Comment les données PostgreSQL sont-elles conservées ?**
+
+   Le volume nommé `postgres_data` survit à l'arrêt et à la recréation des conteneurs; il n'est supprimé qu'avec une action explicite qui supprime ce volume.
+
+4. **Quel est le rôle du proxy Nginx ?**
+
+   Nginx sert les fichiers Angular et transmet les requêtes commençant par `/api` au backend, ce qui permet au navigateur d'utiliser une même origine.
+
+5. **Comment l'ordre de démarrage des services est-il assuré ?**
+
+   Les contrôles de santé vérifient PostgreSQL et le backend; les dépendances Compose attendent que chaque service requis soit sain avant de démarrer le suivant.

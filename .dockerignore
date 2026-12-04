@@ -1,0 +1,13 @@
+.git
+.github
+.vscode
+.env
+.env.*
+frontend
+docs
+**/node_modules
+**/dist
+**/coverage
+**/.angular
+**/target
+**/*.log
