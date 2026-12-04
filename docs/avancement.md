@@ -14,17 +14,21 @@
 - Calcul des soldes implémenté sur `feature/calcul-soldes` avec répartition exacte en centimes et allocation stable par identifiant de membre.
 - Endpoint `GET /api/groupes/{id}/soldes` ajouté avec vérification d'existence du groupe.
 - Vérification réussie : `.\mvnw.cmd clean test` depuis `backend/` (11 tests).
+- Phase 3 fusionnée via la PR #6 et l'Issue #5 clôturée.
+- Documentation OpenAPI ajoutée pour tous les endpoints et DTO; Swagger UI est accessible sur `/swagger`.
+- Vérification réussie : `.\mvnw.cmd clean test` depuis `backend/` (13 tests), dont les tests du contrat OpenAPI et de Swagger UI.
+- `git diff --check` réussi.
 
 ## En cours
 
-- Phase 3 — Calcul des soldes : implémentation terminée, revue en attente.
+- Phase 4 — Documentation Swagger : implémentation terminée, revue en attente.
 
 ## Prochaine etape
 
-- Phase 4 — documenter l'API en français avec Swagger, après validation de la phase 3.
+- Phase 5 — conteneuriser l'application, après validation de la phase 4.
 
 ## Points a suivre
 
-- Le tableau GitHub Project est configuré; les phases 1 à 3 sont suivies par des Issues dédiées.
+- Le tableau GitHub Project est configuré; les phases 1 à 4 sont suivies par des Issues dédiées.
 - La vérification Docker Compose est prévue après la mise en place de la conteneurisation.
 - `npm audit` signale des vulnérabilités dans l'outillage de développement Angular; `npm audit --omit=dev` ne signale aucune vulnérabilité de production. Une mise à jour forcée rétrograderait Angular vers une version majeure incompatible; elle n'a donc pas été appliquée.

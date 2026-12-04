@@ -12,7 +12,7 @@ Application web de partage des dépenses entre amis ou colocataires. Créez un g
 
 ## Avancement
 
-Le socle Angular et Spring Boot est en place. Les fonctionnalités, l'API Swagger et le lancement Docker seront documentés au fur et à mesure de leur implémentation.
+Les socles Angular et Spring Boot sont en place. L'API REST et sa documentation Swagger sont disponibles; la conteneurisation et l'interface fonctionnelle restent à réaliser.
 
 ## Structure
 
@@ -63,10 +63,12 @@ Le backend nécessite PostgreSQL pour fonctionner. L'environnement local Docker 
 
 ## API disponible
 
-- `GET`, `POST`, `PUT` et `DELETE /api/groupes`
-- `GET`, `POST`, `PUT` et `DELETE /api/membres` (filtre facultatif `groupeId`)
-- `GET`, `POST`, `PUT` et `DELETE /api/depenses` (filtre facultatif `groupeId`)
+- Groupes : `GET` et `POST /api/groupes`; `GET`, `PUT` et `DELETE /api/groupes/{id}`; `GET /api/groupes/{id}/soldes`.
+- Membres : `GET` et `POST /api/membres`; `GET`, `PUT` et `DELETE /api/membres/{id}`. La liste accepte le filtre facultatif `groupeId`.
+- Dépenses : `GET` et `POST /api/depenses`; `GET`, `PUT` et `DELETE /api/depenses/{id}`. La liste accepte le filtre facultatif `groupeId`.
 
 Les ressources sont échangées sous forme de DTO JSON. Une dépense vérifie que son payeur et ses participants appartiennent au groupe choisi. Un membre associé à une dépense ne peut pas être supprimé ni déplacé vers un autre groupe.
 
-Une base vide est initialisée avec un groupe et des données de démonstration. La documentation Swagger sera ajoutée dans la phase dédiée.
+Une base vide est initialisée avec un groupe et des données de démonstration.
+
+Lorsque le backend est lancé, Swagger UI est disponible sur `http://localhost:8080/swagger` et le document OpenAPI JSON sur `http://localhost:8080/v3/api-docs`.

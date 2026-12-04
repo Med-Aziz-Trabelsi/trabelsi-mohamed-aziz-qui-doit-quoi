@@ -61,3 +61,25 @@
 5. **Pourquoi la somme des soldes d'un groupe est-elle nulle ?**
 
    Pour chaque dépense, le montant ajouté au payeur est égal à la somme exacte des parts soustraites aux participants.
+
+## Phase 4 — Documentation Swagger
+
+1. **À quoi sert springdoc-openapi dans l'application ?**
+
+   La bibliothèque génère le document OpenAPI à partir des contrôleurs et annotations, puis expose une interface Swagger UI pour explorer l'API.
+
+2. **Pourquoi attribuer un tag à chaque contrôleur ?**
+
+   Les tags regroupent les opérations par ressource dans Swagger UI et facilitent la consultation des endpoints.
+
+3. **Quelles informations une opération doit-elle documenter ?**
+
+   Son objectif, ses paramètres, son corps de requête éventuel et les réponses HTTP possibles avec leur structure.
+
+4. **À quoi servent les descriptions et exemples de `@Schema` ?**
+
+   Ils rendent les champs et valeurs attendues compréhensibles dans le schéma OpenAPI et les exemples affichés par Swagger UI.
+
+5. **Comment vérifier que la documentation couvre l'API ?**
+
+   Les tests examinent `/v3/api-docs` pour vérifier tous les chemins, opérations, réponses et champs de DTO, puis testent l'accès à `/swagger`.
