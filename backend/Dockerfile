@@ -10,7 +10,6 @@ RUN ./mvnw -B -DskipTests package
 
 FROM eclipse-temurin:21-jre-alpine
 
-RUN apk add --no-cache curl
 WORKDIR /app
 COPY --from=build /workspace/target/*.jar app.jar
 

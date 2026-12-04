@@ -35,3 +35,12 @@
 - **Accès Swagger UI :** configurer `/swagger`; conserver `/v3/api-docs` pour le document OpenAPI JSON.
 - **Contrat API :** documenter chaque endpoint, paramètre, corps de requête et réponse en français; décrire chaque champ de DTO avec un exemple.
 - **Vérification :** tester la présence des chemins, opérations, réponses et schémas générés ainsi que l'accès à Swagger UI.
+
+## Phase 5 — Conteneurisation Docker
+
+- **Construction :** utiliser des images multi-étapes afin de ne conserver que les artefacts nécessaires dans les images d'exécution.
+- **Orchestration :** lancer PostgreSQL, le backend et le frontend avec Docker Compose; attendre la santé de PostgreSQL avant le démarrage du backend, puis celle du backend avant le frontend.
+- **Persistance :** conserver les données PostgreSQL dans le volume nommé `postgres_data`, indépendant du cycle de vie des conteneurs.
+- **Réseau et accès :** utiliser les noms de services Compose pour les communications internes; exposer l'application sur le port `4200` et le backend sur le port `5000`. Nginx transmet `/api` au backend.
+- **Image Nginx :** utiliser `nginx:1.29-alpine`. L'image `nginx:stable-alpine` récupérée pendant les essais présentait un script d'entrée vide et empêchait le démarrage du frontend; l'image versionnée a été vérifiée et fonctionne.
+- **Configuration locale :** fournir `.env.example` avec des valeurs fictives; les identifiants réels restent dans `.env`, ignoré par Git.
