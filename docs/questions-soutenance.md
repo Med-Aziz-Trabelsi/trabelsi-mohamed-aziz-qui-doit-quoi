@@ -39,3 +39,25 @@
 5. **Comment les erreurs de l'API restent-elles cohérentes ?**
 
    Un gestionnaire global traduit les erreurs métier, de validation et d'intégrité en réponses HTTP avec le même format JSON et un message explicite.
+
+## Phase 3 — Calcul des soldes
+
+1. **Pourquoi convertir les montants en centimes entiers pour la répartition ?**
+
+   L'arithmétique entière évite les erreurs d'arrondi et garantit que chaque centime est affecté.
+
+2. **Comment le centime restant est-il attribué lors d'un partage inégal ?**
+
+   Les participants sont triés par identifiant croissant; les premiers reçoivent chacun un centime supplémentaire jusqu'à épuisement du reste.
+
+3. **Comment interpréter un solde positif ou négatif ?**
+
+   Le solde est le total payé moins les parts dues : un montant positif est à recevoir et un montant négatif est à rembourser.
+
+4. **Le payeur doit-il participer à la dépense ?**
+
+   Non. Le payeur avance le montant total, tandis que seules les parts des participants lui sont imputées dans le calcul.
+
+5. **Pourquoi la somme des soldes d'un groupe est-elle nulle ?**
+
+   Pour chaque dépense, le montant ajouté au payeur est égal à la somme exacte des parts soustraites aux participants.

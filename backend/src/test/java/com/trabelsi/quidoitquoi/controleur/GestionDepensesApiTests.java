@@ -58,6 +58,25 @@ class GestionDepensesApiTests {
     }
 
     @Test
+    void exposeLesSoldesEtRetourneDesSoldesNulsSansDepense() throws Exception {
+        long groupeId = creerGroupe();
+        long premierMembreId = creerMembre(groupeId, "Camille");
+        long secondMembreId = creerMembre(groupeId, "Noah");
+
+        mockMvc.perform(get("/api/groupes/{id}/soldes", groupeId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].membreId").value(premierMembreId))
+                .andExpect(jsonPath("$[0].solde").value(0.0))
+                .andExpect(jsonPath("$[1].membreId").value(secondMembreId))
+                .andExpect(jsonPath("$[1].solde").value(0.0));
+
+        mockMvc.perform(get("/api/groupes/{id}/soldes", Long.MAX_VALUE))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.statut").value(404));
+    }
+
+    @Test
     void gereLeCycleDeVieDUnGroupeEtValideLesDonnees() throws Exception {
         String nom = "Séjour " + UUID.randomUUID();
         MvcResult creation = mockMvc.perform(post("/api/groupes")
