@@ -77,8 +77,7 @@
 - Backend : 18 tests.
 - Frontend : 37 tests et compilation de production.
 - PostgreSQL, API et frontend orchestrés par Docker Compose.
-- Clone propre : backend sain, frontend HTTP 200 et chemins OpenAPI accessibles avec un mapping isolé des ports hôtes.
-- Vérification sur les ports par défaut à présenter après sa réalisation sur un environnement où ils sont disponibles.
+- Clone propre : `docker compose up --build -d` sur les ports par défaut 4200 et 5000; base et backend sains, frontend HTTP 200, Swagger et chemins OpenAPI accessibles.
 
 ## 12. Gestion du projet et conclusion
 
