@@ -40,6 +40,7 @@
 
 - **Construction :** utiliser des images multi-étapes afin de ne conserver que les artefacts nécessaires dans les images d'exécution.
 - **Orchestration :** lancer PostgreSQL, le backend et le frontend avec Docker Compose; attendre la santé de PostgreSQL avant le démarrage du backend, puis celle du backend avant le frontend.
+- **Construction Maven :** appeler Maven depuis l'image `maven:3.9.9-eclipse-temurin-21-alpine` plutôt que le Wrapper, qui téléchargerait une seconde distribution pendant le build.
 - **Persistance :** conserver les données PostgreSQL dans le volume nommé `postgres_data`, indépendant du cycle de vie des conteneurs.
 - **Réseau et accès :** utiliser les noms de services Compose pour les communications internes; exposer l'application sur le port `4200` et le backend sur le port `5000`. Nginx transmet `/api` au backend.
 - **Image Nginx :** utiliser `nginx:1.29-alpine`. L'image `nginx:stable-alpine` récupérée pendant les essais présentait un script d'entrée vide et empêchait le démarrage du frontend; l'image versionnée a été vérifiée et fonctionne.

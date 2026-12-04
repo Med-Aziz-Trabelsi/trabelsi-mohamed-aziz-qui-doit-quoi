@@ -25,7 +25,7 @@
 - Phase 5 — conteneurisation Docker : configuration locale réalisée et vérifiée; PR #10 ouverte pour revue.
 - Images multi-étapes pour le backend Java 21 et le frontend Angular servi par Nginx.
 - Services PostgreSQL, backend et frontend configurés dans Docker Compose avec volume de données et contrôles de santé.
-- Vérifications réussies : `docker compose config --quiet`, `docker compose up --build -d`; les trois services démarrent, PostgreSQL et le backend sont sains, et l'application, Swagger ainsi que `GET /api/groupes` via le proxy répondent en HTTP 200.
+- Vérifications réussies : `docker compose config --quiet`; depuis un clone propre, après copie de `.env.example` vers `.env`, `docker compose up --build` démarre les services avec une base PostgreSQL neuve. PostgreSQL et le backend sont sains; l'application, Swagger, l'endpoint de santé et `GET /api/groupes` via le proxy répondent en HTTP 200.
 
 ## Prochaine etape
 
