@@ -32,16 +32,16 @@
 - Vérifications locales avant fusion : backend (18 tests), frontend (37 tests), build Angular, configuration Docker Compose et `git diff --check`.
 - Smoke test Docker isolé réussi : authentification ADMIN, accès public santé/Swagger, inscription, création groupe/membre/dépense et isolation 401/404 entre comptes.
 - Vérifications Phase 10 réussies : backend (18 tests), frontend (37 tests), build Angular, configuration Compose, formatage Prettier des livrables et `git diff --check`.
+- Phase 10 — Finitions achevée et fusionnée dans `main` via la PR #14 le 4 décembre 2026; l'Issue #12 est clôturée et la carte du projet est dans « Terminé ».
+- Vérification finale depuis un clone propre avec `docker compose up --build -d` sur les ports 4200 et 5000 réussie : base et backend sains, frontend HTTP 200, Swagger et routes OpenAPI accessibles.
 
 ## En cours
 
-- Phase 10 — Finitions : brouillons du rapport et de la présentation, scénario de démonstration, capture Swagger et README complétés sur `feature/finitions-livrables` (Issue #12).
-- Vérification Docker depuis un clone propre réussie sur les ports par défaut 4200 et 5000 : base et backend sains, frontend HTTP 200, Swagger et routes OpenAPI accessibles.
-- Pull Request #14 ouverte vers `main`; revue et fusion en attente.
+- Aucune phase de développement en cours.
 
 ## Prochaine etape
 
-- Traiter la revue de la PR #14 et finaliser la phase après validation.
+- Compléter les placeholders institutionnels/personnels du rapport et de la présentation, puis préparer les versions finales dans les formats exigés pour la remise.
 
 ## Points a suivre
 
