@@ -1,0 +1,62 @@
+.carte {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid #dce5de;
+  border-radius: 14px;
+  background: #fff;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+p {
+  margin: 7px 0 0;
+  color: #59615a;
+  font-size: 0.9rem;
+}
+
+.montant {
+  white-space: nowrap;
+}
+
+.carte__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action--secondaire {
+  background: #edf4ef;
+  color: #155c39;
+}
+
+.action--danger {
+  background: #fff0ef;
+  color: #9c302a;
+}
+
+@media (max-width: 700px) {
+  .carte {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

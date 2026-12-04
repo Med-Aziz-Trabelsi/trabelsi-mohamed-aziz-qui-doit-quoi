@@ -23,6 +23,8 @@ import org.springframework.test.web.servlet.MvcResult;
 class DocumentationOpenApiTests {
 
     private static final Map<String, List<String>> OPERATIONS = Map.of(
+            "/api/auth/inscription", List.of("post"),
+            "/api/auth/connexion", List.of("post"),
             "/api/groupes", List.of("get", "post"),
             "/api/groupes/{id}", List.of("get", "put", "delete"),
             "/api/groupes/{id}/soldes", List.of("get"),
@@ -32,6 +34,10 @@ class DocumentationOpenApiTests {
             "/api/depenses/{id}", List.of("get", "put", "delete"));
 
     private static final List<String> SCHEMAS = List.of(
+            "InscriptionRequete",
+            "ConnexionRequete",
+            "UtilisateurReponse",
+            "AuthentificationReponse",
             "GroupeRequete",
             "GroupeReponse",
             "MembreRequete",
@@ -60,6 +66,7 @@ class DocumentationOpenApiTests {
         assertEquals("Qui Doit Quoi", specification.path("info").path("title").asText());
         assertFalse(specification.path("info").path("version").asText().isBlank());
         assertFalse(specification.path("info").path("description").asText().isBlank());
+        assertTrue(specification.path("components").path("securitySchemes").has("bearerAuth"));
 
         OPERATIONS.forEach((chemin, methodes) -> {
             JsonNode operations = paths.path(chemin);
@@ -109,6 +116,13 @@ class DocumentationOpenApiTests {
                     "Description du corps de requête manquante : " + contexte);
         }
 
+        if (chemin.startsWith("/api/auth/")) {
+            assertFalse(operation.has("security"), "Les routes d'authentification doivent rester publiques.");
+        } else {
+            assertTrue(operation.path("security").toString().contains("bearerAuth"),
+                    "Sécurité Bearer manquante : " + contexte);
+        }
+
         operation.path("parameters").forEach(parametre -> assertFalse(
                 parametre.path("description").asText().isBlank(),
                 "Description de paramètre manquante : " + contexte));
@@ -121,8 +135,8 @@ class DocumentationOpenApiTests {
             JsonNode champ = propriete.getValue();
             assertFalse(champ.path("description").asText().isBlank(),
                     "Description de champ manquante : " + nom + "." + propriete.getKey());
-            assertFalse(champ.path("example").isMissingNode(),
-                    "Exemple de champ manquant : " + nom + "." + propriete.getKey());
+            assertTrue(champ.has("example") || champ.has("$ref"),
+                    "Exemple ou référence de champ manquant : " + nom + "." + propriete.getKey());
         });
     }
 }

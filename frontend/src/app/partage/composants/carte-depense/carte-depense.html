@@ -1,0 +1,15 @@
+<article class="carte">
+  <div class="carte__details">
+    <h3>{{ depense.titre }}</h3>
+    <p>{{ depense.date | date: 'd MMMM y' }} · Payé par {{ depense.payeurNom }}</p>
+  </div>
+  <strong class="montant">{{ depense.montant | montant: devise }}</strong>
+  <div class="carte__actions">
+    <a class="action action--secondaire" [routerLink]="['/depenses', depense.id, 'modifier']">
+      Modifier
+    </a>
+    <button class="action action--danger" type="button" (click)="supprimer.emit(depense)">
+      Supprimer
+    </button>
+  </div>
+</article>

@@ -1,0 +1,19 @@
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #354139;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pastille__initiale {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2f0e7;
+  color: #155c39;
+  font-size: 0.8rem;
+}

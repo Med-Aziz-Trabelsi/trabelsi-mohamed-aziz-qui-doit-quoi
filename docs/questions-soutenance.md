@@ -105,3 +105,91 @@
 5. **Comment l'ordre de démarrage des services est-il assuré ?**
 
    Les contrôles de santé vérifient PostgreSQL et le backend; les dépendances Compose attendent que chaque service requis soit sain avant de démarrer le suivant.
+
+## Phase 6 — Fondations Angular
+
+1. **Pourquoi définir des interfaces TypeScript à partir des DTO REST ?**
+
+   Elles donnent au frontend un contrat typé aligné sur l'API sans dépendre des entités JPA internes au backend.
+
+2. **Pourquoi placer les appels HTTP dans des services ?**
+
+   Les services centralisent l'accès à l'API et la mise à jour de l'état, tandis que les composants restent dédiés à l'affichage et aux interactions.
+
+3. **Pourquoi combiner Observables et signaux ?**
+
+   Les Observables représentent les réponses asynchrones de HttpClient; les signaux exposent simplement l'état courant des collections aux composants.
+
+4. **Pourquoi charger les pages avec le routage paresseux ?**
+
+   Chaque page est chargée lorsqu'elle est demandée, ce qui évite d'inclure tous les écrans dans le bundle initial.
+
+5. **À quoi sert le proxy `/api` en développement ?**
+
+   Il transmet les requêtes du serveur Angular au backend sur le port 5000 tout en gardant un préfixe et un contrat d'URL cohérents avec le proxy Nginx utilisé par Docker.
+
+## Phase 7 — Fonctionnalités Angular
+
+1. **Pourquoi séparer les pages des composants réutilisables ?**
+
+   Les pages coordonnent les données et les actions métier; les composants partagés affichent les cartes, membres, soldes et confirmations avec une interface d'entrées et d'événements.
+
+2. **Comment le formulaire empêche-t-il les montants invalides ?**
+
+   Un validateur personnalisé exige un montant supérieur à zéro et vérifie qu'il comporte au plus deux décimales; les contraintes HTML complètent ce contrôle sans remplacer la validation Angular.
+
+3. **Pourquoi vérifier qu'au moins un participant est sélectionné ?**
+
+   Une dépense doit être répartie entre un ou plusieurs membres; le validateur de formulaire bloque donc l'envoi d'une liste vide.
+
+4. **Comment le détail du groupe reste-t-il cohérent avec le backend ?**
+
+   Il charge le groupe, ses membres, ses dépenses et ses soldes depuis les services REST; le calcul des soldes reste dans le backend et les erreurs API sont affichées.
+
+5. **Pourquoi créer des pipes pour les montants et les soldes ?**
+
+   Ils centralisent le formatage des devises et la formulation « à recevoir », « doit » ou « soldé » pour conserver un affichage cohérent dans toute l'application.
+
+## Phase 8 — Tests Angular
+
+1. **Pourquoi utiliser `HttpTestingController` pour les services ?**
+
+   Il remplace le serveur pendant les tests et permet de vérifier précisément les requêtes HTTP, leurs paramètres, leurs corps et leurs réponses.
+
+2. **Comment les tests vérifient-ils les états de chargement ?**
+
+   Ils observent les signaux avant et après la réponse simulée, ce qui vérifie que le chargement suit réellement le cycle asynchrone.
+
+3. **Pourquoi tester le conflit HTTP 409 lors de la suppression d'un membre ?**
+
+   Ce cas confirme qu'une règle métier du backend reste visible au frontend et que l'erreur est propagée sans supprimer le membre localement.
+
+4. **À quoi sert `RouterTestingHarness` ?**
+
+   Il active les routes comme dans l'application et permet de vérifier les paramètres transmis aux pages ainsi que leur rendu après les réponses API simulées.
+
+5. **Pourquoi tester les formulaires invalides en plus des formulaires valides ?**
+
+   Ces tests garantissent qu'aucune requête ne part lorsque les champs ne respectent pas les règles métier et que les erreurs restent explicites.
+
+## Phase 9 — Authentification
+
+1. **Pourquoi utiliser un jeton JWT sans session serveur ?**
+
+   L'API reste stateless et peut vérifier chaque requête à partir du jeton Bearer signé, sans conserver de session applicative.
+
+2. **Comment les mots de passe sont-ils protégés ?**
+
+   Le backend ne les stocke jamais en clair : il enregistre uniquement leur empreinte BCrypt et compare les empreintes lors de la connexion.
+
+3. **Comment l'inscription empêche-t-elle l'élévation de privilèges ?**
+
+   Le DTO d'inscription n'expose aucun champ de rôle; le service fixe toujours le rôle `UTILISATEUR`. Le rôle `ADMIN` est créé uniquement au démarrage depuis la configuration serveur.
+
+4. **Comment un compte ne peut-il pas consulter les groupes d'un autre ?**
+
+   Le propriétaire est associé au groupe; les services contrôlent l'accès au groupe avant de traiter ses membres, dépenses ou soldes, et masquent les groupes non autorisés avec une réponse 404.
+
+5. **Pourquoi le jeton Angular n'est-il pas stocké dans le navigateur ?**
+
+   Le conserver seulement en mémoire évite qu'il survive dans le stockage local; la contrepartie est qu'un rechargement de page ferme la session.

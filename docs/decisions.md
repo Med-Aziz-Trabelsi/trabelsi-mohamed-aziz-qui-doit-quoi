@@ -45,3 +45,39 @@
 - **Réseau et accès :** utiliser les noms de services Compose pour les communications internes; exposer l'application sur le port `4200` et le backend sur le port `5000`. Nginx transmet `/api` au backend.
 - **Image Nginx :** utiliser `nginx:1.29-alpine`. L'image `nginx:stable-alpine` récupérée pendant les essais présentait un script d'entrée vide et empêchait le démarrage du frontend; l'image versionnée a été vérifiée et fonctionne.
 - **Configuration locale :** fournir `.env.example` avec des valeurs fictives; les identifiants réels restent dans `.env`, ignoré par Git.
+
+## Phase 6 — Fondations Angular
+
+- **Contrat frontend :** définir des interfaces TypeScript correspondant aux DTO REST; ne pas coupler l'interface aux entités JPA.
+- **Appels HTTP :** centraliser les appels REST dans des services Angular injectables; exposer les collections avec des signaux et laisser les erreurs HTTP remonter aux appelants.
+- **Routage :** charger les pages de groupes et de détail par `loadComponent` afin de conserver le chargement paresseux.
+- **Proxy de développement :** conserver le préfixe `/api` et le rediriger vers `http://localhost:5000`; Nginx assure le routage équivalent dans Docker.
+- **Périmètre :** cette phase pose l'architecture et les pages de structure; les écrans CRUD et leurs formulaires seront traités dans une phase ultérieure.
+
+## Phase 7 — Fonctionnalités Angular
+
+- **Pages et routes :** conserver le chargement paresseux et ajouter les routes de création/modification des groupes et dépenses; gérer les membres depuis le détail du groupe.
+- **Formulaires :** utiliser les formulaires réactifs typés; valider côté client les champs requis, le montant positif limité à deux décimales et la présence d'au moins un participant.
+- **Composants partagés :** séparer les cartes et résumés visuels des pages; utiliser `@Input` et `@Output` pour les échanges avec les composants parents.
+- **État réactif :** exposer dans les services les signaux de chargement, d'erreur et de collection; fournir des vues calculées triées pour l'affichage.
+- **Montants et soldes :** formater les montants selon la devise du groupe et afficher le sens d'un solde avec des pipes dédiés; le calcul métier reste côté backend.
+- **Chargement et erreurs :** charger en parallèle les informations d'un groupe, ses membres, ses dépenses et ses soldes; afficher explicitement les erreurs API et confirmer les suppressions.
+- **Langue :** configurer la locale Angular en français pour les dates; conserver les libellés, messages et formulaires visibles en français.
+
+## Phase 8 — Tests Angular
+
+- **Services :** utiliser `HttpTestingController` pour vérifier les verbes, URL, paramètres, corps de requête et mises à jour des signaux de chaque ressource.
+- **Échecs API :** vérifier la propagation des erreurs et le maintien des données lors d'un conflit de suppression HTTP 409.
+- **Composants et formulaires :** tester les règles de validation, les requêtes émises par les formulaires, les événements de confirmation et l'affichage des erreurs.
+- **Routage :** utiliser `RouterTestingHarness` pour exercer les paramètres des routes paresseuses et le rendu des erreurs de chargement sans dépendre d'un serveur réel.
+
+## Phase 9 — Authentification
+
+- **Comptes :** l'inscription crée uniquement un compte `UTILISATEUR`; seul le provisionnement serveur configuré par `APP_ADMIN_EMAIL` et `APP_ADMIN_PASSWORD` crée un rôle `ADMIN`.
+- **Mots de passe :** hacher avec BCrypt; exiger au moins 12 caractères, et limiter à 72 octets UTF-8 conformément à la capacité de BCrypt.
+- **JWT :** utiliser un jeton Bearer signé HS256, stateless, avec secret externe `APP_JWT_SECRET` d'au moins 32 octets et durée configurable par `APP_JWT_EXPIRATION_SECONDS`.
+- **Propriété :** chaque groupe est associé à un utilisateur. Les requêtes sur les groupes, membres, dépenses et soldes vérifient cette propriété; les ressources d'un autre compte répondent comme introuvables. L'administrateur conserve une portée globale.
+- **Données antérieures :** attribuer au premier administrateur provisionné les groupes qui n'ont pas de propriétaire, afin de préserver les bases créées avant l'authentification.
+- **Frontend :** conserver le jeton uniquement en mémoire, ajouter un intercepteur Bearer, protéger les routes fonctionnelles et proposer connexion/inscription; la déconnexion ou le rechargement efface la session.
+- **Routes publiques :** garder `/api/auth/**`, `/actuator/health`, Swagger UI et OpenAPI accessibles sans authentification.
+- **Tests :** vérifier les parcours d'inscription/connexion, l'élévation de rôle impossible, les réponses 401/409, l'accès ADMIN et l'isolation des groupes entre comptes.

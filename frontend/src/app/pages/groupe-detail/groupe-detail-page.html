@@ -1,0 +1,135 @@
+@if (chargement()) {
+  <p class="etat">Chargement du groupe…</p>
+} @else if (groupe(); as groupeActuel) {
+  <section class="page" aria-labelledby="titre-page">
+    <a class="retour" routerLink="/groupes">Retour aux groupes</a>
+    <div class="entete-groupe">
+      <div>
+        <p class="page__surtitre">{{ groupeActuel.devise }} · Groupe partagé</p>
+        <h1 id="titre-page">{{ groupeActuel.nom }}</h1>
+        @if (groupeActuel.description) {
+          <p class="page__description">{{ groupeActuel.description }}</p>
+        }
+      </div>
+      <a class="bouton bouton--secondaire" [routerLink]="['/groupes', groupeActuel.id, 'modifier']">
+        Modifier le groupe
+      </a>
+    </div>
+
+    @if (erreur()) {
+      <p class="alerte" role="alert">{{ erreur() }}</p>
+    }
+
+    <section class="section" aria-labelledby="titre-soldes">
+      <div class="section__entete">
+        <div>
+          <p class="page__surtitre">Équilibre du groupe</p>
+          <h2 id="titre-soldes">Soldes</h2>
+        </div>
+      </div>
+      <app-resume-soldes [soldes]="soldes()" [devise]="groupeActuel.devise" />
+    </section>
+
+    <section class="section" aria-labelledby="titre-membres">
+      <div class="section__entete">
+        <div>
+          <p class="page__surtitre">Participants</p>
+          <h2 id="titre-membres">Membres</h2>
+        </div>
+        <button class="bouton bouton--principal" type="button" (click)="ouvrirCreationMembre()">
+          Ajouter un membre
+        </button>
+      </div>
+
+      @if (formulaireMembreOuvert()) {
+        <form class="formulaire-membre" [formGroup]="formulaireMembre" (ngSubmit)="enregistrerMembre()">
+          <h3>{{ membreEdite() ? 'Modifier le membre' : 'Ajouter un membre' }}</h3>
+          <div class="champs-membre">
+            <label>
+              Nom
+              <input formControlName="nom" maxlength="100" autocomplete="name" />
+            </label>
+            <label>
+              Adresse courriel
+              <input formControlName="email" type="email" maxlength="254" autocomplete="email" />
+            </label>
+          </div>
+          @if (formulaireMembre.controls.nom.touched && formulaireMembre.controls.nom.invalid) {
+            <p class="erreur-champ">Le nom du membre est obligatoire.</p>
+          }
+          @if (formulaireMembre.controls.email.touched && formulaireMembre.controls.email.invalid) {
+            <p class="erreur-champ">Saisissez une adresse courriel valide.</p>
+          }
+          <div class="actions">
+            <button
+              class="bouton bouton--secondaire"
+              type="button"
+              (click)="formulaireMembreOuvert.set(false)"
+            >
+              Annuler
+            </button>
+            <button class="bouton bouton--principal" type="submit" [disabled]="enregistrementMembre()">
+              {{ enregistrementMembre() ? 'Enregistrement…' : 'Enregistrer' }}
+            </button>
+          </div>
+        </form>
+      }
+
+      <ul class="liste-membres">
+        @for (membre of membres(); track membre.id) {
+          <li class="membre">
+            <app-pastille-membre [membre]="membre" />
+            <span class="membre__email">{{ membre.email }}</span>
+            <div class="membre__actions">
+              <button class="lien-action" type="button" (click)="ouvrirModificationMembre(membre)">
+                Modifier
+              </button>
+              <button class="lien-action lien-action--danger" type="button" (click)="demanderSuppressionMembre(membre)">
+                Supprimer
+              </button>
+            </div>
+          </li>
+        } @empty {
+          <li class="etat">Aucun membre dans ce groupe.</li>
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="titre-depenses">
+      <div class="section__entete">
+        <div>
+          <p class="page__surtitre">Historique partagé</p>
+          <h2 id="titre-depenses">Dépenses</h2>
+        </div>
+        <a
+          class="bouton bouton--principal"
+          [routerLink]="['/groupes', groupeActuel.id, 'depenses', 'nouvelle']"
+        >
+          Ajouter une dépense
+        </a>
+      </div>
+
+      <div class="liste-depenses">
+        @for (depense of depenses(); track depense.id) {
+          <app-carte-depense
+            [depense]="depense"
+            [devise]="groupeActuel.devise"
+            (supprimer)="demanderSuppressionDepense($event)"
+          />
+        } @empty {
+          <p class="etat">Aucune dépense enregistrée dans ce groupe.</p>
+        }
+      </div>
+    </section>
+  </section>
+
+  <app-dialogue-confirmation
+    [ouvert]="cibleSuppression() !== null"
+    [titre]="titreSuppression()"
+    [message]="messageSuppression()"
+    (annuler)="cibleSuppression.set(null)"
+    (confirmer)="confirmerSuppression()"
+  />
+} @else {
+  <p class="alerte" role="alert">{{ erreur() }}</p>
+}

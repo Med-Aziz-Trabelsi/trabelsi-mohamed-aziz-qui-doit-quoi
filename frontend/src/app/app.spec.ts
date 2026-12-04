@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Application } from './app';
@@ -6,7 +7,7 @@ describe('Application', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Application],
-      providers: [provideRouter([])],
+      providers: [provideHttpClient(), provideRouter([])],
     }).compileComponents();
   });
 
@@ -16,10 +17,11 @@ describe('Application', () => {
     expect(app).toBeTruthy();
   });
 
-  it('affiche le nom du projet', async () => {
+  it('affiche la marque et le lien de connexion lorsque la session est absente', async () => {
     const fixture = TestBed.createComponent(Application);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Qui Doit Quoi');
+    expect(compiled.querySelector('.marque')?.textContent).toContain('Qui Doit Quoi');
+    expect(compiled.querySelector('nav a')?.getAttribute('href')).toBe('/connexion');
   });
 });

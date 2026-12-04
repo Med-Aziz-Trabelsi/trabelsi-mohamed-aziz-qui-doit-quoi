@@ -1,0 +1,23 @@
+<section class="page" aria-labelledby="titre-page">
+  <a class="retour" [routerLink]="groupeId() ? ['/groupes', groupeId()] : ['/groupes']">
+    Retour au groupe
+  </a>
+
+  @if (chargement()) {
+    <p class="etat">Chargement du formulaire…</p>
+  } @else if (groupe(); as groupeActuel) {
+    <p class="page__surtitre">{{ groupeActuel.nom }}</p>
+    <h1 id="titre-page">{{ depense() ? 'Modifier la dépense' : 'Ajouter une dépense' }}</h1>
+    <app-formulaire-depense
+      [groupeId]="groupeActuel.id"
+      [membres]="membres()"
+      [depense]="depense()"
+      [enregistrement]="enregistrement()"
+      [erreur]="erreur()"
+      (enregistrer)="enregistrer($event)"
+      (annuler)="retournerAuGroupe()"
+    />
+  } @else {
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+  }
+</section>

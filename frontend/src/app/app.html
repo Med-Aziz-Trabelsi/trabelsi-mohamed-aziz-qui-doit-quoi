@@ -1,21 +1,23 @@
 <header class="entete">
-  <a class="marque" routerLink="/" aria-label="Qui Doit Quoi, accueil">
+  <a
+    class="marque"
+    [routerLink]="authentification.estAuthentifie() ? '/groupes' : '/connexion'"
+    aria-label="Qui Doit Quoi, accueil"
+  >
     <span class="marque__icone" aria-hidden="true">Q</span>
     <span>Qui Doit Quoi</span>
   </a>
-  <span class="entete__note">Les comptes clairs, les bons moments en plus.</span>
+  <nav class="navigation" aria-label="Navigation principale">
+    @if (authentification.utilisateur(); as utilisateur) {
+      <a routerLink="/groupes" routerLinkActive="navigation__lien--actif">Groupes</a>
+      <span class="utilisateur">{{ utilisateur.email }}</span>
+      <button class="deconnexion" type="button" (click)="deconnecter()">Se déconnecter</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="navigation__lien--actif">Connexion</a>
+    }
+  </nav>
 </header>
 
-<main class="accueil">
-  <section class="accueil__contenu" aria-labelledby="titre-principal">
-    <p class="accueil__surtitre">Les depenses partagees, simplifiees</p>
-    <h1 id="titre-principal">Qui Doit Quoi</h1>
-    <p class="accueil__description">
-      Partagez les depenses de votre groupe et sachez simplement qui doit
-      combien a qui.
-    </p>
-    <p class="accueil__etat">Votre espace de partage arrive bientot.</p>
-  </section>
+<main class="contenu">
+  <router-outlet />
 </main>
-
-<router-outlet />

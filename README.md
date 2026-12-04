@@ -12,7 +12,7 @@ Application web de partage des dépenses entre amis ou colocataires. Créez un g
 
 ## Avancement
 
-Les socles Angular et Spring Boot sont en place. L'API REST, sa documentation Swagger et l'environnement Docker Compose sont disponibles; l'interface fonctionnelle reste à réaliser.
+L'application Angular propose la gestion des groupes, membres et dépenses, le calcul des soldes et l'authentification. L'API Spring Boot expose les mêmes fonctionnalités avec isolation des groupes par compte. Swagger et l'environnement Docker Compose sont disponibles.
 
 ## Structure
 
@@ -68,6 +68,8 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Les valeurs du modèle sont fictives. Modifier les identifiants dans `.env` pour l'environnement local; ce fichier est ignoré par Git.
+Le backend exige `APP_ADMIN_EMAIL`, `APP_ADMIN_PASSWORD` (au moins 12 caractères) et `APP_JWT_SECRET` (au moins 32 octets UTF-8); `APP_JWT_EXPIRATION_SECONDS` règle la durée de validité du jeton et vaut 3600 par défaut. L'administrateur est créé si son adresse n'existe pas déjà; son mot de passe est appliqué à la création seulement. Les groupes historiques sans propriétaire sont alors attribués à cet administrateur. Modifier le secret JWT invalide les jetons déjà émis.
+Si `.env` a été créé avant l'ajout de l'authentification, reporter ces nouvelles variables depuis `.env.example` sans remplacer les identifiants de base de données existants.
 
 Construire les images et démarrer PostgreSQL, le backend et le frontend :
 
@@ -89,6 +91,8 @@ Accès locaux :
 - Swagger UI : `http://localhost:5000/swagger`
 - Santé du backend : `http://localhost:5000/actuator/health`
 
+L'inscription est disponible sur `http://localhost:4200/inscription` et la connexion sur `/connexion`. Le jeton est conservé uniquement en mémoire dans le navigateur; un rechargement ferme la session. L'administrateur initial, configuré dans `.env`, peut gérer tous les groupes; chaque compte utilisateur ne voit que ses propres groupes. Le formulaire d'inscription ne permet pas de choisir le rôle.
+
 Le proxy Nginx transmet les requêtes `/api` du frontend au backend. Le volume nommé `postgres_data` conserve les données PostgreSQL lorsque les conteneurs sont arrêtés ou recréés. Pour arrêter les services sans supprimer les données :
 
 ```powershell
@@ -100,9 +104,10 @@ docker compose down
 - Groupes : `GET` et `POST /api/groupes`; `GET`, `PUT` et `DELETE /api/groupes/{id}`; `GET /api/groupes/{id}/soldes`.
 - Membres : `GET` et `POST /api/membres`; `GET`, `PUT` et `DELETE /api/membres/{id}`. La liste accepte le filtre facultatif `groupeId`.
 - Dépenses : `GET` et `POST /api/depenses`; `GET`, `PUT` et `DELETE /api/depenses/{id}`. La liste accepte le filtre facultatif `groupeId`.
+- Authentification publique : `POST /api/auth/inscription` et `POST /api/auth/connexion`.
 
-Les ressources sont échangées sous forme de DTO JSON. Une dépense vérifie que son payeur et ses participants appartiennent au groupe choisi. Un membre associé à une dépense ne peut pas être supprimé ni déplacé vers un autre groupe.
+Les routes de groupes, membres et dépenses exigent un jeton Bearer JWT. Swagger, OpenAPI, les routes d'authentification et l'endpoint de santé restent publics. Les ressources sont échangées sous forme de DTO JSON. Une dépense vérifie que son payeur et ses participants appartiennent au groupe choisi. Un membre associé à une dépense ne peut pas être supprimé ni déplacé vers un autre groupe.
 
-Une base vide est initialisée avec un groupe et des données de démonstration.
+Une base vide est initialisée avec un administrateur, un groupe et des données de démonstration.
 
 Lorsque le backend est lancé directement, Swagger UI est disponible sur `http://localhost:8080/swagger` et le document OpenAPI JSON sur `http://localhost:8080/v3/api-docs`. Avec Docker Compose, le backend est accessible sur le port `5000`.

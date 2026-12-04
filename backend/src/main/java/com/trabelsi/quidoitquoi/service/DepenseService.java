@@ -1,7 +1,6 @@
 package com.trabelsi.quidoitquoi.service;
 
 import com.trabelsi.quidoitquoi.depot.DepenseDepot;
-import com.trabelsi.quidoitquoi.depot.GroupeDepot;
 import com.trabelsi.quidoitquoi.depot.MembreDepot;
 import com.trabelsi.quidoitquoi.dto.DepenseReponse;
 import com.trabelsi.quidoitquoi.dto.DepenseRequete;
@@ -12,7 +11,6 @@ import com.trabelsi.quidoitquoi.modele.Groupe;
 import com.trabelsi.quidoitquoi.modele.Membre;
 import java.util.HashSet;
 import java.util.List;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,20 +19,32 @@ import org.springframework.transaction.annotation.Transactional;
 public class DepenseService {
 
     private final DepenseDepot depenseDepot;
-    private final GroupeDepot groupeDepot;
     private final MembreDepot membreDepot;
+    private final AccesGroupeService accesGroupeService;
 
-    public DepenseService(DepenseDepot depenseDepot, GroupeDepot groupeDepot, MembreDepot membreDepot) {
+    public DepenseService(
+            DepenseDepot depenseDepot,
+            MembreDepot membreDepot,
+            AccesGroupeService accesGroupeService) {
         this.depenseDepot = depenseDepot;
-        this.groupeDepot = groupeDepot;
         this.membreDepot = membreDepot;
+        this.accesGroupeService = accesGroupeService;
     }
 
     @Transactional(readOnly = true)
     public List<DepenseReponse> lister(Long groupeId) {
-        List<Depense> depenses = groupeId == null
-                ? depenseDepot.findAll(Sort.by(Sort.Direction.DESC, "date", "id"))
-                : depenseDepot.findByGroupe_IdOrderByDateDescIdDesc(groupeId);
+        List<Depense> depenses;
+        if (groupeId == null) {
+            List<Long> groupesIds = accesGroupeService.listerGroupesAccessibles().stream()
+                    .map(Groupe::getId)
+                    .toList();
+            depenses = groupesIds.isEmpty()
+                    ? List.of()
+                    : depenseDepot.findAllByGroupe_IdInOrderByDateDescIdDesc(groupesIds);
+        } else {
+            accesGroupeService.trouverGroupeAccessible(groupeId);
+            depenses = depenseDepot.findByGroupe_IdOrderByDateDescIdDesc(groupeId);
+        }
         return depenses.stream().map(this::convertir).toList();
     }
 
@@ -44,7 +54,7 @@ public class DepenseService {
     }
 
     public DepenseReponse creer(DepenseRequete requete) {
-        Groupe groupe = trouverGroupe(requete.groupeId());
+        Groupe groupe = accesGroupeService.trouverGroupeAccessible(requete.groupeId());
         Membre payeur = trouverMembre(requete.payeurId());
         List<Membre> participants = trouverParticipants(requete.participantsIds());
         verifierAppartenance(groupe, payeur, participants);
@@ -61,7 +71,7 @@ public class DepenseService {
 
     public DepenseReponse modifier(Long id, DepenseRequete requete) {
         Depense depense = trouverDepense(id);
-        Groupe groupe = trouverGroupe(requete.groupeId());
+        Groupe groupe = accesGroupeService.trouverGroupeAccessible(requete.groupeId());
         Membre payeur = trouverMembre(requete.payeurId());
         List<Membre> participants = trouverParticipants(requete.participantsIds());
         verifierAppartenance(groupe, payeur, participants);
@@ -80,21 +90,19 @@ public class DepenseService {
     }
 
     private Depense trouverDepense(Long id) {
-        return depenseDepot.findById(id)
+        Depense depense = depenseDepot.findById(id)
                 .orElseThrow(() -> new RessourceIntrouvableException(
                         "La dépense demandée n'existe pas."));
-    }
-
-    private Groupe trouverGroupe(Long id) {
-        return groupeDepot.findById(id)
-                .orElseThrow(() -> new RessourceIntrouvableException(
-                        "Le groupe demandé n'existe pas."));
+        accesGroupeService.trouverGroupeAccessible(depense.getGroupe().getId());
+        return depense;
     }
 
     private Membre trouverMembre(Long id) {
-        return membreDepot.findById(id)
+        Membre membre = membreDepot.findById(id)
                 .orElseThrow(() -> new RessourceIntrouvableException(
                         "Le membre demandé n'existe pas."));
+        accesGroupeService.trouverGroupeAccessible(membre.getGroupe().getId());
+        return membre;
     }
 
     private List<Membre> trouverParticipants(List<Long> participantsIds) {
@@ -111,6 +119,8 @@ public class DepenseService {
             throw new RessourceIntrouvableException(
                     "Un ou plusieurs participants demandés n'existent pas.");
         }
+        participants.forEach(membre ->
+                accesGroupeService.trouverGroupeAccessible(membre.getGroupe().getId()));
         return participants;
     }
 
