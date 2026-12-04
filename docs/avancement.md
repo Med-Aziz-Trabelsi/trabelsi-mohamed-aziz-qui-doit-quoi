@@ -18,14 +18,15 @@
 - Documentation OpenAPI ajoutée pour tous les endpoints et DTO; Swagger UI est accessible sur `/swagger`.
 - Vérification réussie : `.\mvnw.cmd clean test` depuis `backend/` (13 tests), dont les tests du contrat OpenAPI et de Swagger UI.
 - `git diff --check` réussi.
+- Phase 4 fusionnée via la PR #8; l'Issue #7 est clôturée et sa carte est dans « Terminé ».
 
 ## En cours
 
-- Phase 4 — Documentation Swagger : implémentation terminée, revue en attente.
+- Aucune phase en cours; la phase 5 attend la validation de son plan.
 
 ## Prochaine etape
 
-- Phase 5 — conteneuriser l'application, après validation de la phase 4.
+- Phase 5 — conteneuriser l'application, après validation de son plan.
 
 ## Points a suivre
 
