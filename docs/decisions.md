@@ -146,3 +146,12 @@
 - **Responsive :** adapter navigation, cartes, formulaires, soldes et membres aux écrans étroits; le seuil minimal testé est 320 px et aucune largeur fixe minimale ne doit provoquer de débordement horizontal.
 - **Permissions :** utiliser le champ `peutAdministrer` existant pour masquer les actions de gestion dans une carte de groupe aux collaborateurs; le backend reste l'autorité pour les contrôles d'accès.
 - **Périmètre :** ne modifier ni le contrat REST ni les règles métier; les améliorations portent sur la présentation et la cohérence visuelle des pages existantes.
+
+## Phase 16 — Préparation de la soutenance
+
+- **Durée :** limiter le scénario technique à cinq minutes; construire et démarrer les conteneurs avant la présentation pour ne pas inclure le temps du premier build.
+- **Données :** utiliser le groupe de démonstration initialisé automatiquement sur une base vide; ne pas dépendre de l'inscription email ou d'un fournisseur SMTP pendant la soutenance.
+- **Swagger :** montrer l'interface `/swagger`, le contrat `/v3/api-docs`, une connexion avec les paramètres locaux et une requête protégée par JWT.
+- **Secrets :** garder `.env` local et ignoré par Git; ne jamais projeter ou communiquer le mot de passe administrateur ni le jeton Bearer.
+- **Compétences :** présenter les signaux Angular comme la gestion de l'état d'interface, distincte du transport HTTP effectué par `HttpClient`/RxJS; l'assistance IA ne remplace ni la compréhension ni la validation de l'étudiant.
+- **Données persistantes :** arrêter la démonstration avec `docker compose down` sans `--volumes`, afin de préserver le volume PostgreSQL.

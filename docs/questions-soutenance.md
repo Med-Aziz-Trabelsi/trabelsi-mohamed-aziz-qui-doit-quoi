@@ -341,3 +341,21 @@
 5. **Pourquoi masquer certaines actions de groupe aux collaborateurs ?**
 
    Les actions d'administration sont affichées seulement lorsque le groupe indique que le compte peut administrer. Cette condition améliore la clarté de l'interface, tandis que l'API conserve la responsabilité d'autoriser ou de refuser chaque opération.
+
+## Phase 16 — Démonstration et compétences
+
+1. **Comment tester l'API depuis Swagger ?**
+
+   Ouvrir `/swagger`, consulter les opérations et leurs schémas, puis exécuter `POST /api/auth/connexion` avec le compte local de démonstration. Après avoir renseigné le JWT dans **Authorize**, on peut appeler les routes protégées, par exemple `GET /api/groupes` et `GET /api/groupes/{id}/soldes`. Le document OpenAPI brut est accessible sur `/v3/api-docs`.
+
+2. **À quoi servent les signaux Angular dans le projet ?**
+
+   Un `signal` contient un état réactif, comme la liste des groupes ou l'état de chargement. `set` et `update` modifient cet état; `computed` calcule une vue dérivée, par exemple le tri. Le signal met à jour l'interface lorsque l'état change; `HttpClient` et RxJS gèrent toujours les requêtes réseau asynchrones.
+
+3. **Comment Docker Compose aide-t-il la démonstration ?**
+
+   Il démarre PostgreSQL, le backend et Angular ensemble. Après `docker compose up --build -d` et la vérification avec `docker compose ps`, l'application est sur le port 4200 et l'API/Swagger sur le port 5000.
+
+4. **Quel a été le rôle de l'assistance IA ?**
+
+   Elle a aidé à explorer le code, proposer des modifications et exécuter des vérifications. L'étudiant doit toutefois expliquer les décisions, comprendre le code livré et vérifier les résultats; l'assistance ne remplace pas cette responsabilité.
