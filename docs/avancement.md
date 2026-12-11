@@ -72,7 +72,13 @@
 
 ## Prochaine étape
 
-- Préparer la synchronisation GitHub des phases locales après revue des changements et validation des vérifications.
+- Répéter la démonstration technique de cinq minutes à partir du [scénario de démonstration](./scenario-demo.md) et de la [synthèse des compétences](./competences-techniques.md).
+
+## Phase 16 — Préparation de la soutenance
+
+- Scénario technique condensé en cinq minutes : lancement Docker Compose, parcours des groupes et soldes, Swagger/OpenAPI, appel authentifié avec JWT et explication des signaux Angular.
+- Nouvelle synthèse des compétences techniques mobilisées, incluant frontend, backend, sécurité, tests, Docker, GitHub et usage responsable de l'assistance IA.
+- Les consignes rappellent de garder les secrets dans `.env`, de ne pas projeter les identifiants ou jetons, et de préserver le volume PostgreSQL lors de l'arrêt.
 
 ## Points a suivre
 
