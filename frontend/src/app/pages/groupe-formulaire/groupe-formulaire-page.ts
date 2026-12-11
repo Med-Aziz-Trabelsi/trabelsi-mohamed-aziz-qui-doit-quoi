@@ -5,12 +5,15 @@ import { GroupeService } from '../../core/services/groupe.service';
 import { messageErreurApi } from '../../core/api/message-erreur';
 import { GroupeRequete } from '../../core/modeles/groupe';
 
+const DEVISE_PERSONNALISEE = 'AUTRE';
+const DEVISES_PREDEFINIES = ['USD', 'EUR', 'TND'] as const;
+
 @Component({
   selector: 'app-groupe-formulaire-page',
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './groupe-formulaire-page.html',
-  styleUrl: './groupe-formulaire-page.scss'
+  styleUrl: './groupe-formulaire-page.scss',
 })
 export class GroupeFormulairePage implements OnInit {
   private readonly fb = inject(FormBuilder);
@@ -26,7 +29,8 @@ export class GroupeFormulairePage implements OnInit {
   readonly formulaire = this.fb.nonNullable.group({
     nom: ['', [Validators.required, Validators.maxLength(100)]],
     description: ['', Validators.maxLength(500)],
-    devise: ['EUR', [Validators.required, Validators.pattern(/^[A-Z]{3}$/)]]
+    deviseSelectionnee: ['USD', Validators.required],
+    devisePersonnalisee: [''],
   });
 
   ngOnInit(): void {
@@ -43,18 +47,34 @@ export class GroupeFormulairePage implements OnInit {
         this.formulaire.patchValue({
           nom: groupe.nom,
           description: groupe.description ?? '',
-          devise: groupe.devise
+          deviseSelectionnee: this.estDevisePredefinie(groupe.devise)
+            ? groupe.devise
+            : DEVISE_PERSONNALISEE,
+          devisePersonnalisee: this.estDevisePredefinie(groupe.devise) ? '' : groupe.devise,
         });
+        this.mettreAJourValidationDevise();
         this.chargement.set(false);
       },
       error: (erreur: unknown) => {
         this.erreur.set(messageErreurApi(erreur, 'Le chargement du groupe a échoué.'));
         this.chargement.set(false);
-      }
+      },
     });
   }
 
+  mettreAJourValidationDevise(): void {
+    const controle = this.formulaire.controls.devisePersonnalisee;
+    if (this.formulaire.controls.deviseSelectionnee.value === DEVISE_PERSONNALISEE) {
+      controle.setValidators([Validators.required, Validators.pattern(/^[A-Za-z]{3}$/)]);
+    } else {
+      controle.clearValidators();
+      controle.setValue('', { emitEvent: false });
+    }
+    controle.updateValueAndValidity({ emitEvent: false });
+  }
+
   soumettre(): void {
+    this.mettreAJourValidationDevise();
     if (this.formulaire.invalid || this.enregistrement()) {
       this.formulaire.markAllAsTouched();
       return;
@@ -62,7 +82,16 @@ export class GroupeFormulairePage implements OnInit {
 
     this.enregistrement.set(true);
     this.erreur.set(null);
-    const requete: GroupeRequete = this.formulaire.getRawValue();
+    const valeurs = this.formulaire.getRawValue();
+    const devise =
+      valeurs.deviseSelectionnee === DEVISE_PERSONNALISEE
+        ? valeurs.devisePersonnalisee.trim().toUpperCase()
+        : valeurs.deviseSelectionnee;
+    const requete: GroupeRequete = {
+      nom: valeurs.nom,
+      description: valeurs.description,
+      devise,
+    };
     const groupeId = this.groupeId();
     const operation = groupeId
       ? this.groupeService.modifier(groupeId, requete)
@@ -75,7 +104,11 @@ export class GroupeFormulairePage implements OnInit {
       error: (erreur: unknown) => {
         this.erreur.set(messageErreurApi(erreur, 'L’enregistrement du groupe a échoué.'));
         this.enregistrement.set(false);
-      }
+      },
     });
+  }
+
+  private estDevisePredefinie(devise: string): devise is (typeof DEVISES_PREDEFINIES)[number] {
+    return DEVISES_PREDEFINIES.some((devisePredefinie) => devisePredefinie === devise);
   }
 }

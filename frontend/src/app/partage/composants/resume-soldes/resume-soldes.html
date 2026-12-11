@@ -1,13 +1,12 @@
 <ul class="soldes">
   @for (solde of soldes; track solde.membreId) {
-    <li class="solde">
+    <li
+      class="solde"
+      [class.solde--positif]="solde.solde > 0"
+      [class.solde--negatif]="solde.solde < 0"
+    >
       <span>{{ solde.nom }}</span>
-      <strong
-        [class.solde--positif]="solde.solde > 0"
-        [class.solde--negatif]="solde.solde < 0"
-      >
-        {{ solde.solde | soldeLibelle: devise }}
-      </strong>
+      <strong>{{ solde.solde | soldeLibelle: devise }}</strong>
     </li>
   } @empty {
     <li class="vide">Aucun solde à afficher.</li>

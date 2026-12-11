@@ -9,4 +9,8 @@ public interface UtilisateurDepot extends JpaRepository<Utilisateur, Long> {
     Optional<Utilisateur> findByEmailIgnoreCase(String email);
 
     boolean existsByEmailIgnoreCase(String email);
+
+    boolean existsByNomUtilisateurIgnoreCase(String nomUtilisateur);
+
+    Optional<Utilisateur> findByNomUtilisateurIgnoreCase(String nomUtilisateur);
 }

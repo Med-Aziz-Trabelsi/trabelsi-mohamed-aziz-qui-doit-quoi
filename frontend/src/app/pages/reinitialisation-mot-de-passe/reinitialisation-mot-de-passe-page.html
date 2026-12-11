@@ -1,0 +1,62 @@
+<section class="courriel-action" aria-labelledby="titre-nouveau-mot-de-passe">
+  <p class="surtitre">Sécurité du compte</p>
+  <h1 id="titre-nouveau-mot-de-passe">Choisir un nouveau mot de passe</h1>
+
+  @if (erreur()) {
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+  }
+  @if (succes()) {
+    <p class="succes" role="status">
+      Le mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.
+    </p>
+    <a class="bouton" routerLink="/connexion">Aller à la connexion</a>
+  } @else if (jetonPresent) {
+    <p class="description">Choisissez un mot de passe d’au moins 12 caractères.</p>
+    <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
+      <label for="nouveauMotDePasse">Nouveau mot de passe</label>
+      <input
+        id="nouveauMotDePasse"
+        type="password"
+        formControlName="nouveauMotDePasse"
+        autocomplete="new-password"
+        minlength="12"
+        maxlength="64"
+        required
+      />
+      @if (
+        formulaire.controls.nouveauMotDePasse.touched &&
+        formulaire.controls.nouveauMotDePasse.invalid
+      ) {
+        <p class="erreur-champ">Le mot de passe doit comporter entre 12 et 64 caractères.</p>
+      }
+
+      <label for="confirmationMotDePasse">Confirmer le nouveau mot de passe</label>
+      <input
+        id="confirmationMotDePasse"
+        type="password"
+        formControlName="confirmationMotDePasse"
+        autocomplete="new-password"
+        maxlength="64"
+        required
+      />
+      @if (
+        formulaire.controls.confirmationMotDePasse.touched &&
+        formulaire.controls.confirmationMotDePasse.invalid
+      ) {
+        <p class="erreur-champ">Confirmez votre nouveau mot de passe.</p>
+      }
+      @if (
+        formulaire.hasError('motsDePasseDifferents') &&
+        formulaire.controls.confirmationMotDePasse.touched
+      ) {
+        <p class="erreur-champ">Les mots de passe ne correspondent pas.</p>
+      }
+
+      <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+        {{ envoiEnCours() ? 'Veuillez patienter…' : 'Réinitialiser le mot de passe' }}
+      </button>
+    </form>
+  }
+
+  <p class="lien-alternatif"><a routerLink="/connexion">Retour à la connexion</a></p>
+</section>

@@ -91,7 +91,16 @@ public class SecuriteConfiguration {
                 .authorizeHttpRequests(autorisations -> autorisations
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(
-                                "/api/auth/**",
+                                HttpMethod.POST,
+                                "/api/auth/inscription",
+                                "/api/auth/connexion",
+                                "/api/auth/verification-courriel",
+                                "/api/auth/renvoyer-verification",
+                                "/api/auth/reinitialisation")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.PUT, "/api/auth/reinitialisation")
+                        .permitAll()
+                        .requestMatchers(
                                 "/actuator/health",
                                 "/actuator/health/**",
                                 "/swagger",

@@ -5,6 +5,7 @@ import { SoldeLibellePipe } from './solde-libelle.pipe';
 describe('pipes monétaires', () => {
   it('formate un montant dans la devise demandée', () => {
     expect(new MontantPipe().transform(12.5, 'EUR')).toContain('12,50');
+    expect(new MontantPipe().transform(12.345, 'TND')).toContain('12,345');
   });
 
   it('décrit un solde positif, négatif ou nul en français', () => {

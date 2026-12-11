@@ -10,8 +10,10 @@ public record GroupeReponse(
         String nom,
         @Schema(description = "Description du groupe.", example = "Dépenses du week-end.")
         String description,
-        @Schema(description = "Code ISO 4217 de la devise.", example = "EUR")
+        @Schema(description = "Code de devise de trois lettres majuscules.", example = "USD")
         String devise,
         @Schema(description = "Date et heure de création du groupe.", example = "2026-01-15T10:30:00")
-        LocalDateTime dateCreation) {
+        LocalDateTime dateCreation,
+        @Schema(description = "Indique si le compte courant peut administrer le groupe.", example = "true")
+        boolean peutAdministrer) {
 }

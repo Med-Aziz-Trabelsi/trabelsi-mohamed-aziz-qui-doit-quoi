@@ -24,8 +24,8 @@
 
 ## Phase 3 — Calcul des soldes
 
-- **Précision monétaire :** convertir les montants validés en centimes entiers pour les répartitions; reconvertir en `BigDecimal` à l'échelle 2 pour les réponses.
-- **Centimes restants :** trier les participants par identifiant croissant et attribuer un centime supplémentaire aux premiers jusqu'à épuisement du reste.
+- **Précision monétaire :** convertir les montants validés en unités mineures entières selon le nombre de décimales de la devise; reconvertir en `BigDecimal` à l'échelle correspondante pour les réponses.
+- **Unités mineures restantes :** trier les participants par identifiant croissant et attribuer une unité mineure supplémentaire aux premiers jusqu'à épuisement du reste.
 - **Solde :** calculer pour chaque membre le total payé moins les parts dues; chaque dépense répartie exactement conserve une somme de soldes nulle.
 - **API :** exposer les soldes avec `GET /api/groupes/{id}/soldes` et un DTO dédié.
 
@@ -90,3 +90,59 @@
 - **Sources et assistance :** référencer les documentations officielles et déclarer l'utilisation de GitHub Copilot dans le README et le rapport.
 - **Vérification Docker :** conserver les ports par défaut du projet dans `docker-compose.yml`; le test final depuis un clone propre avec `docker compose up --build -d` a validé le démarrage sur les ports 4200 et 5000, la santé des services et l'accès à Swagger/OpenAPI.
 - **Formatage :** utiliser Prettier déjà présent dans les dépendances frontend pour vérifier les documents Markdown sans ajouter d'outil.
+
+## Phase 11 — Améliorations Angular
+
+- **Devises de groupe :** proposer USD, EUR et TND (affiché comme DT) et utiliser USD pour les nouveaux groupes.
+- **Codes personnalisés :** accepter un code de trois lettres, normalisé en majuscules, conformément au contrat backend; conserver les codes existants qui ne figurent pas dans la liste.
+- **Précision :** utiliser la précision ISO de la devise pour saisir et répartir les montants (notamment trois décimales pour TND et zéro pour JPY); appliquer deux décimales aux codes personnalisés non reconnus.
+- **Montants existants :** changer la devise d'un groupe ne convertit pas ses montants; l'interface l'indique dans le formulaire.
+- **Changement de devise :** refuser une devise dont la précision ne permettrait pas de représenter les dépenses enregistrées, afin d'éviter tout arrondi silencieux.
+- **Schéma PostgreSQL :** conserver `ddl-auto=update` et déclarer la colonne montant en `numeric(13,3)`; une vérification sur une base PostgreSQL isolée confirme l'élargissement depuis `numeric(12,2)` sans modifier la valeur déjà stockée.
+- **Accueil public :** afficher la page de présentation à la racine pour les visiteurs; rediriger les utilisateurs authentifiés vers `/groupes`.
+- **Accès privé :** conserver la garde d'authentification sur les groupes et les pages financières; les liens d'accueil réutilisent les routes existantes d'inscription et de connexion.
+- **Contenu :** présenter uniquement les flux déjà disponibles (groupes, dépenses et soldes); ne pas suggérer les invitations ou autres fonctions encore planifiées.
+
+## Phase 12 — Profil et changement de mot de passe
+
+- **Données du profil :** afficher le courriel et le rôle du compte en lecture seule; le rôle est toujours contrôlé par le backend.
+- **Changement de mot de passe :** exiger le mot de passe actuel, valider le nouveau selon la politique existante (12 à 64 caractères et 72 octets UTF-8 maximum), puis enregistrer uniquement son empreinte BCrypt.
+- **API :** protéger `PUT /api/auth/mot-de-passe`; seules l'inscription et la connexion restent publiques sous `/api/auth`.
+- **Session :** conserver la session courante; l'architecture JWT stateless ne révoque pas les jetons déjà émis, qui expirent normalement.
+- **Courriel :** reporter la modification d'adresse et la récupération du mot de passe jusqu'à la mise en place de la vérification email.
+
+## Phase 13 — Vérification email et récupération
+
+- **Nouvelles inscriptions :** créer les comptes non vérifiés et envoyer un lien de confirmation; interdire la connexion tant que le lien n'a pas été consommé.
+- **Comptes existants :** ajouter le champ de vérification avec une valeur par défaut vraie afin de conserver leur accès lors de l'évolution du schéma.
+- **Jetons d'action :** générer des valeurs aléatoires, ne stocker que leur empreinte SHA-256, limiter leur durée de vie et leur usage à une seule consommation; les remplacements invalident les précédents.
+- **Durées :** 24 heures pour confirmer une adresse et 30 minutes pour réinitialiser un mot de passe.
+- **Réinitialisation :** retourner le même message public que le compte existe ou non; limiter les demandes répétées par compte.
+- **SMTP :** utiliser une configuration générique externe; les identifiants résident dans `.env` local. Une erreur de configuration ou d'envoi est explicite et empêche l'inscription non vérifiée de rester enregistrée.
+- **Santé Actuator :** désactiver le contrôle mail automatique, car SMTP est optionnel et son absence ne doit pas empêcher le démarrage de l'application; les actions email contrôlent explicitement la configuration et l'envoi.
+- **Frontend :** garder les actions de vérification et de récupération publiques, mais laisser le changement de mot de passe sous authentification; aucune session JWT n'est ouverte à l'inscription.
+- **Tests automatisés :** utiliser un expéditeur simulé pour vérifier les parcours et les erreurs sans dépendre d'un fournisseur externe; la réception réelle est validée séparément avec Gmail.
+- **Gmail en développement :** documenter `smtp.gmail.com:587`, la validation en deux étapes et un mot de passe d'application conservé dans `.env`; `MAIL_USERNAME` et `APP_EMAIL_FROM` désignent le même compte Gmail.
+- **Transport SMTP :** exiger STARTTLS, fixer l'encodage par défaut à UTF-8 et borner les délais de connexion, lecture et écriture à 10 secondes. Le SMTP reste facultatif au démarrage.
+- **Validation manuelle :** tester les parcours existants avec un compte dédié plutôt qu'un endpoint d'envoi libre, qui exposerait l'application à un usage de relais/spam. La réception Gmail du lien de vérification et sa consommation ont été confirmées; le compte temporaire et ses jetons ont ensuite été supprimés.
+
+## Phase 14 — Invitations de groupe
+
+- **Identité d'invitation :** inviter par nom d'utilisateur unique, normalisé sans distinction de casse; le courriel reste l'identifiant de connexion et le destinataire du lien.
+- **Éligibilité :** exiger un compte existant avec une adresse vérifiée; aucune invitation ne crée de compte.
+- **Acceptation :** stocker l'empreinte SHA-256 d'un jeton aléatoire valable sept jours; l'acceptation requiert une session du compte ciblé et invalide le jeton après usage. Un nouvel envoi invalide l'invitation précédente pour ce même couple compte/groupe.
+- **Accès financier :** relier le compte accepté au participant existant seulement lorsque sa correspondance dans le groupe est unique. Une correspondance ambiguë retourne un conflit et ne fusionne ni participants ni dépenses.
+- **Rôle collaborateur :** autoriser la consultation du groupe et la création/modification des dépenses; réserver au propriétaire l'administration du groupe, des membres, des invitations et la suppression des ressources.
+- **Compatibilité :** le nom d'utilisateur demeure facultatif pour les comptes historiques jusqu'à sa définition dans le profil; les membres financiers sans compte conservent le parcours manuel existant.
+- **Frontend :** afficher la gestion des invitations uniquement au propriétaire et proposer une page d'acceptation protégée pour le compte destinataire.
+- **Vérification :** tests backend de droits, d'éligibilité, de jetons, d'expiration et d'ambiguïté; tests frontend et build Angular. Le test Docker/navigateur confirme l'affichage réservé au propriétaire, la validation locale du nom d'utilisateur et le message 404 pour un compte inexistant. Aucun courriel réel n'a été envoyé; le parcours positif reste vérifié par tests automatisés.
+
+## Phase 15 — Refonte visuelle
+
+- **Direction visuelle :** retenir le concept « carnet de comptes collectif », avec un fond papier clair, une encre bleu nuit et des accents teal, corail et safran liés aux dépenses partagées.
+- **Dépendances :** privilégier les polices système et le CSS local; ne pas ajouter de bibliothèque ni de ressource distante pour le thème.
+- **Architecture des styles :** centraliser les tokens, états communs, boutons, focus clavier et réduction des animations dans les styles partagés; garder les règles propres aux pages dans leurs feuilles SCSS.
+- **Accessibilité :** conserver un focus clavier nettement visible, réduire les animations avec `prefers-reduced-motion` et utiliser des nuances plus foncées pour les textes accentués afin de respecter le contraste.
+- **Responsive :** adapter navigation, cartes, formulaires, soldes et membres aux écrans étroits; le seuil minimal testé est 320 px et aucune largeur fixe minimale ne doit provoquer de débordement horizontal.
+- **Permissions :** utiliser le champ `peutAdministrer` existant pour masquer les actions de gestion dans une carte de groupe aux collaborateurs; le backend reste l'autorité pour les contrôles d'accès.
+- **Périmètre :** ne modifier ni le contrat REST ni les règles métier; les améliorations portent sur la présentation et la cohérence visuelle des pages existantes.

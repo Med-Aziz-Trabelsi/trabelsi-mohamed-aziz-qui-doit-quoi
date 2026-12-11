@@ -3,6 +3,7 @@ export interface MembreReponse {
   nom: string;
   email: string;
   groupeId: number;
+  compteLie: boolean;
 }
 
 export interface MembreRequete {

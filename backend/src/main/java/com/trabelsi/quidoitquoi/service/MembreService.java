@@ -52,18 +52,24 @@ public class MembreService {
     }
 
     public MembreReponse creer(MembreRequete requete) {
-        Groupe groupe = accesGroupeService.trouverGroupeAccessible(requete.groupeId());
+        Groupe groupe = accesGroupeService.trouverGroupeProprietaire(requete.groupeId());
         Membre membre = new Membre(requete.nom().trim(), requete.email().trim(), groupe);
         return convertir(membreDepot.save(membre));
     }
 
     public MembreReponse modifier(Long id, MembreRequete requete) {
         Membre membre = trouverMembre(id);
-        Groupe nouveauGroupe = accesGroupeService.trouverGroupeAccessible(requete.groupeId());
+        Groupe nouveauGroupe = accesGroupeService.trouverGroupeProprietaire(requete.groupeId());
+        accesGroupeService.trouverGroupeProprietaire(membre.getGroupe().getId());
         if (!membre.getGroupe().getId().equals(nouveauGroupe.getId())
                 && (depenseDepot.existsByPayeur_Id(id) || depenseDepot.existsByParticipants_Id(id))) {
             throw new ConflitMetierException(
                     "Le groupe de ce membre ne peut pas être modifié, car il est associé à une dépense.");
+        }
+        if (membre.getUtilisateur() != null
+                && !membre.getUtilisateur().getEmail().equalsIgnoreCase(requete.email().trim())) {
+            throw new ConflitMetierException(
+                    "Le courriel d'un membre lié à un compte ne peut pas être modifié ici.");
         }
         membre.setNom(requete.nom().trim());
         membre.setEmail(requete.email().trim());
@@ -73,6 +79,7 @@ public class MembreService {
 
     public void supprimer(Long id) {
         Membre membre = trouverMembre(id);
+        accesGroupeService.trouverGroupeProprietaire(membre.getGroupe().getId());
         if (depenseDepot.existsByPayeur_Id(id) || depenseDepot.existsByParticipants_Id(id)) {
             throw new ConflitMetierException(
                     "Ce membre ne peut pas être supprimé, car il est associé à une dépense.");
@@ -90,6 +97,10 @@ public class MembreService {
 
     private MembreReponse convertir(Membre membre) {
         return new MembreReponse(
-                membre.getId(), membre.getNom(), membre.getEmail(), membre.getGroupe().getId());
+                membre.getId(),
+                membre.getNom(),
+                membre.getEmail(),
+                membre.getGroupe().getId(),
+                membre.getUtilisateur() != null);
     }
 }

@@ -41,6 +41,12 @@ public class GestionnaireErreursGlobal {
         return construireReponse(HttpStatus.BAD_REQUEST, exception.getMessage(), requete);
     }
 
+    @ExceptionHandler(ServiceCourrielIndisponibleException.class)
+    public ResponseEntity<ErreurReponse> traiterServiceCourrielIndisponible(
+            ServiceCourrielIndisponibleException exception, HttpServletRequest requete) {
+        return construireReponse(HttpStatus.SERVICE_UNAVAILABLE, exception.getMessage(), requete);
+    }
+
     @ExceptionHandler(ConflitMetierException.class)
     public ResponseEntity<ErreurReponse> traiterConflit(
             ConflitMetierException exception, HttpServletRequest requete) {

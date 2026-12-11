@@ -14,17 +14,22 @@
 
 ## Démonstration fonctionnelle
 
-1. Se connecter avec le compte administrateur configuré localement, sans afficher ni partager son mot de passe.
-2. Créer un groupe de démonstration avec un nom, une description et la devise EUR.
-3. Ajouter trois membres au groupe.
-4. Créer une dépense de 10,00 € payée par l'un des membres et répartie entre les trois participants.
-5. Montrer la dépense et le résumé des soldes; expliquer la répartition 3,34 €, 3,33 € et 3,33 €.
-6. Vérifier que la somme des soldes affichés est nulle.
-7. Montrer la page de connexion puis l'inscription sans saisir ni projeter de donnée personnelle réelle.
+1. Présenter l'accueil public et ses liens vers l'inscription et la connexion.
+2. Se connecter avec le compte administrateur configuré localement, sans afficher ni partager son mot de passe.
+3. Optionnellement, avec un compte jetable, ouvrir le profil et présenter le courriel, le rôle et le formulaire de changement de mot de passe; ne pas modifier le compte administrateur de démonstration.
+4. Créer un groupe de démonstration avec un nom et une description, puis choisir EUR pour le scénario (USD est proposé par défaut; EUR et TND sont disponibles).
+5. Ajouter trois membres au groupe.
+6. Créer une dépense de 10,00 € payée par l'un des membres et répartie entre les trois participants.
+7. Montrer la dépense et le résumé des soldes; expliquer la répartition 3,34 €, 3,33 € et 3,33 €.
+8. Vérifier que la somme des soldes affichés est nulle.
+9. Présenter les formulaires de connexion et d'inscription sans saisir ni projeter de donnée personnelle réelle.
+10. Si un serveur SMTP de démonstration est configuré, inscrire un compte jetable, ouvrir le lien reçu, puis illustrer la demande et la consommation d'un lien de récupération. Ne pas utiliser une adresse ni un compte personnel.
+
+Sans SMTP configuré, ne pas présenter l'inscription comme réussie : l'application affiche l'indisponibilité du service et annule la création du nouveau compte. La délivrabilité réelle n'est pas couverte par les tests automatisés.
 
 ## Démonstration technique
 
-1. Ouvrir Swagger UI et présenter les routes de groupes, membres, dépenses, soldes et authentification.
+1. Ouvrir Swagger UI et présenter les routes de groupes, membres, dépenses, soldes, authentification, vérification email, récupération et changement de mot de passe.
 2. Montrer un pipe de formatage de montant dans `frontend/src/app/partage/pipes/montant.pipe.ts`.
 3. Montrer le validateur de dépense dans `frontend/src/app/partage/validateurs/depense-validateurs.ts`.
 4. Montrer un signal d'état dans un service Angular, par exemple `frontend/src/app/core/services/groupe.service.ts`.

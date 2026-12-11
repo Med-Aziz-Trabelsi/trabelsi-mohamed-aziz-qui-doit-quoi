@@ -35,13 +35,44 @@
 - Phase 10 — Finitions achevée et fusionnée dans `main` via la PR #14 le 4 décembre 2026; l'Issue #12 est clôturée et la carte du projet est dans « Terminé ».
 - Vérification finale depuis un clone propre avec `docker compose up --build -d` sur les ports 4200 et 5000 réussie : base et backend sains, frontend HTTP 200, Swagger et routes OpenAPI accessibles.
 
-## En cours
+## Phases locales non fusionnées
 
-- Aucune phase de développement en cours.
+- Phase 11 — Tranche devises terminée localement : sélecteur USD/EUR/TND et code personnalisé, précision monétaire adaptée à la devise, et refus des changements qui arrondiraient une dépense existante. Les groupes existants gardent leur devise; aucune conversion n'est effectuée.
+- Vérifications réussies : frontend (43 tests), backend (22 tests), compilation Angular et `git diff --check`.
+- Vérification PostgreSQL isolée réussie : Hibernate élargit le montant existant de `numeric(12,2)` à `numeric(13,3)`, conserve sa valeur et accepte une dépense TND à trois décimales.
+- Phase 11 — Tranche accueil public terminée localement : la racine affiche une page de présentation et des liens d'inscription/connexion aux visiteurs; les utilisateurs authentifiés sont dirigés vers leurs groupes.
+- Vérifications réussies pour cette tranche : frontend (46 tests), compilation Angular, Prettier et rendu navigateur via Docker; les routes financières restent protégées.
+- Phase 12 — Profil et changement de mot de passe terminés localement : affichage du courriel et du rôle en lecture seule, changement authentifié exigeant le mot de passe actuel et confirmation du nouveau.
+- La modification du courriel et la récupération de mot de passe restent reportées à la vérification email. La session courante et les autres JWT restent valides jusqu'à leur expiration.
+- Vérifications réussies pour cette tranche : backend (23 tests), frontend (52 tests), compilation Angular, formatage Prettier et `git diff --check`.
+- Vérification navigateur via Docker réussie : affichage du profil, navigation, rejet d'une confirmation différente et rejet d'un mot de passe actuel incorrect; le parcours de succès est couvert par les tests automatisés.
+- Phase 13 — vérification email et récupération du mot de passe terminées localement : inscription en attente de confirmation, liens à usage unique et expirables, renvoi de vérification, récupération avec réponse générique et formulaire de nouveau mot de passe. Les comptes existants restent vérifiés.
+- Vérifications réussies : backend (27 tests), frontend (59 tests), compilation Angular, formatage Prettier et `git diff --check`.
+- Complément Gmail SMTP : guide adapté au transport transactionnel existant, hôte/port Gmail et options TLS renseignés dans le `.env` ignoré, encodage UTF-8 et délais SMTP limités. Aucun endpoint d'envoi arbitraire n'a été ajouté.
+- Validation Gmail réelle réussie après correction de la configuration locale : un courriel de vérification a été reçu, son lien a été ouvert et le compte temporaire a été confirmé en base.
+- Le compte de test et ses jetons ont été supprimés après confirmation; aucune adresse ni valeur secrète n'est consignée dans le dépôt.
 
-## Prochaine etape
+## Phase 14 — Invitations de groupe (implémentation locale)
 
-- Compléter les placeholders institutionnels/personnels du rapport et de la présentation, puis préparer les versions finales dans les formats exigés pour la remise.
+- Invitations par nom d'utilisateur unique et normalisé; seuls les comptes existants dont l'adresse est vérifiée sont éligibles.
+- Les invitations utilisent un jeton à usage unique et expirant; l'accès au groupe est accordé après acceptation par le compte destinataire authentifié.
+- Le collaborateur peut consulter le groupe et créer/modifier les dépenses; l'administration du groupe, des membres et des invitations ainsi que les suppressions restent réservées au propriétaire.
+- Les participants financiers historiques sont liés au compte uniquement si la correspondance est unique; aucune fusion de dépenses n'est effectuée.
+- Vérifications réussies : backend (32 tests), frontend (60 tests), build de production Angular et contrat OpenAPI.
+- Validation manuelle dans Docker/navigateur réussie : le propriétaire voit l’action d’invitation, les noms d’utilisateur invalides sont bloqués côté interface et un compte inexistant retourne une erreur claire. Aucun courriel réel n'a été envoyé; le parcours positif d'envoi et d'acceptation est couvert par les tests automatisés.
+
+## Phase 15 — Refonte visuelle (implémentation locale)
+
+- Identité visuelle « carnet de comptes collectif » appliquée au shell, à l'accueil, aux groupes, aux dépenses, aux formulaires, à l'authentification et au profil, sans changement d'API ni ajout de dépendance.
+- Styles partagés centralisés : palette, typographie, boutons, états, focus clavier et prise en compte de `prefers-reduced-motion`; les textes et contenus visibles restent en français.
+- Pages de groupe adaptées aux grands et petits écrans; les actions d'administration des cartes de groupe sont masquées aux collaborateurs, conformément aux permissions déjà exposées par l'API.
+- Contrastes des libellés accentués renforcés et vérifiés; suppression du débordement horizontal constaté à 320 px.
+- Vérifications réussies : frontend (62 tests dans 17 fichiers), build de production Angular, contrôle Prettier et `git diff --check`.
+- Frontend Docker reconstruit sans redémarrer le backend ni PostgreSQL. Vérification navigateur réussie sur l'accueil, l'inscription, les groupes, le détail, les formulaires de groupe et de dépense, ainsi que le profil; l'accueil et l'inscription ont été vérifiés à 320 px, l'accueil également à 768 et 1280 px. Aucun débordement horizontal n'a été détecté aux largeurs testées.
+
+## Prochaine étape
+
+- Préparer la synchronisation GitHub des phases locales après revue des changements et validation des vérifications.
 
 ## Points a suivre
 

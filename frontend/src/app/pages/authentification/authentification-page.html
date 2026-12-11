@@ -16,6 +16,27 @@
   }
 
   <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
+    @if (inscription()) {
+      <label for="nomUtilisateur">Nom d’utilisateur</label>
+      <input
+        id="nomUtilisateur"
+        type="text"
+        formControlName="nomUtilisateur"
+        autocomplete="username"
+        minlength="3"
+        maxlength="30"
+        required
+      />
+      @if (
+        formulaire.controls.nomUtilisateur.touched && formulaire.controls.nomUtilisateur.invalid
+      ) {
+        <p class="erreur-champ">
+          Choisissez un nom de 3 à 30 caractères : lettres, chiffres, points, tirets ou
+          soulignements.
+        </p>
+      }
+    }
+
     <label for="email">Adresse courriel</label>
     <input
       id="email"
@@ -51,23 +72,22 @@
 
     <button class="bouton" type="submit" [disabled]="envoiEnCours()">
       {{
-        envoiEnCours()
-          ? 'Veuillez patienter…'
-          : inscription()
-            ? 'Créer mon compte'
-            : 'Se connecter'
+        envoiEnCours() ? 'Veuillez patienter…' : inscription() ? 'Créer mon compte' : 'Se connecter'
       }}
     </button>
   </form>
 
   <p class="lien-alternatif">
-    {{
-      inscription()
-        ? 'Vous avez déjà un compte ?'
-        : 'Vous n’avez pas encore de compte ?'
-    }}
+    {{ inscription() ? 'Vous avez déjà un compte ?' : 'Vous n’avez pas encore de compte ?' }}
     <a [routerLink]="inscription() ? '/connexion' : '/inscription'">
       {{ inscription() ? 'Se connecter' : 'Créer un compte' }}
     </a>
   </p>
+  @if (!inscription()) {
+    <p class="lien-alternatif">
+      <a routerLink="/mot-de-passe-oublie">Mot de passe oublié ?</a>
+      <span aria-hidden="true"> · </span>
+      <a routerLink="/verification-courriel">Renvoyer le lien de vérification</a>
+    </p>
+  }
 </section>

@@ -20,12 +20,41 @@
         <textarea formControlName="description" rows="3" maxlength="500"></textarea>
       </label>
 
-      <label>
+      <label for="deviseSelectionnee">
         Devise
-        <input formControlName="devise" maxlength="3" autocomplete="off" />
+        <select
+          id="deviseSelectionnee"
+          formControlName="deviseSelectionnee"
+          (change)="mettreAJourValidationDevise()"
+        >
+          <option value="USD">USD — Dollar américain</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="TND">TND — Dinar tunisien (DT)</option>
+          <option value="AUTRE">Autre code…</option>
+        </select>
       </label>
-      @if (formulaire.controls.devise.touched && formulaire.controls.devise.invalid) {
-        <p class="erreur-champ">Utilisez un code de devise composé de trois lettres majuscules.</p>
+      <p class="aide">Changer la devise ne convertit pas les montants déjà enregistrés.</p>
+      @if (formulaire.controls.deviseSelectionnee.value === 'AUTRE') {
+        <label for="devisePersonnalisee">
+          Code de devise personnalisé
+          <input
+            id="devisePersonnalisee"
+            formControlName="devisePersonnalisee"
+            maxlength="3"
+            autocomplete="off"
+            autocapitalize="characters"
+            aria-describedby="aide-devise-personnalisee"
+          />
+        </label>
+        <p id="aide-devise-personnalisee" class="aide">
+          Saisissez un code de trois lettres; un code non reconnu utilise deux décimales.
+        </p>
+        @if (
+          formulaire.controls.devisePersonnalisee.touched &&
+          formulaire.controls.devisePersonnalisee.invalid
+        ) {
+          <p class="erreur-champ">Le code personnalisé doit contenir trois lettres.</p>
+        }
       }
 
       @if (erreur()) {

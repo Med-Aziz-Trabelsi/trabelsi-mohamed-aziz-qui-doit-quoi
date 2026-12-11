@@ -9,10 +9,11 @@ import { MontantPipe } from '../../pipes/montant.pipe';
   standalone: true,
   imports: [DatePipe, MontantPipe, RouterLink],
   templateUrl: './carte-depense.html',
-  styleUrl: './carte-depense.scss'
+  styleUrl: './carte-depense.scss',
 })
 export class CarteDepense {
   @Input({ required: true }) depense!: DepenseReponse;
   @Input() devise = 'EUR';
+  @Input() peutSupprimer = true;
   @Output() supprimer = new EventEmitter<DepenseReponse>();
 }

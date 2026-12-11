@@ -9,6 +9,7 @@ import com.trabelsi.quidoitquoi.exception.RessourceIntrouvableException;
 import com.trabelsi.quidoitquoi.modele.Depense;
 import com.trabelsi.quidoitquoi.modele.Groupe;
 import com.trabelsi.quidoitquoi.modele.Membre;
+import com.trabelsi.quidoitquoi.utilitaire.DeviseUtilitaire;
 import java.util.HashSet;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -55,6 +56,7 @@ public class DepenseService {
 
     public DepenseReponse creer(DepenseRequete requete) {
         Groupe groupe = accesGroupeService.trouverGroupeAccessible(requete.groupeId());
+        verifierPrecisionMontant(requete, groupe);
         Membre payeur = trouverMembre(requete.payeurId());
         List<Membre> participants = trouverParticipants(requete.participantsIds());
         verifierAppartenance(groupe, payeur, participants);
@@ -72,6 +74,7 @@ public class DepenseService {
     public DepenseReponse modifier(Long id, DepenseRequete requete) {
         Depense depense = trouverDepense(id);
         Groupe groupe = accesGroupeService.trouverGroupeAccessible(requete.groupeId());
+        verifierPrecisionMontant(requete, groupe);
         Membre payeur = trouverMembre(requete.payeurId());
         List<Membre> participants = trouverParticipants(requete.participantsIds());
         verifierAppartenance(groupe, payeur, participants);
@@ -86,7 +89,9 @@ public class DepenseService {
     }
 
     public void supprimer(Long id) {
-        depenseDepot.delete(trouverDepense(id));
+        Depense depense = trouverDepense(id);
+        accesGroupeService.trouverGroupeProprietaire(depense.getGroupe().getId());
+        depenseDepot.delete(depense);
     }
 
     private Depense trouverDepense(Long id) {
@@ -134,6 +139,15 @@ public class DepenseService {
         if (participantHorsGroupe) {
             throw new RequeteInvalideException(
                     "Tous les participants doivent appartenir au groupe de la dépense.");
+        }
+    }
+
+    private void verifierPrecisionMontant(DepenseRequete requete, Groupe groupe) {
+        int precision = DeviseUtilitaire.nombreDecimales(groupe.getDevise());
+        if (requete.montant().stripTrailingZeros().scale() > precision) {
+            throw new RequeteInvalideException(
+                    "Le montant ne peut pas comporter plus de " + precision
+                            + " décimales pour la devise " + groupe.getDevise() + ".");
         }
     }
 

@@ -9,9 +9,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name = "membres")
+@Table(name = "membres", uniqueConstraints = @UniqueConstraint(
+        columnNames = {"groupe_id", "utilisateur_id"}))
 public class Membre {
 
     @Id
@@ -28,6 +30,10 @@ public class Membre {
     @JoinColumn(name = "groupe_id", nullable = false)
     private Groupe groupe;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "utilisateur_id")
+    private Utilisateur utilisateur;
+
     protected Membre() {
     }
 
@@ -35,6 +41,11 @@ public class Membre {
         this.nom = nom;
         this.email = email;
         this.groupe = groupe;
+    }
+
+    public Membre(String nom, String email, Groupe groupe, Utilisateur utilisateur) {
+        this(nom, email, groupe);
+        this.utilisateur = utilisateur;
     }
 
     public Long getId() {
@@ -63,5 +74,13 @@ public class Membre {
 
     public void setGroupe(Groupe groupe) {
         this.groupe = groupe;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
     }
 }

@@ -13,7 +13,7 @@ public record GroupeRequete(
         @Schema(description = "Description facultative du groupe.", example = "Dépenses du week-end.")
         @Size(max = 500, message = "La description ne peut pas dépasser 500 caractères.")
         String description,
-        @Schema(description = "Code ISO 4217 de la devise.", example = "EUR")
-        @Pattern(regexp = "^[A-Z]{3}$", message = "La devise doit être un code ISO de trois lettres majuscules.")
+        @Schema(description = "Code de devise de trois lettres majuscules.", example = "USD")
+        @Pattern(regexp = "^[A-Z]{3}$", message = "La devise doit être un code de trois lettres majuscules.")
         String devise) {
 }

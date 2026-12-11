@@ -18,11 +18,12 @@ public record DepenseRequete(
         @NotBlank(message = "Le titre de la dépense est obligatoire.")
         @Size(max = 150, message = "Le titre ne peut pas dépasser 150 caractères.")
         String titre,
-        @Schema(description = "Montant positif, limité à deux décimales.", example = "24.50",
+        @Schema(description = "Montant positif, avec une précision maximale de trois décimales selon la devise.",
+                example = "24.500",
                 requiredMode = Schema.RequiredMode.REQUIRED)
         @NotNull(message = "Le montant de la dépense est obligatoire.")
-        @DecimalMin(value = "0.01", message = "Le montant doit être supérieur à zéro.")
-        @Digits(integer = 10, fraction = 2, message = "Le montant doit comporter au maximum deux décimales.")
+        @DecimalMin(value = "0", inclusive = false, message = "Le montant doit être supérieur à zéro.")
+        @Digits(integer = 10, fraction = 3, message = "Le montant doit comporter au maximum trois décimales.")
         BigDecimal montant,
         @Schema(description = "Date de la dépense au format ISO 8601.", example = "2026-01-15",
                 requiredMode = Schema.RequiredMode.REQUIRED)

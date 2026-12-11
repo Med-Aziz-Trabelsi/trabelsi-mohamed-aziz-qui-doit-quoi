@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #354139;
+  color: var(--encre-secondaire);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -13,7 +13,10 @@
   height: 30px;
   place-items: center;
   border-radius: 50%;
-  background: #e2f0e7;
-  color: #155c39;
+  border: 1px solid var(--surface);
+  background: var(--surface-citron);
+  color: var(--teal-fonce);
   font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--ligne);
 }

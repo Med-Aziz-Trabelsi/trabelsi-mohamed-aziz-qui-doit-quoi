@@ -1,0 +1,128 @@
+.courriel-action {
+  width: min(100%, 480px);
+  margin: clamp(24px, 7vh, 68px) auto;
+  padding: clamp(24px, 6vw, 40px);
+  border: 1px solid var(--ligne);
+  border-top: 6px solid var(--safran);
+  border-radius: 8px var(--rayon-grand) var(--rayon-grand) var(--rayon-grand);
+  background: var(--surface);
+  box-shadow: var(--ombre-douce);
+}
+
+.surtitre {
+  margin: 0 0 8px;
+  color: var(--teal-fonce);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.description {
+  margin: 12px 0 24px;
+  color: var(--encre-discrete);
+  line-height: 1.55;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+input {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
+  color: var(--encre);
+  font: inherit;
+}
+
+input:focus-visible {
+  border-color: var(--teal);
+}
+
+.bouton {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--citron);
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.bouton:hover:not(:disabled) {
+  background: var(--teal-fonce);
+  transform: translateY(-2px);
+}
+
+.bouton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.alerte,
+.erreur-champ {
+  color: var(--erreur);
+}
+
+.alerte,
+.succes {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.alerte {
+  border-left: 4px solid var(--corail);
+  background: var(--surface-corail);
+}
+
+.succes {
+  border-left: 4px solid var(--teal);
+  background: var(--surface-teal);
+  color: var(--teal-fonce);
+}
+
+.erreur-champ {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.lien-alternatif {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.lien-alternatif a {
+  color: var(--teal-fonce);
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .courriel-action {
+    margin: 8px auto;
+  }
+}

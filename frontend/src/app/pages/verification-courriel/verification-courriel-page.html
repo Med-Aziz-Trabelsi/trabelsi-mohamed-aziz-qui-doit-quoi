@@ -1,0 +1,41 @@
+<section class="courriel-action" aria-labelledby="titre-verification">
+  <p class="surtitre">Confirmation du compte</p>
+  <h1 id="titre-verification">Vérifier votre adresse courriel</h1>
+
+  @if (verificationEnCours()) {
+    <p role="status">Vérification du lien en cours…</p>
+  }
+  @if (succes()) {
+    <p class="succes" role="status">{{ succes() }}</p>
+  }
+  @if (erreur()) {
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+  }
+
+  @if (verificationReussie()) {
+    <a class="bouton" routerLink="/connexion">Se connecter</a>
+  } @else {
+    <p class="description">
+      Saisissez l’adresse associée au compte pour demander un nouveau lien de vérification.
+    </p>
+    <form [formGroup]="formulaire" (ngSubmit)="renvoyerLien()" novalidate>
+      <label for="email">Adresse courriel</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        maxlength="254"
+        required
+      />
+      @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
+        <p class="erreur-champ">Saisissez une adresse courriel valide.</p>
+      }
+      <button class="bouton" type="submit" [disabled]="renvoiEnCours()">
+        {{ renvoiEnCours() ? 'Veuillez patienter…' : 'Renvoyer le lien' }}
+      </button>
+    </form>
+  }
+
+  <p class="lien-alternatif"><a routerLink="/connexion">Retour à la connexion</a></p>
+</section>

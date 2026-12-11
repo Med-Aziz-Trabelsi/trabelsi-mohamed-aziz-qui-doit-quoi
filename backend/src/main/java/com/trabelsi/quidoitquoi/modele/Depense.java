@@ -27,7 +27,7 @@ public class Depense {
     @Column(nullable = false, length = 150)
     private String titre;
 
-    @Column(nullable = false, precision = 12, scale = 2)
+    @Column(nullable = false, precision = 13, scale = 3)
     private BigDecimal montant;
 
     @Column(nullable = false)

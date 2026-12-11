@@ -50,7 +50,8 @@ describe('GroupeService', () => {
       nom: 'Séjour',
       description: null,
       devise: 'EUR',
-      dateCreation: '2026-01-15T10:30:00'
+      dateCreation: '2026-01-15T10:30:00',
+      peutAdministrer: true
     };
     const requete = { nom: 'Amis', description: 'Sorties', devise: 'EUR' };
     service.groupes.set([groupe]);

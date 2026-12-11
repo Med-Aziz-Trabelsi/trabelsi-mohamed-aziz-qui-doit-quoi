@@ -1,31 +1,59 @@
 .soldes {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .solde {
+  position: relative;
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid #e8eee9;
+  padding: 14px 14px 14px 20px;
+  border: 1px solid var(--ligne);
+  border-radius: 10px 16px 16px 10px;
+  background: var(--surface);
+}
+
+.solde span {
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.solde strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.solde::before {
+  position: absolute;
+  inset: 12px auto 12px 8px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--teal);
+  content: '';
 }
 
 .solde:last-child {
-  border-bottom: 0;
+  border-bottom: 1px solid var(--ligne);
 }
 
 .solde--positif {
-  color: #17653e;
+  background: var(--surface-teal);
+  color: var(--teal-fonce);
 }
 
 .solde--negatif {
-  color: #9c302a;
+  background: var(--surface-corail);
+  color: var(--erreur);
+}
+
+.solde--negatif::before {
+  background: var(--corail);
 }
 
 .vide {
-  color: #59615a;
+  color: var(--encre-secondaire);
 }
