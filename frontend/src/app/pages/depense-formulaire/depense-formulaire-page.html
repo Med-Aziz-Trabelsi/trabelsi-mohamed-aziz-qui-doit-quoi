@@ -10,6 +10,7 @@
     <h1 id="titre-page">{{ depense() ? 'Modifier la dépense' : 'Ajouter une dépense' }}</h1>
     <app-formulaire-depense
       [groupeId]="groupeActuel.id"
+      [devise]="groupeActuel.devise"
       [membres]="membres()"
       [depense]="depense()"
       [enregistrement]="enregistrement()"

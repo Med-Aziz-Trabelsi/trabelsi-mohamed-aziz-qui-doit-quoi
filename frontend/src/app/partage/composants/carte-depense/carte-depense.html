@@ -8,8 +8,10 @@
     <a class="action action--secondaire" [routerLink]="['/depenses', depense.id, 'modifier']">
       Modifier
     </a>
-    <button class="action action--danger" type="button" (click)="supprimer.emit(depense)">
-      Supprimer
-    </button>
+    @if (peutSupprimer) {
+      <button class="action action--danger" type="button" (click)="supprimer.emit(depense)">
+        Supprimer
+      </button>
+    }
   </div>
 </article>

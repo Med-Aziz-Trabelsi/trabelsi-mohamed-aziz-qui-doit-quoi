@@ -67,7 +67,13 @@ describe('MembreService', () => {
   });
 
   it('propage un conflit lorsque le membre est lié à une dépense', () => {
-    const membre = { id: 2, nom: 'Lina', email: 'lina@example.test', groupeId: 4 };
+    const membre = {
+      id: 2,
+      nom: 'Lina',
+      email: 'lina@example.test',
+      groupeId: 4,
+      compteLie: false
+    };
     service.membres.set([membre]);
     let erreurRecue: unknown;
 

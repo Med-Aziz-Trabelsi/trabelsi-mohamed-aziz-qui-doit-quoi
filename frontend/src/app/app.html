@@ -1,7 +1,7 @@
 <header class="entete">
   <a
     class="marque"
-    [routerLink]="authentification.estAuthentifie() ? '/groupes' : '/connexion'"
+    [routerLink]="authentification.estAuthentifie() ? '/groupes' : '/'"
     aria-label="Qui Doit Quoi, accueil"
   >
     <span class="marque__icone" aria-hidden="true">Q</span>
@@ -10,10 +10,12 @@
   <nav class="navigation" aria-label="Navigation principale">
     @if (authentification.utilisateur(); as utilisateur) {
       <a routerLink="/groupes" routerLinkActive="navigation__lien--actif">Groupes</a>
+      <a routerLink="/profil" routerLinkActive="navigation__lien--actif">Profil</a>
       <span class="utilisateur">{{ utilisateur.email }}</span>
       <button class="deconnexion" type="button" (click)="deconnecter()">Se déconnecter</button>
     } @else {
       <a routerLink="/connexion" routerLinkActive="navigation__lien--actif">Connexion</a>
+      <a routerLink="/inscription" routerLinkActive="navigation__lien--actif">Créer un compte</a>
     }
   </nav>
 </header>

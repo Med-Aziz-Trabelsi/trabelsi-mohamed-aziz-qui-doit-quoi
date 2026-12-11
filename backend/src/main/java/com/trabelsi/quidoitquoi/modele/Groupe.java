@@ -31,7 +31,7 @@ public class Groupe {
     private String description;
 
     @Column(nullable = false, length = 3)
-    private String devise = "EUR";
+    private String devise = "USD";
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime dateCreation;
@@ -45,6 +45,9 @@ public class Groupe {
 
     @OneToMany(mappedBy = "groupe", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Depense> depenses = new ArrayList<>();
+
+    @OneToMany(mappedBy = "groupe", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<InvitationGroupe> invitations = new ArrayList<>();
 
     protected Groupe() {
     }
@@ -113,5 +116,9 @@ public class Groupe {
 
     public List<Depense> getDepenses() {
         return depenses;
+    }
+
+    public List<InvitationGroupe> getInvitations() {
+        return invitations;
     }
 }

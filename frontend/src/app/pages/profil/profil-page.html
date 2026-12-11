@@ -1,0 +1,140 @@
+<section class="profil" aria-labelledby="titre-profil">
+  <p class="surtitre">Compte</p>
+  <h1 id="titre-profil">Mon profil</h1>
+  <p class="description">Consultez les informations de votre compte et gérez votre mot de passe.</p>
+
+  @if (utilisateur(); as compte) {
+    <dl class="informations">
+      <div>
+        <dt>Adresse courriel</dt>
+        <dd>{{ compte.email }}</dd>
+      </div>
+      <div>
+        <dt>Nom d’utilisateur</dt>
+        <dd>{{ compte.nomUtilisateur || 'À définir' }}</dd>
+      </div>
+      <div>
+        <dt>Rôle</dt>
+        <dd>{{ compte.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur' }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p class="alerte" role="alert">Les informations du profil ne sont pas disponibles.</p>
+  }
+
+  <section class="mot-de-passe" aria-labelledby="titre-nom-utilisateur">
+    <h2 id="titre-nom-utilisateur">Nom d’utilisateur</h2>
+    <p class="description">
+      Ce nom unique permet aux autres membres de vous inviter dans un groupe. Il ne remplace pas
+      votre adresse courriel pour la connexion.
+    </p>
+
+    @if (erreurProfil()) {
+      <p class="alerte" role="alert">{{ erreurProfil() }}</p>
+    }
+    @if (succesProfil()) {
+      <p class="succes" role="status">{{ succesProfil() }}</p>
+    }
+
+    <form [formGroup]="formulaireProfil" (ngSubmit)="soumettreProfil()" novalidate>
+      <label for="nomUtilisateur">Nom d’utilisateur</label>
+      <input
+        id="nomUtilisateur"
+        type="text"
+        formControlName="nomUtilisateur"
+        autocomplete="username"
+        minlength="3"
+        maxlength="30"
+        required
+      />
+      @if (
+        formulaireProfil.controls.nomUtilisateur.touched &&
+        formulaireProfil.controls.nomUtilisateur.invalid
+      ) {
+        <p class="erreur-champ">
+          Choisissez un nom de 3 à 30 caractères : lettres, chiffres, points, tirets ou soulignements.
+        </p>
+      }
+
+      <button class="bouton" type="submit" [disabled]="envoiProfil()">
+        {{ envoiProfil() ? 'Veuillez patienter…' : 'Enregistrer le nom d’utilisateur' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="mot-de-passe" aria-labelledby="titre-mot-de-passe">
+    <h2 id="titre-mot-de-passe">Changer le mot de passe</h2>
+    <p class="description">
+      Le nouveau mot de passe doit comporter au moins 12 caractères. La session actuelle restera
+      active.
+    </p>
+
+    @if (erreur()) {
+      <p class="alerte" role="alert">{{ erreur() }}</p>
+    }
+    @if (succes()) {
+      <p class="succes" role="status">{{ succes() }}</p>
+    }
+
+    <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
+      <label for="motDePasseActuel">Mot de passe actuel</label>
+      <input
+        id="motDePasseActuel"
+        type="password"
+        formControlName="motDePasseActuel"
+        autocomplete="current-password"
+        maxlength="64"
+        required
+      />
+      @if (
+        formulaire.controls.motDePasseActuel.touched && formulaire.controls.motDePasseActuel.invalid
+      ) {
+        <p class="erreur-champ">Saisissez votre mot de passe actuel.</p>
+      }
+
+      <label for="nouveauMotDePasse">Nouveau mot de passe</label>
+      <input
+        id="nouveauMotDePasse"
+        type="password"
+        formControlName="nouveauMotDePasse"
+        autocomplete="new-password"
+        minlength="12"
+        maxlength="64"
+        required
+      />
+      @if (
+        formulaire.controls.nouveauMotDePasse.touched &&
+        formulaire.controls.nouveauMotDePasse.invalid
+      ) {
+        <p class="erreur-champ">
+          Le nouveau mot de passe doit comporter entre 12 et 64 caractères.
+        </p>
+      }
+
+      <label for="confirmationMotDePasse">Confirmer le nouveau mot de passe</label>
+      <input
+        id="confirmationMotDePasse"
+        type="password"
+        formControlName="confirmationMotDePasse"
+        autocomplete="new-password"
+        maxlength="64"
+        required
+      />
+      @if (
+        formulaire.controls.confirmationMotDePasse.touched &&
+        formulaire.controls.confirmationMotDePasse.invalid
+      ) {
+        <p class="erreur-champ">Confirmez votre nouveau mot de passe.</p>
+      } @else if (
+        formulaire.controls.confirmationMotDePasse.touched &&
+        formulaire.hasError('motsDePasseDifferents')
+      ) {
+        <p class="erreur-champ">Les nouveaux mots de passe ne correspondent pas.</p>
+      }
+
+      <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+        {{ envoiEnCours() ? 'Veuillez patienter…' : 'Modifier le mot de passe' }}
+      </button>
+    </form>
+  </section>
+</section>

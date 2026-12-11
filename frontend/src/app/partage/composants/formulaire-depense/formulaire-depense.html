@@ -10,7 +10,7 @@
   <div class="ligne">
     <label>
       Montant
-      <input formControlName="montant" type="number" min="0.01" step="0.01" />
+      <input formControlName="montant" type="number" [min]="pasMontant" [step]="pasMontant" />
     </label>
     <label>
       Date
@@ -19,8 +19,13 @@
   </div>
   @if (formulaire.controls.montant.touched && formulaire.controls.montant.hasError('required')) {
     <p class="erreur-champ">Le montant est obligatoire.</p>
-  } @else if (formulaire.controls.montant.touched && formulaire.controls.montant.hasError('montantInvalide')) {
-    <p class="erreur-champ">Saisissez un montant positif avec au plus deux décimales.</p>
+  } @else if (
+    formulaire.controls.montant.touched && formulaire.controls.montant.hasError('montantInvalide')
+  ) {
+    <p class="erreur-champ">
+      Saisissez un montant positif avec au plus {{ nombreDecimalesMontant }}
+      {{ nombreDecimalesMontant === 1 ? 'décimale' : 'décimales' }} pour {{ devise }}.
+    </p>
   }
 
   <label>
@@ -63,8 +68,14 @@
   }
 
   <div class="actions">
-    <button class="bouton bouton--secondaire" type="button" (click)="annuler.emit()">Annuler</button>
-    <button class="bouton bouton--principal" type="submit" [disabled]="enregistrement || membres.length === 0">
+    <button class="bouton bouton--secondaire" type="button" (click)="annuler.emit()">
+      Annuler
+    </button>
+    <button
+      class="bouton bouton--principal"
+      type="submit"
+      [disabled]="enregistrement || membres.length === 0"
+    >
       {{ enregistrement ? 'Enregistrement…' : 'Enregistrer la dépense' }}
     </button>
   </div>

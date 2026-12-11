@@ -120,6 +120,64 @@ class GestionDepensesApiTests {
     }
 
     @Test
+    void respecteLaPrecisionDuDinarEtRefuseUneDeviseIncompatibleAvecLesDepenses() throws Exception {
+        String nom = "Groupe TND " + UUID.randomUUID();
+        MvcResult resultatGroupe = mockMvc.perform(post("/api/groupes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("nom", nom, "devise", "TND"))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.devise").value("TND"))
+                .andReturn();
+        long groupeId = lireObjet(resultatGroupe).get("id").asLong();
+
+        long payeurId = creerMembre(groupeId, "Alex");
+        long participantDeuxId = creerMembre(groupeId, "Camille");
+        long participantTroisId = creerMembre(groupeId, "Noah");
+        long participantQuatreId = creerMembre(groupeId, "Sam");
+        long depenseId = creerDepense(
+                groupeId,
+                payeurId,
+                List.of(participantDeuxId, participantTroisId, participantQuatreId),
+                new BigDecimal("10.001"));
+
+        mockMvc.perform(get("/api/depenses/{id}", depenseId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.montant").value(10.001));
+        mockMvc.perform(get("/api/groupes/{id}/soldes", groupeId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].solde").value(10.001))
+                .andExpect(jsonPath("$[1].solde").value(-3.334))
+                .andExpect(jsonPath("$[2].solde").value(-3.334))
+                .andExpect(jsonPath("$[3].solde").value(-3.333));
+
+        mockMvc.perform(put("/api/groupes/{id}", groupeId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("nom", nom, "devise", "USD"))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(
+                        "La devise choisie ne permet pas de représenter les décimales d'une dépense existante."));
+
+        mockMvc.perform(get("/api/groupes/{id}", groupeId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.devise").value("TND"));
+    }
+
+    @Test
+    void refuseLesMillimesPourUneDeviseQuiNeLesSupportePas() throws Exception {
+        long groupeId = creerGroupe();
+        long payeurId = creerMembre(groupeId, "Alex");
+        long participantId = creerMembre(groupeId, "Noah");
+
+        mockMvc.perform(post("/api/depenses")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(depenseRequete(
+                                groupeId, payeurId, List.of(participantId), "1.001"))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(
+                        "Le montant ne peut pas comporter plus de 2 décimales pour la devise USD."));
+    }
+
+    @Test
     void creeEtFiltreLesMembresEtLesDepensesDuGroupe() throws Exception {
         long groupeId = creerGroupe();
         long payeurId = creerMembre(groupeId, "Camille");
@@ -245,6 +303,7 @@ class GestionDepensesApiTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("nom", nom))))
                 .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.devise").value("USD"))
                 .andReturn();
         return lireObjet(resultat).get("id").asLong();
     }

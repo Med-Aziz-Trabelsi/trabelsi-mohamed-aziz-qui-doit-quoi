@@ -46,13 +46,13 @@
 
 ## Phase 3 — Calcul des soldes
 
-1. **Pourquoi convertir les montants en centimes entiers pour la répartition ?**
+1. **Pourquoi convertir les montants en unités mineures entières pour la répartition ?**
 
-   L'arithmétique entière évite les erreurs d'arrondi et garantit que chaque centime est affecté.
+   L'arithmétique entière évite les erreurs d'arrondi et garantit que chaque unité mineure de la devise est affectée.
 
-2. **Comment le centime restant est-il attribué lors d'un partage inégal ?**
+2. **Comment l'unité mineure restante est-elle attribuée lors d'un partage inégal ?**
 
-   Les participants sont triés par identifiant croissant; les premiers reçoivent chacun un centime supplémentaire jusqu'à épuisement du reste.
+   Les participants sont triés par identifiant croissant; les premiers reçoivent chacun une unité mineure supplémentaire jusqu'à épuisement du reste.
 
 3. **Comment interpréter un solde positif ou négatif ?**
 
@@ -223,3 +223,121 @@
 5. **Comment les outils d'assistance et les sources sont-ils présentés ?**
 
    Le README et le rapport citent la documentation officielle consultée et déclarent l'utilisation de GitHub Copilot; le code et les choix doivent être expliqués pendant la soutenance.
+
+## Phase 11 — Améliorations Angular
+
+1. **Pourquoi proposer une liste de devises plutôt qu'un champ libre ?**
+
+   Une liste rend les choix courants plus faciles et cohérents, tout en conservant une option personnalisée pour les devises qui ne sont pas prédéfinies.
+
+2. **Pourquoi utiliser le code TND tout en affichant DT ?**
+
+   TND est le code de devise à trois lettres utilisé par le contrat API et les outils de formatage; DT reste un libellé familier pour le dinar tunisien.
+
+3. **Changer la devise convertit-il les dépenses déjà enregistrées ?**
+
+   Non. La devise identifie l'unité utilisée par le groupe; aucune conversion de taux de change n'est effectuée et les montants sont conservés.
+
+4. **Comment la précision des montants dépend-elle de la devise ?**
+
+   Le backend et le formulaire utilisent le nombre de décimales associé à la devise. Le dinar tunisien accepte les millimes; une devise avec moins de décimales ne peut pas être choisie si cela rendrait une dépense existante impossible à représenter.
+
+5. **Comment la page publique cohabite-t-elle avec les écrans privés ?**
+
+   La racine affiche la présentation aux visiteurs et propose l'inscription ou la connexion. Les comptes déjà connectés sont dirigés vers leurs groupes, tandis que les routes de groupes et de dépenses restent protégées par la garde d'authentification.
+
+## Phase 12 — Profil et changement de mot de passe
+
+1. **Pourquoi demander le mot de passe actuel avant de le remplacer ?**
+
+   Cette vérification protège le compte si une session déjà ouverte est utilisée par une personne non autorisée; le nouveau mot de passe est ensuite haché avec BCrypt.
+
+2. **Pourquoi le courriel et le rôle sont-ils affichés en lecture seule ?**
+
+   Le modèle de compte ne contient que ces informations. Le rôle est attribué côté serveur et la modification du courriel attend la vérification email afin d'éviter de perdre l'accès au compte.
+
+3. **Pourquoi la session reste-t-elle active après le changement ?**
+
+   L'API utilise des JWT stateless sans mécanisme de révocation; le jeton courant reste valide jusqu'à son expiration. Une révocation immédiate de toutes les sessions demanderait une gestion supplémentaire des jetons côté serveur.
+
+## Phase 13 — Vérification email et récupération
+
+1. **Pourquoi vérifier l'adresse courriel avant la première connexion ?**
+
+   La vérification confirme que le nouvel utilisateur peut recevoir les liens nécessaires au compte, notamment la récupération de mot de passe.
+
+2. **Comment un lien de vérification ou de récupération est-il protégé ?**
+
+   Le lien contient une valeur aléatoire à usage unique; seule son empreinte SHA-256 est stockée et chaque jeton expire après une durée définie.
+
+3. **Pourquoi les anciens comptes restent-ils accessibles après l'ajout de la vérification ?**
+
+   La nouvelle colonne de vérification a une valeur par défaut vraie pour les comptes déjà enregistrés; seules les nouvelles inscriptions commencent en attente de confirmation.
+
+4. **Comment la demande de récupération limite-t-elle l'énumération des comptes ?**
+
+   La réponse publique est identique que l'adresse existe ou non; le message ne révèle pas l'état du compte.
+
+5. **Que se passe-t-il sans configuration SMTP ?**
+
+   L'application reste disponible, mais les opérations qui doivent envoyer un courriel retournent une erreur explicite. Aucun compte non vérifié n'est conservé si l'envoi de son lien échoue.
+
+6. **La livraison réelle des courriels a-t-elle été validée ?**
+
+   Oui, un courriel de vérification envoyé par Gmail a été reçu et son lien a été utilisé avec succès. Les tests automatisés restent indépendants du réseau grâce à un expéditeur simulé; la livraison en production dépendra toujours de la configuration et de la réputation du fournisseur SMTP choisi.
+
+7. **Pourquoi ne pas ajouter un endpoint de test qui accepte un destinataire et un message libres ?**
+
+   Un tel endpoint pourrait être détourné pour envoyer du spam. La validation réelle passe par les parcours existants d'inscription et de récupération, qui n'envoient qu'à l'adresse du compte concerné.
+
+8. **Comment Gmail est-il configuré sans exposer de mot de passe ?**
+
+   Un compte de test avec validation en deux étapes utilise un mot de passe d'application conservé dans le `.env` local ignoré par Git. La documentation ne contient que des valeurs fictives; les tests automatisés ne contactent pas Gmail.
+
+## Phase 14 — Invitations de groupe
+
+1. **Pourquoi inviter par nom d'utilisateur plutôt que par adresse courriel ?**
+
+   Le nom d'utilisateur est unique et rattaché à un compte existant; l'application peut donc éviter de créer ou d'inviter par erreur un compte inexistant. Le courriel reste privé dans le flux d'invitation et sert à la connexion.
+
+2. **Pourquoi exiger la vérification du compte avant l'invitation ?**
+
+   Le compte doit pouvoir recevoir le lien et son identité doit déjà être confirmée; une invitation ne constitue jamais une inscription.
+
+3. **Comment empêcher une autre personne d'accepter l'invitation ?**
+
+   Le lien contient un jeton aléatoire à usage unique dont seule l'empreinte est conservée. L'acceptation exige une session authentifiée du compte précis ciblé par l'invitation.
+
+4. **Quand le compte invité obtient-il accès au groupe ?**
+
+   Seulement après acceptation du lien. L'accès collaborateur autorise la consultation du groupe et la création ou modification de dépenses, mais pas l'administration des membres, du groupe ou des invitations.
+
+5. **Que se passe-t-il si plusieurs participants historiques correspondent au compte invité ?**
+
+   L'acceptation est refusée avec un conflit; les données ne sont pas fusionnées automatiquement et les dépenses historiques restent inchangées.
+
+6. **Comment le propriétaire garde-t-il le contrôle du groupe ?**
+
+   Les opérations d'administration et les suppressions restent réservées au propriétaire. Les contrôles sont appliqués par l'API, même si une requête est envoyée sans utiliser l'interface.
+
+## Phase 15 — Refonte visuelle
+
+1. **Pourquoi définir une identité visuelle dédiée à l'application ?**
+
+   Le concept de carnet de comptes collectif relie les couleurs, la typographie et les cartes au partage des dépenses, tout en donnant une apparence cohérente aux pages.
+
+2. **Pourquoi centraliser les tokens et les styles communs ?**
+
+   Une palette et des règles partagées évitent les variations entre les pages et permettent d'ajuster l'ensemble de l'interface à un seul endroit.
+
+3. **Comment l'interface s'adapte-t-elle aux écrans mobiles ?**
+
+   Les mises en page passent en colonnes, les formulaires et cartes utilisent la largeur disponible, et la navigation s'adapte sans imposer de largeur minimale qui créerait un défilement horizontal.
+
+4. **Quelles mesures d'accessibilité visuelle ont été prises ?**
+
+   Le focus clavier reste visible, les textes accentués utilisent des teintes vérifiées pour leur contraste et les animations peuvent être réduites selon la préférence du système.
+
+5. **Pourquoi masquer certaines actions de groupe aux collaborateurs ?**
+
+   Les actions d'administration sont affichées seulement lorsque le groupe indique que le compte peut administrer. Cette condition améliore la clarté de l'interface, tandis que l'API conserve la responsabilité d'autoriser ou de refuser chaque opération.

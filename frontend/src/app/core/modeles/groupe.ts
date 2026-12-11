@@ -4,6 +4,7 @@ export interface GroupeReponse {
   description: string | null;
   devise: string;
   dateCreation: string;
+  peutAdministrer: boolean;
 }
 
 export interface GroupeRequete {

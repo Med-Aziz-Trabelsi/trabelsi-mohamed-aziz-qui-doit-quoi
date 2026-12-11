@@ -17,7 +17,7 @@ describe('GroupeDetailPage', () => {
       jeton: 'jeton-de-test',
       type: 'Bearer',
       expireDans: 3600,
-      utilisateur: { email: 'test@example.test', role: 'ADMIN' }
+      utilisateur: { email: 'test@example.test', nomUtilisateur: null, role: 'ADMIN' }
     });
   });
 
@@ -33,7 +33,8 @@ describe('GroupeDetailPage', () => {
       nom: 'Séjour',
       description: null,
       devise: 'EUR',
-      dateCreation: '2026-01-15T10:30:00'
+      dateCreation: '2026-01-15T10:30:00',
+      peutAdministrer: true
     });
     http.expectOne((requete) => requete.url === '/api/membres').flush([]);
     http.expectOne((requete) => requete.url === '/api/depenses').flush([]);
@@ -53,7 +54,13 @@ describe('GroupeDetailPage', () => {
       email: 'lina@example.test',
       groupeId: 42
     });
-    creation.flush({ id: 7, nom: 'Lina', email: 'lina@example.test', groupeId: 42 });
+    creation.flush({
+      id: 7,
+      nom: 'Lina',
+      email: 'lina@example.test',
+      groupeId: 42,
+      compteLie: false
+    });
 
     http.expectOne('/api/groupes/42').flush({
       id: 42,
@@ -63,7 +70,7 @@ describe('GroupeDetailPage', () => {
       dateCreation: '2026-01-15T10:30:00'
     });
     http.expectOne((requete) => requete.url === '/api/membres').flush([
-      { id: 7, nom: 'Lina', email: 'lina@example.test', groupeId: 42 }
+      { id: 7, nom: 'Lina', email: 'lina@example.test', groupeId: 42, compteLie: false }
     ]);
     http.expectOne((requete) => requete.url === '/api/depenses').flush([]);
     http.expectOne('/api/groupes/42/soldes').flush([
@@ -72,5 +79,36 @@ describe('GroupeDetailPage', () => {
 
     expect(page.membres().map((membre) => membre.nom)).toEqual(['Lina']);
     expect(page.formulaireMembreOuvert()).toBe(false);
+  });
+
+  it('envoie une invitation au nom d’utilisateur et affiche la confirmation', async () => {
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl('/groupes/42', GroupeDetailPage);
+    const http = TestBed.inject(HttpTestingController);
+
+    http.expectOne('/api/groupes/42').flush({
+      id: 42,
+      nom: 'Séjour',
+      description: null,
+      devise: 'EUR',
+      dateCreation: '2026-01-15T10:30:00',
+      peutAdministrer: true
+    });
+    http.expectOne((requete) => requete.url === '/api/membres').flush([]);
+    http.expectOne((requete) => requete.url === '/api/depenses').flush([]);
+    http.expectOne('/api/groupes/42/soldes').flush([]);
+
+    page.ouvrirInvitation();
+    page.formulaireInvitation.setValue({ nomUtilisateur: 'compte_existant' });
+    page.envoyerInvitation();
+
+    const invitation = http.expectOne('/api/groupes/42/invitations');
+    expect(invitation.request.method).toBe('POST');
+    expect(invitation.request.body).toEqual({ nomUtilisateur: 'compte_existant' });
+    invitation.flush({ message: 'Invitation envoyée.' });
+
+    expect(page.succesInvitation()).toBe('Invitation envoyée.');
+    expect(page.formulaireInvitationOuvert()).toBe(false);
+    expect(page.envoiInvitation()).toBe(false);
   });
 });

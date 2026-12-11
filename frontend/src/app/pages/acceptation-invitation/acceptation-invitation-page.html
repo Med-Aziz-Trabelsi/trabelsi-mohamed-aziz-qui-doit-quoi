@@ -1,0 +1,16 @@
+<section class="acceptation" aria-labelledby="titre-acceptation">
+  <p class="surtitre">Invitation de groupe</p>
+  <h1 id="titre-acceptation">Rejoindre un groupe</h1>
+
+  @if (enCours()) {
+    <p role="status">Vérification de l’invitation…</p>
+  } @else if (erreur()) {
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+    <a routerLink="/groupes">Retour aux groupes</a>
+  } @else if (groupeId(); as id) {
+    <p class="succes" role="status">
+      Vous avez rejoint le groupe « {{ groupeNom() }} ».
+    </p>
+    <a class="bouton" [routerLink]="['/groupes', id]">Ouvrir le groupe</a>
+  }
+</section>

@@ -22,20 +22,35 @@ import org.springframework.test.web.servlet.MvcResult;
 @AutoConfigureMockMvc
 class DocumentationOpenApiTests {
 
-    private static final Map<String, List<String>> OPERATIONS = Map.of(
-            "/api/auth/inscription", List.of("post"),
-            "/api/auth/connexion", List.of("post"),
-            "/api/groupes", List.of("get", "post"),
-            "/api/groupes/{id}", List.of("get", "put", "delete"),
-            "/api/groupes/{id}/soldes", List.of("get"),
-            "/api/membres", List.of("get", "post"),
-            "/api/membres/{id}", List.of("get", "put", "delete"),
-            "/api/depenses", List.of("get", "post"),
-            "/api/depenses/{id}", List.of("get", "put", "delete"));
+    private static final Map<String, List<String>> OPERATIONS = Map.ofEntries(
+            Map.entry("/api/auth/inscription", List.of("post")),
+            Map.entry("/api/auth/connexion", List.of("post")),
+            Map.entry("/api/auth/mot-de-passe", List.of("put")),
+            Map.entry("/api/auth/profil", List.of("put")),
+            Map.entry("/api/auth/verification-courriel", List.of("post")),
+            Map.entry("/api/auth/renvoyer-verification", List.of("post")),
+            Map.entry("/api/auth/reinitialisation", List.of("post", "put")),
+            Map.entry("/api/groupes", List.of("get", "post")),
+            Map.entry("/api/groupes/{id}", List.of("get", "put", "delete")),
+            Map.entry("/api/groupes/{id}/soldes", List.of("get")),
+            Map.entry("/api/groupes/{groupeId}/invitations", List.of("post")),
+            Map.entry("/api/invitations/acceptation", List.of("post")),
+            Map.entry("/api/membres", List.of("get", "post")),
+            Map.entry("/api/membres/{id}", List.of("get", "put", "delete")),
+            Map.entry("/api/depenses", List.of("get", "post")),
+            Map.entry("/api/depenses/{id}", List.of("get", "put", "delete")));
 
     private static final List<String> SCHEMAS = List.of(
             "InscriptionRequete",
+            "InvitationGroupeRequete",
+            "AcceptationInvitationRequete",
+            "AcceptationInvitationReponse",
             "ConnexionRequete",
+            "ChangementMotDePasseRequete",
+            "CourrielRequete",
+            "VerificationCourrielRequete",
+            "ReinitialisationMotDePasseRequete",
+            "MessageReponse",
             "UtilisateurReponse",
             "AuthentificationReponse",
             "GroupeRequete",
@@ -116,7 +131,9 @@ class DocumentationOpenApiTests {
                     "Description du corps de requête manquante : " + contexte);
         }
 
-        if (chemin.startsWith("/api/auth/")) {
+        if (chemin.startsWith("/api/auth/")
+                && !"/api/auth/mot-de-passe".equals(chemin)
+                && !"/api/auth/profil".equals(chemin)) {
             assertFalse(operation.has("security"), "Les routes d'authentification doivent rester publiques.");
         } else {
             assertTrue(operation.path("security").toString().contains("bearerAuth"),

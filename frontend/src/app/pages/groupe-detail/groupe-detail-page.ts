@@ -10,6 +10,7 @@ import { MembreReponse } from '../../core/modeles/membre';
 import { SoldeReponse } from '../../core/modeles/solde';
 import { DepenseService } from '../../core/services/depense.service';
 import { GroupeService } from '../../core/services/groupe.service';
+import { InvitationGroupeService } from '../../core/services/invitation-groupe.service';
 import { MembreService } from '../../core/services/membre.service';
 import { CarteDepense } from '../../partage/composants/carte-depense/carte-depense';
 import { DialogueConfirmation } from '../../partage/composants/dialogue-confirmation/dialogue-confirmation';
@@ -39,6 +40,7 @@ export class GroupeDetailPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly groupeService = inject(GroupeService);
+  private readonly invitationGroupeService = inject(InvitationGroupeService);
   private readonly membreService = inject(MembreService);
   private readonly depenseService = inject(DepenseService);
 
@@ -50,8 +52,12 @@ export class GroupeDetailPage implements OnInit {
   readonly chargement = signal(true);
   readonly erreur = signal<string | null>(null);
   readonly formulaireMembreOuvert = signal(false);
+  readonly formulaireInvitationOuvert = signal(false);
   readonly membreEdite = signal<MembreReponse | null>(null);
   readonly enregistrementMembre = signal(false);
+  readonly envoiInvitation = signal(false);
+  readonly erreurInvitation = signal<string | null>(null);
+  readonly succesInvitation = signal<string | null>(null);
   readonly cibleSuppression = signal<CibleSuppression | null>(null);
 
   readonly titreSuppression = computed(() => {
@@ -68,6 +74,17 @@ export class GroupeDetailPage implements OnInit {
   readonly formulaireMembre = this.fb.nonNullable.group({
     nom: ['', [Validators.required, Validators.maxLength(100)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]]
+  });
+  readonly formulaireInvitation = this.fb.nonNullable.group({
+    nomUtilisateur: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(30),
+        Validators.pattern(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/)
+      ]
+    ]
   });
 
   ngOnInit(): void {
@@ -95,6 +112,49 @@ export class GroupeDetailPage implements OnInit {
     this.formulaireMembre.reset({ nom: '', email: '' });
     this.erreur.set(null);
     this.formulaireMembreOuvert.set(true);
+  }
+
+  ouvrirInvitation(): void {
+    this.formulaireInvitation.reset({ nomUtilisateur: '' });
+    this.erreurInvitation.set(null);
+    this.succesInvitation.set(null);
+    this.formulaireInvitationOuvert.set(true);
+  }
+
+  envoyerInvitation(): void {
+    if (this.formulaireInvitation.invalid || this.envoiInvitation()) {
+      this.formulaireInvitation.markAllAsTouched();
+      return;
+    }
+
+    const groupeId = this.groupeId();
+    if (groupeId === null) {
+      this.erreurInvitation.set('Le groupe demandé est introuvable.');
+      return;
+    }
+
+    this.erreurInvitation.set(null);
+    this.succesInvitation.set(null);
+    this.envoiInvitation.set(true);
+    this.invitationGroupeService
+      .inviter(groupeId, {
+        nomUtilisateur: this.formulaireInvitation.controls.nomUtilisateur.value.trim()
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (reponse) => {
+          this.succesInvitation.set(reponse.message);
+          this.formulaireInvitation.reset({ nomUtilisateur: '' });
+          this.formulaireInvitationOuvert.set(false);
+          this.envoiInvitation.set(false);
+        },
+        error: (erreur: unknown) => {
+          this.erreurInvitation.set(
+            messageErreurApi(erreur, 'L’invitation n’a pas pu être envoyée.')
+          );
+          this.envoiInvitation.set(false);
+        }
+      });
   }
 
   ouvrirModificationMembre(membre: MembreReponse): void {

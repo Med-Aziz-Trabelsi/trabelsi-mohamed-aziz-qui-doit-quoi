@@ -10,5 +10,7 @@ public record MembreReponse(
         @Schema(description = "Adresse courriel du membre.", example = "camille@example.test")
         String email,
         @Schema(description = "Identifiant du groupe auquel appartient le membre.", example = "1")
-        Long groupeId) {
+        Long groupeId,
+        @Schema(description = "Indique si le membre est lié à un compte utilisateur.", example = "true")
+        boolean compteLie) {
 }

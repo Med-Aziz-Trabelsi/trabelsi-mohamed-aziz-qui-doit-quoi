@@ -4,7 +4,9 @@ import com.trabelsi.quidoitquoi.depot.DepenseDepot;
 import com.trabelsi.quidoitquoi.depot.MembreDepot;
 import com.trabelsi.quidoitquoi.dto.SoldeReponse;
 import com.trabelsi.quidoitquoi.modele.Depense;
+import com.trabelsi.quidoitquoi.modele.Groupe;
 import com.trabelsi.quidoitquoi.modele.Membre;
+import com.trabelsi.quidoitquoi.utilitaire.DeviseUtilitaire;
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -31,30 +33,34 @@ public class SoldeService {
     }
 
     public List<SoldeReponse> calculerSoldes(Long groupeId) {
-        accesGroupeService.trouverGroupeAccessible(groupeId);
+        Groupe groupe = accesGroupeService.trouverGroupeAccessible(groupeId);
+        int precisionDevise = DeviseUtilitaire.nombreDecimales(groupe.getDevise());
 
         List<Membre> membres = membreDepot.findByGroupe_IdOrderByIdAsc(groupeId);
-        Map<Long, Long> soldesCentimes = new HashMap<>();
-        membres.forEach(membre -> soldesCentimes.put(membre.getId(), 0L));
+        Map<Long, Long> soldesUnitesMineures = new HashMap<>();
+        membres.forEach(membre -> soldesUnitesMineures.put(membre.getId(), 0L));
 
         List<Depense> depenses = depenseDepot.findByGroupe_IdOrderByDateDescIdDesc(groupeId);
         for (Depense depense : depenses) {
-            long montantCentimes = depense.getMontant().movePointRight(2).longValueExact();
+            long montantUnitesMineures = depense.getMontant()
+                    .movePointRight(precisionDevise)
+                    .longValueExact();
             List<Membre> participants = depense.getParticipants().stream()
                     .sorted(Comparator.comparing(Membre::getId))
                     .toList();
-            long partBaseCentimes = montantCentimes / participants.size();
-            long resteCentimes = montantCentimes % participants.size();
+            long partBase = montantUnitesMineures / participants.size();
+            long reste = montantUnitesMineures % participants.size();
 
             Long payeurId = depense.getPayeur().getId();
-            soldesCentimes.compute(payeurId, (id, solde) -> Math.addExact(solde, montantCentimes));
+            soldesUnitesMineures.compute(
+                    payeurId, (id, solde) -> Math.addExact(solde, montantUnitesMineures));
 
             for (int index = 0; index < participants.size(); index++) {
                 Membre participant = participants.get(index);
-                long partCentimes = partBaseCentimes + (index < resteCentimes ? 1 : 0);
-                soldesCentimes.compute(
+                long part = partBase + (index < reste ? 1 : 0);
+                soldesUnitesMineures.compute(
                         participant.getId(),
-                        (id, solde) -> Math.subtractExact(solde, partCentimes));
+                        (id, solde) -> Math.subtractExact(solde, part));
             }
         }
 
@@ -62,7 +68,7 @@ public class SoldeService {
                 .map(membre -> new SoldeReponse(
                         membre.getId(),
                         membre.getNom(),
-                        BigDecimal.valueOf(soldesCentimes.get(membre.getId()), 2)))
+                        BigDecimal.valueOf(soldesUnitesMineures.get(membre.getId()), precisionDevise)))
                 .toList();
     }
 }

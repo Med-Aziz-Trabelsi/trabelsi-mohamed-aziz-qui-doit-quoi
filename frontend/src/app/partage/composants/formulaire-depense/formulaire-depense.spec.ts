@@ -9,7 +9,7 @@ describe('FormulaireDepense', () => {
     TestBed.configureTestingModule({ imports: [FormulaireDepense] });
     const fixture = TestBed.createComponent(FormulaireDepense);
     const membres: MembreReponse[] = [
-      { id: 2, nom: 'Lina', email: 'lina@example.test', groupeId: 5 }
+      { id: 2, nom: 'Lina', email: 'lina@example.test', groupeId: 5, compteLie: false },
     ];
     fixture.componentRef.setInput('groupeId', 5);
     fixture.componentRef.setInput('membres', membres);
@@ -22,7 +22,7 @@ describe('FormulaireDepense', () => {
       montant: 24.5,
       date: '2026-01-15',
       payeurId: 2,
-      participantsIds: [2]
+      participantsIds: [2],
     });
 
     fixture.componentInstance.soumettre();
@@ -34,8 +34,8 @@ describe('FormulaireDepense', () => {
         date: '2026-01-15',
         payeurId: 2,
         groupeId: 5,
-        participantsIds: [2]
-      }
+        participantsIds: [2],
+      },
     ]);
   });
 
@@ -54,14 +54,35 @@ describe('FormulaireDepense', () => {
       montant: 0,
       date: '2026-01-15',
       payeurId: 2,
-      participantsIds: []
+      participantsIds: [],
     });
 
     fixture.componentInstance.soumettre();
 
     expect(emis).toBe(false);
-    expect(fixture.componentInstance.formulaire.controls.montant.hasError('montantInvalide')).toBe(true);
-    expect(fixture.componentInstance.formulaire.controls.participantsIds.hasError('participantRequis')).toBe(true);
+    expect(fixture.componentInstance.formulaire.controls.montant.hasError('montantInvalide')).toBe(
+      true,
+    );
+    expect(
+      fixture.componentInstance.formulaire.controls.participantsIds.hasError('participantRequis'),
+    ).toBe(true);
     expect(fixture.nativeElement.textContent).toContain('La dépense ne peut pas être enregistrée.');
+  });
+
+  it('adapte le pas et la validation du montant à la devise du groupe', () => {
+    TestBed.configureTestingModule({ imports: [FormulaireDepense] });
+    const fixture = TestBed.createComponent(FormulaireDepense);
+    fixture.componentRef.setInput('groupeId', 5);
+    fixture.componentRef.setInput('devise', 'TND');
+    fixture.detectChanges();
+
+    const montant = fixture.nativeElement.querySelector(
+      'input[formControlName="montant"]',
+    ) as HTMLInputElement;
+    expect(montant.step).toBe('0.001');
+    expect(fixture.componentInstance.nombreDecimalesMontant).toBe(3);
+
+    fixture.componentInstance.formulaire.controls.montant.setValue(12.345);
+    expect(fixture.componentInstance.formulaire.controls.montant.valid).toBe(true);
   });
 });

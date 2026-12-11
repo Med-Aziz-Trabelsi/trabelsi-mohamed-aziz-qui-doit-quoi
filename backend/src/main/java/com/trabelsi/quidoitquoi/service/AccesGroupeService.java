@@ -1,6 +1,7 @@
 package com.trabelsi.quidoitquoi.service;
 
 import com.trabelsi.quidoitquoi.depot.GroupeDepot;
+import com.trabelsi.quidoitquoi.depot.MembreDepot;
 import com.trabelsi.quidoitquoi.depot.UtilisateurDepot;
 import com.trabelsi.quidoitquoi.exception.RessourceIntrouvableException;
 import com.trabelsi.quidoitquoi.modele.Groupe;
@@ -16,10 +17,15 @@ import org.springframework.stereotype.Service;
 public class AccesGroupeService {
 
     private final GroupeDepot groupeDepot;
+    private final MembreDepot membreDepot;
     private final UtilisateurDepot utilisateurDepot;
 
-    public AccesGroupeService(GroupeDepot groupeDepot, UtilisateurDepot utilisateurDepot) {
+    public AccesGroupeService(
+            GroupeDepot groupeDepot,
+            MembreDepot membreDepot,
+            UtilisateurDepot utilisateurDepot) {
         this.groupeDepot = groupeDepot;
+        this.membreDepot = membreDepot;
         this.utilisateurDepot = utilisateurDepot;
     }
 
@@ -28,10 +34,28 @@ public class AccesGroupeService {
             return groupeDepot.findAll(Sort.by(Sort.Direction.ASC, "id"));
         }
         Utilisateur utilisateur = utilisateurCourant();
-        return groupeDepot.findAllByProprietaire_EmailIgnoreCaseOrderByIdAsc(utilisateur.getEmail());
+        return groupeDepot.findAllAccessiblesParUtilisateur(utilisateur.getId());
     }
 
     public Groupe trouverGroupeAccessible(Long groupeId) {
+        Groupe groupe = groupeDepot.findById(groupeId)
+                .orElseThrow(() -> new RessourceIntrouvableException(
+                        "Le groupe demandé n'existe pas."));
+        if (estAdministrateur()) {
+            return groupe;
+        }
+
+        Utilisateur utilisateur = utilisateurCourant();
+        boolean proprietaire = groupe.getProprietaire() != null
+                && groupe.getProprietaire().getId().equals(utilisateur.getId());
+        if (!proprietaire
+                && !membreDepot.existsByGroupe_IdAndUtilisateur_Id(groupeId, utilisateur.getId())) {
+            throw new RessourceIntrouvableException("Le groupe demandé n'existe pas.");
+        }
+        return groupe;
+    }
+
+    public Groupe trouverGroupeProprietaire(Long groupeId) {
         Groupe groupe = groupeDepot.findById(groupeId)
                 .orElseThrow(() -> new RessourceIntrouvableException(
                         "Le groupe demandé n'existe pas."));
@@ -45,6 +69,15 @@ public class AccesGroupeService {
             throw new RessourceIntrouvableException("Le groupe demandé n'existe pas.");
         }
         return groupe;
+    }
+
+    public boolean peutAdministrer(Groupe groupe) {
+        if (estAdministrateur()) {
+            return true;
+        }
+        Utilisateur utilisateur = utilisateurCourant();
+        return groupe.getProprietaire() != null
+                && groupe.getProprietaire().getId().equals(utilisateur.getId());
     }
 
     public Utilisateur utilisateurCourant() {
