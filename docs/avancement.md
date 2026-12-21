@@ -80,6 +80,35 @@
 - Nouvelle synthèse des compétences techniques mobilisées, incluant frontend, backend, sécurité, tests, Docker, GitHub et usage responsable de l'assistance IA.
 - Les consignes rappellent de garder les secrets dans `.env`, de ne pas projeter les identifiants ou jetons, et de préserver le volume PostgreSQL lors de l'arrêt.
 
+## Phase 17 — Refonte UI Tailwind (implémentation locale)
+
+- Socle Tailwind CSS 4 intégré à Angular 21 avec PostCSS, tokens de thème, styles de base et prise en compte de `prefers-reduced-motion`.
+- Direction éditoriale « carnet de voyage » appliquée au shell et à toutes les pages : accueil, groupes, finances, formulaires, authentification, profil, vérification email et invitations.
+- Illustrations et icônes SVG originales; aucune photo distante ni ressource externe ajoutée en l'absence de fichiers locaux fournis.
+- Feuilles SCSS spécifiques aux composants retirées au profit d'utilitaires Tailwind; les parcours, API, validations et permissions existants sont conservés.
+- Vérifications réussies : frontend (62 tests dans 17 fichiers), build de production Angular, build de l'image Docker frontend et `git diff --check`.
+- Vérification navigateur sur le serveur Angular de développement : accueil, connexion, groupes, détail, formulaire de groupe, formulaire de dépense et profil vérifiés à 320 px; aucune largeur horizontale excédentaire détectée. Les routes et données d'API utilisées pour les vues authentifiées ont été simulées pour cette vérification visuelle.
+- Découpage proposé pour de futures PR : socle Tailwind; shell et accueil; groupes et finances; formulaires et comptes; stabilisation responsive, accessibilité et documentation.
+- Aucun changement poussé et aucune pull request créée; le travail demeure sur la branche locale `feature/refonte-ui-tailwind`.
+
+## Phase 18 — Feuilles de styles de composants et logo (implémentation locale)
+
+- Feuilles SCSS locales réintroduites pour le shell, les pages et les composants visuels; les templates utilisent des classes sémantiques plutôt que des listes de classes utilitaires.
+- Tailwind CSS 4 reste intégré pour Preflight, le thème, les tokens et les styles de base; la séparation SCSS évite de dupliquer ses utilitaires compilés dans les styles encapsulés Angular.
+- Logo fourni ajouté en asset local et affiché dans la marque du shell; aucune ressource distante ajoutée.
+- Aucun changement de route, d'appel API, de validation, de permission ni de logique métier.
+- Vérifications réussies : frontend (62 tests dans 17 fichiers), build de production Angular et `git diff --check`. Le build conserve deux avertissements de budget souple sur les styles accueil (7,96 Ko) et détail de groupe (5,37 Ko); tous restent sous le seuil d'erreur de 8 Ko.
+- Vérification navigateur avec API simulée : accueil, inscription, détail de groupe, formulaire de groupe et formulaire de dépense vérifiés; aucun débordement horizontal à 320 px et image du logo chargée correctement.
+- Aucun commit, push ni pull request créé.
+
+## Phase 19 — Préparation de la démonstration technique
+
+- Guide de démonstration Swagger ajouté avec connexion, autorisation Bearer, consultation des groupes et vérification des soldes.
+- Guide des signaux ajouté à partir de la page des groupes; il distingue les signaux d'état du mode zoneless Angular 21 et des requêtes HTTP RxJS.
+- Scénario de cinq minutes et synthèse des compétences reliés aux nouveaux guides; le skill Copilot full-stack a été restauré depuis la branche locale de préparation de soutenance.
+- Identifiants de démonstration conservés uniquement dans `docs/comptes-demo.local.md`, ignoré par Git; aucun secret n'est ajouté aux documents suivis.
+- Vérifications réussies : connexion locale, lecture authentifiée des groupes et soldes, Swagger et OpenAPI en HTTP 200, Prettier sur les guides, `git diff --check` et exclusion Git du fichier local.
+
 ## Points a suivre
 
 - Le tableau GitHub Project est configuré; les phases 1 à 4 sont suivies par des Issues dédiées.

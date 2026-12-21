@@ -1,0 +1,51 @@
+@import 'tailwindcss/theme' layer(theme);
+@import 'tailwindcss/preflight' layer(base);
+@import 'tailwindcss/utilities' layer(utilities);
+
+@theme static {
+  --color-ink: #1b2b3a;
+  --color-paper: #f3ead8;
+  --color-paper-soft: #e7dcc6;
+  --color-card: #fffaf1;
+  --color-sea: #155e63;
+  --color-sea-deep: #0e424a;
+  --color-sea-soft: #dbe8de;
+  --color-coral: #dd6245;
+  --color-coral-soft: #f7e1d3;
+  --color-coral-texte: #a84631;
+  --color-ochre: #ad741c;
+  --color-ochre-deep: #81540c;
+  --color-sun: #e7b84b;
+  --color-sun-soft: #f6e8bd;
+  --color-moss: #71826b;
+  --color-blue: #425f88;
+  --font-display: 'Iowan Old Style', 'Baskerville', 'Georgia', serif;
+  --font-sans: 'Segoe UI', 'Aptos', sans-serif;
+  --radius-ticket: 0.35rem;
+  --shadow-paper: 0 16px 40px rgb(27 43 58 / 12%);
+  --animate-reveal: reveal 0.65s ease-out both;
+  --animate-gentle-float: gentle-float 7s ease-in-out infinite;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gentle-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}

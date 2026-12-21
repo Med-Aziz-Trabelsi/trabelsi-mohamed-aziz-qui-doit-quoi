@@ -149,6 +149,9 @@ Capture de l'interface Swagger UI :
 - [Brouillon du rapport](rapport/rapport.md)
 - [Plan de présentation](presentation/plan.md)
 - [Scénario de démonstration](docs/scenario-demo.md)
+- [Test simple de l'API avec Swagger](docs/test-swagger.md)
+- [Signaux Angular dans un composant](docs/signaux-angular.md)
+- [Compétences techniques mobilisées](docs/competences-techniques.md)
 
 ## Sources externes et outils
 

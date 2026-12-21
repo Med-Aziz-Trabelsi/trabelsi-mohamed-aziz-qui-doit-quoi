@@ -15,7 +15,7 @@ import { FormulaireDepense } from '../../partage/composants/formulaire-depense/f
   standalone: true,
   imports: [FormulaireDepense, RouterLink],
   templateUrl: './depense-formulaire-page.html',
-  styleUrl: './depense-formulaire-page.scss'
+  styleUrl: './depense-formulaire-page.scss',
 })
 export class DepenseFormulairePage implements OnInit {
   private readonly route = inject(ActivatedRoute);
@@ -55,7 +55,7 @@ export class DepenseFormulairePage implements OnInit {
         error: (erreur: unknown) => {
           this.erreur.set(messageErreurApi(erreur, 'Le chargement de la dépense a échoué.'));
           this.chargement.set(false);
-        }
+        },
       });
       return;
     }
@@ -89,7 +89,7 @@ export class DepenseFormulairePage implements OnInit {
       error: (erreur: unknown) => {
         this.erreur.set(messageErreurApi(erreur, 'L’enregistrement de la dépense a échoué.'));
         this.enregistrement.set(false);
-      }
+      },
     });
   }
 
@@ -98,7 +98,7 @@ export class DepenseFormulairePage implements OnInit {
     this.chargement.set(true);
     forkJoin({
       groupe: this.groupeService.obtenir(groupeId),
-      membres: this.membreService.lister(groupeId)
+      membres: this.membreService.lister(groupeId),
     }).subscribe({
       next: ({ groupe, membres }) => {
         this.groupe.set(groupe);
@@ -108,7 +108,7 @@ export class DepenseFormulairePage implements OnInit {
       error: (erreur: unknown) => {
         this.erreur.set(messageErreurApi(erreur, 'Le chargement des données du groupe a échoué.'));
         this.chargement.set(false);
-      }
+      },
     });
   }
 }

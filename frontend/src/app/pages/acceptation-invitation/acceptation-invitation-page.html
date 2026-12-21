@@ -1,16 +1,40 @@
 <section class="acceptation" aria-labelledby="titre-acceptation">
-  <p class="surtitre">Invitation de groupe</p>
-  <h1 id="titre-acceptation">Rejoindre un groupe</h1>
+  <div class="acceptation__banniere">
+    <div class="acceptation__ornement acceptation__ornement--grand" aria-hidden="true"></div>
+    <div class="acceptation__ornement acceptation__ornement--petit" aria-hidden="true"></div>
+    <p class="acceptation__rubrique">Invitation de groupe</p>
+    <h1 id="titre-acceptation" class="acceptation__titre">Rejoindre un groupe</h1>
+  </div>
 
-  @if (enCours()) {
-    <p role="status">Vérification de l’invitation…</p>
-  } @else if (erreur()) {
-    <p class="alerte" role="alert">{{ erreur() }}</p>
-    <a routerLink="/groupes">Retour aux groupes</a>
-  } @else if (groupeId(); as id) {
-    <p class="succes" role="status">
-      Vous avez rejoint le groupe « {{ groupeNom() }} ».
-    </p>
-    <a class="bouton" [routerLink]="['/groupes', id]">Ouvrir le groupe</a>
-  }
+  <div class="acceptation__contenu">
+    @if (enCours()) {
+      <p class="acceptation__attente" role="status">
+        <span aria-hidden="true"></span>
+        Vérification de l’invitation…
+      </p>
+    } @else if (erreur()) {
+      <p class="alerte" role="alert">{{ erreur() }}</p>
+      <a class="bouton bouton--pale acceptation__action" routerLink="/groupes"
+        >Retour aux groupes</a
+      >
+    } @else if (groupeId(); as id) {
+      <span class="acceptation__succes-icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="m5 12 4 4L19 6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </span>
+      <p class="succes" role="status">Vous avez rejoint le groupe « {{ groupeNom() }} ».</p>
+      <a class="bouton bouton--principal acceptation__action" [routerLink]="['/groupes', id]">
+        Ouvrir le groupe
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke-width="1.7" />
+        </svg>
+      </a>
+    }
+  </div>
 </section>

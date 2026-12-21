@@ -66,9 +66,7 @@ export class ProfilPage {
           this.succesProfil.set('Le nom d’utilisateur a été mis à jour.');
         },
         error: (erreur: unknown) =>
-          this.erreurProfil.set(
-            messageErreurApi(erreur, 'La mise à jour du profil a échoué.'),
-          ),
+          this.erreurProfil.set(messageErreurApi(erreur, 'La mise à jour du profil a échoué.')),
       });
   }
 

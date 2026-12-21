@@ -1,71 +1,303 @@
 <div class="accueil">
-  <section class="hero" aria-labelledby="titre-accueil">
-    <div class="hero__contenu">
-      <p class="surtitre">Le partage, en toute simplicité</p>
-      <h1 id="titre-accueil">Les dépenses partagées, sans le casse-tête.</h1>
-      <p class="hero__description">
-        Organisez vos dépenses de groupe au même endroit et voyez clairement qui a payé et qui doit
-        quoi.
+  <section class="accueil__hero" aria-labelledby="titre-accueil">
+    <div class="accueil__texte">
+      <p class="accueil__surtitre">
+        <span aria-hidden="true"></span>
+        Le carnet de bord des dépenses communes
       </p>
-      <div class="hero__actions">
-        <a class="bouton bouton--principal" routerLink="/inscription">Créer mon compte</a>
-        <a class="bouton bouton--secondaire" routerLink="/connexion">J’ai déjà un compte</a>
+      <h1 id="titre-accueil" class="accueil__titre">
+        Les dépenses partagées,
+        <span class="accueil__emphase">
+          l’esprit léger.
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 360 17"
+            preserveAspectRatio="none"
+            class="accueil__soulignement"
+          >
+            <path
+              d="M3 11C82 3 214 2 356 8"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="6"
+            />
+          </svg>
+        </span>
+      </h1>
+      <p class="accueil__intro">
+        Week-end entre amis, colocation ou vacances en famille : notez les frais au fil du voyage et
+        gardez le plaisir de partir ensemble.
+      </p>
+
+      <div class="accueil__actions">
+        <a class="bouton bouton--principal accueil__action-principale" routerLink="/inscription">
+          Commencer mon carnet
+          <svg aria-hidden="true" viewBox="0 0 20 20" class="accueil__fleche">
+            <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke-width="1.8" />
+          </svg>
+        </a>
+        <a class="bouton accueil__action-secondaire" routerLink="/connexion">
+          J’ai déjà un compte
+        </a>
+      </div>
+
+      <div class="accueil__preuve">
+        <div class="accueil__avatars" aria-hidden="true">
+          <span class="accueil__avatar accueil__avatar--corail">
+            <svg viewBox="0 0 20 20">
+              <circle cx="10" cy="6.5" r="3" stroke-width="1.6" />
+              <path d="M4 17c.4-3 2.4-4.5 6-4.5s5.6 1.5 6 4.5" stroke-width="1.6" />
+            </svg>
+          </span>
+          <span class="accueil__avatar accueil__avatar--soleil">
+            <svg viewBox="0 0 20 20">
+              <circle cx="10" cy="6.5" r="3" stroke-width="1.6" />
+              <path d="M4 17c.4-3 2.4-4.5 6-4.5s5.6 1.5 6 4.5" stroke-width="1.6" />
+            </svg>
+          </span>
+          <span class="accueil__avatar accueil__avatar--mer">
+            <svg viewBox="0 0 20 20">
+              <circle cx="10" cy="6.5" r="3" stroke-width="1.6" />
+              <path d="M4 17c.4-3 2.4-4.5 6-4.5s5.6 1.5 6 4.5" stroke-width="1.6" />
+            </svg>
+          </span>
+        </div>
+        <p class="accueil__preuve-texte">
+          <span>À plusieurs, sans prise de tête.</span>
+          Chacun garde le fil des dépenses.
+        </p>
       </div>
     </div>
 
-    <aside class="apercu" aria-labelledby="titre-apercu">
-      <div class="apercu__entete">
-        <span class="apercu__icone" aria-hidden="true">Q</span>
-        <div>
-          <p class="apercu__surtitre">Un espace partagé</p>
-          <h2 id="titre-apercu">Tout le groupe au même endroit</h2>
-        </div>
+    <div class="accueil__illustration">
+      <div class="accueil__decor accueil__decor--soleil" aria-hidden="true"></div>
+      <div class="accueil__decor accueil__decor--corail" aria-hidden="true"></div>
+      <svg
+        role="img"
+        aria-labelledby="illustration-titre illustration-description"
+        viewBox="0 0 620 680"
+        class="accueil__dessin"
+      >
+        <title id="illustration-titre">Un carnet pour organiser les dépenses du groupe</title>
+        <desc id="illustration-description">
+          Illustration originale d’un carnet de voyage avec des étapes, une carte et des dépenses
+          partagées.
+        </desc>
+        <path
+          d="M102 91c71-48 151-50 219-25 87-59 189-26 218 46 47 118 26 295-8 397-34 102-151 137-252 104-90 42-185-4-213-83C28 421 25 166 102 91Z"
+          fill="#dbe8de"
+        />
+        <path
+          d="M98 470c37-46 93-58 144-40 43 15 68 56 65 101-3 47-42 85-91 89-62 5-111-44-118-100-2-17-2-34 0-50Z"
+          fill="#e7b84b"
+        />
+        <circle cx="510" cy="138" r="56" fill="#dd6245" />
+        <path d="m486 131 19-25 18 25h-12v27h-13v-27z" fill="#fffaf1" />
+        <g transform="rotate(-5 310 344)">
+          <rect x="103" y="77" width="414" height="526" rx="17" fill="#1b2b3a" />
+          <rect x="95" y="68" width="414" height="526" rx="17" fill="#fffaf1" />
+          <path d="M112 68h380a17 17 0 0 1 17 17v93H95V85a17 17 0 0 1 17-17Z" fill="#155e63" />
+          <path
+            d="M118 106h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5m8 0h5"
+            stroke="#fffaf1"
+            stroke-linecap="round"
+            stroke-opacity=".35"
+            stroke-width="2"
+          />
+          <text
+            x="135"
+            y="132"
+            fill="#fffaf1"
+            font-family="Segoe UI, sans-serif"
+            font-size="12"
+            font-weight="700"
+            letter-spacing="3"
+          >
+            CARNET DE VOYAGE
+          </text>
+          <text
+            x="135"
+            y="218"
+            fill="#1b2b3a"
+            font-family="Georgia, serif"
+            font-size="42"
+            font-weight="600"
+          >
+            On part
+          </text>
+          <text
+            x="135"
+            y="264"
+            fill="#1b2b3a"
+            font-family="Georgia, serif"
+            font-size="42"
+            font-weight="600"
+          >
+            ensemble.
+          </text>
+          <path d="M137 282h159" stroke="#dd6245" stroke-linecap="round" stroke-width="5" />
+          <text
+            x="137"
+            y="324"
+            fill="#626c70"
+            font-family="Segoe UI, sans-serif"
+            font-size="13"
+            font-weight="600"
+            letter-spacing="1.6"
+          >
+            LES ÉTAPES DU GROUPE
+          </text>
+          <path d="M150 358v139" stroke="#d8cdb8" stroke-dasharray="3 7" stroke-width="2" />
+          <circle cx="150" cy="367" r="8" fill="#dd6245" />
+          <circle cx="150" cy="432" r="8" fill="#e7b84b" />
+          <circle cx="150" cy="497" r="8" fill="#155e63" />
+          <text
+            x="177"
+            y="373"
+            fill="#1b2b3a"
+            font-family="Segoe UI, sans-serif"
+            font-size="17"
+            font-weight="700"
+          >
+            Les dépenses du séjour
+          </text>
+          <text x="177" y="395" fill="#626c70" font-family="Segoe UI, sans-serif" font-size="13">
+            Ajoutées au fil du voyage
+          </text>
+          <text
+            x="177"
+            y="438"
+            fill="#1b2b3a"
+            font-family="Segoe UI, sans-serif"
+            font-size="17"
+            font-weight="700"
+          >
+            Le partage, tout simplement
+          </text>
+          <text x="177" y="460" fill="#626c70" font-family="Segoe UI, sans-serif" font-size="13">
+            Une vue claire pour le groupe
+          </text>
+          <text
+            x="177"
+            y="503"
+            fill="#1b2b3a"
+            font-family="Segoe UI, sans-serif"
+            font-size="17"
+            font-weight="700"
+          >
+            Les comptes à régler
+          </text>
+          <text x="177" y="525" fill="#626c70" font-family="Segoe UI, sans-serif" font-size="13">
+            Sans perdre le fil
+          </text>
+          <path d="M135 551h330" stroke="#d8cdb8" stroke-dasharray="3 7" stroke-width="2" />
+          <text
+            x="137"
+            y="578"
+            fill="#155e63"
+            font-family="Segoe UI, sans-serif"
+            font-size="11"
+            font-weight="700"
+            letter-spacing="2"
+          >
+            À SUIVRE ENSEMBLE
+          </text>
+        </g>
+      </svg>
+      <div class="accueil__etiquette">
+        <p class="accueil__etiquette-titre">Le voyage d’abord.</p>
+        <p class="accueil__etiquette-texte">Les comptes, en toute simplicité.</p>
       </div>
-      <ol class="apercu__etapes">
-        <li>
-          <span class="etape__numero">01</span>
-          <div>
-            <h3>Créez un groupe</h3>
-            <p>Rassemblez les participants d’un séjour ou d’un projet.</p>
-          </div>
-        </li>
-        <li>
-          <span class="etape__numero">02</span>
-          <div>
-            <h3>Ajoutez les dépenses</h3>
-            <p>Notez le montant, le payeur et les personnes concernées.</p>
-          </div>
-        </li>
-        <li>
-          <span class="etape__numero">03</span>
-          <div>
-            <h3>Consultez les soldes</h3>
-            <p>Comprenez rapidement qui doit quoi au groupe.</p>
-          </div>
-        </li>
-      </ol>
-    </aside>
+    </div>
   </section>
 
-  <section class="fonctionnement" aria-labelledby="titre-fonctionnement">
-    <p class="surtitre">Simple à suivre</p>
-    <h2 id="titre-fonctionnement">Une vue claire, à chaque étape.</h2>
-    <div class="fonctionnement__cartes">
-      <article class="carte">
-        <span class="carte__icone" aria-hidden="true">01</span>
-        <h3>Des groupes organisés</h3>
-        <p>Gardez les membres et les dépenses de chaque activité réunis dans un espace dédié.</p>
-      </article>
-      <article class="carte">
-        <span class="carte__icone" aria-hidden="true">02</span>
-        <h3>Des dépenses détaillées</h3>
-        <p>Retrouvez le payeur, les participants et le montant de chaque dépense partagée.</p>
-      </article>
-      <article class="carte">
-        <span class="carte__icone" aria-hidden="true">03</span>
-        <h3>Des soldes équilibrés</h3>
-        <p>Suivez les parts de chacun grâce à une répartition transparente des montants.</p>
-      </article>
+  <section class="accueil__etapes" aria-labelledby="titre-etapes">
+    <div class="accueil__etapes-conteneur">
+      <div class="accueil__etapes-grille">
+        <div>
+          <p class="accueil__etapes-surtitre">Tout au même endroit</p>
+          <h2 id="titre-etapes" class="accueil__etapes-titre">
+            Un bon voyage, c’est aussi une bonne entente.
+          </h2>
+        </div>
+
+        <ol class="accueil__etapes-liste">
+          <li class="accueil__etape">
+            <span class="accueil__etape-numero accueil__etape-numero--corail">01</span>
+            <div>
+              <h3 class="accueil__etape-titre">Créez le groupe</h3>
+              <p class="accueil__etape-texte">
+                Un espace commun pour votre escapade, votre colocation ou votre prochain projet.
+              </p>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              class="accueil__etape-fleche accueil__etape-fleche--corail"
+            >
+              <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke-width="1.6" />
+            </svg>
+          </li>
+          <li class="accueil__etape">
+            <span class="accueil__etape-numero accueil__etape-numero--ocre">02</span>
+            <div>
+              <h3 class="accueil__etape-titre">Notez les dépenses</h3>
+              <p class="accueil__etape-texte">
+                Gardez une trace partagée des frais et de la personne qui les a avancés.
+              </p>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              class="accueil__etape-fleche accueil__etape-fleche--ocre"
+            >
+              <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke-width="1.6" />
+            </svg>
+          </li>
+          <li class="accueil__etape">
+            <span class="accueil__etape-numero accueil__etape-numero--mer">03</span>
+            <div>
+              <h3 class="accueil__etape-titre">Retrouvez-vous</h3>
+              <p class="accueil__etape-texte">
+                Consultez le bilan du groupe pour savoir simplement où vous en êtes.
+              </p>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              class="accueil__etape-fleche accueil__etape-fleche--mer"
+            >
+              <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke-width="1.6" />
+            </svg>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="accueil__conclusion" aria-labelledby="titre-conclusion">
+    <div
+      class="accueil__conclusion-ornement accueil__conclusion-ornement--grand"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="accueil__conclusion-ornement accueil__conclusion-ornement--petit"
+      aria-hidden="true"
+    ></div>
+    <div class="accueil__conclusion-contenu">
+      <div class="accueil__conclusion-texte">
+        <p class="accueil__conclusion-surtitre">À vous de jouer</p>
+        <h2 id="titre-conclusion" class="accueil__conclusion-titre">
+          Prêts à écrire la suite ensemble ?
+        </h2>
+      </div>
+      <a class="bouton accueil__conclusion-action" routerLink="/inscription">
+        Créer mon compte
+        <svg aria-hidden="true" viewBox="0 0 20 20" class="accueil__fleche">
+          <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke-width="1.8" />
+        </svg>
+      </a>
     </div>
   </section>
 </div>

@@ -1,36 +1,43 @@
-<form class="formulaire" [formGroup]="formulaire" (ngSubmit)="soumettre()">
-  <label>
+<form class="formulaire-depense" [formGroup]="formulaire" (ngSubmit)="soumettre()">
+  <label class="etiquette-formulaire">
     Intitulé
-    <input formControlName="titre" maxlength="150" autocomplete="off" />
+    <input class="champ" formControlName="titre" maxlength="150" autocomplete="off" />
   </label>
   @if (formulaire.controls.titre.touched && formulaire.controls.titre.hasError('required')) {
-    <p class="erreur-champ">L’intitulé est obligatoire.</p>
+    <p class="erreur-champ erreur-champ--compact">L’intitulé est obligatoire.</p>
   }
 
   <div class="ligne">
-    <label>
-      Montant
-      <input formControlName="montant" type="number" [min]="pasMontant" [step]="pasMontant" />
+    <label class="etiquette-formulaire">
+      Montant <span class="etiquette-formulaire__aide">({{ devise }})</span>
+      <input
+        class="champ champ--montant"
+        formControlName="montant"
+        type="number"
+        [min]="pasMontant"
+        [step]="pasMontant"
+        inputmode="decimal"
+      />
     </label>
-    <label>
+    <label class="etiquette-formulaire">
       Date
-      <input formControlName="date" type="date" />
+      <input class="champ" formControlName="date" type="date" />
     </label>
   </div>
   @if (formulaire.controls.montant.touched && formulaire.controls.montant.hasError('required')) {
-    <p class="erreur-champ">Le montant est obligatoire.</p>
+    <p class="erreur-champ erreur-champ--compact">Le montant est obligatoire.</p>
   } @else if (
     formulaire.controls.montant.touched && formulaire.controls.montant.hasError('montantInvalide')
   ) {
-    <p class="erreur-champ">
+    <p class="erreur-champ erreur-champ--compact">
       Saisissez un montant positif avec au plus {{ nombreDecimalesMontant }}
       {{ nombreDecimalesMontant === 1 ? 'décimale' : 'décimales' }} pour {{ devise }}.
     </p>
   }
 
-  <label>
+  <label class="etiquette-formulaire">
     Payé par
-    <select formControlName="payeurId">
+    <select class="champ" formControlName="payeurId">
       <option [ngValue]="0" disabled>Choisir un membre</option>
       @for (membre of membres; track membre.id) {
         <option [ngValue]="membre.id">{{ membre.nom }}</option>
@@ -38,33 +45,36 @@
     </select>
   </label>
   @if (membres.length === 0) {
-    <p class="aide">Ajoutez un membre au groupe avant de créer une dépense.</p>
+    <p class="aide-champ">Ajoutez un membre au groupe avant de créer une dépense.</p>
   }
 
-  <fieldset>
+  <fieldset class="participants">
     <legend>Participants au partage</legend>
-    @for (membre of membres; track membre.id) {
-      <label class="participant">
-        <input
-          type="checkbox"
-          [checked]="formulaire.controls.participantsIds.value.includes(membre.id)"
-          (change)="basculerParticipant(membre.id, $event)"
-        />
-        <span>{{ membre.nom }}</span>
-      </label>
-    } @empty {
-      <p class="aide">Aucun membre disponible.</p>
-    }
+    <div class="participants__liste">
+      @for (membre of membres; track membre.id) {
+        <label class="participant">
+          <input
+            class="participant__case"
+            type="checkbox"
+            [checked]="formulaire.controls.participantsIds.value.includes(membre.id)"
+            (change)="basculerParticipant(membre.id, $event)"
+          />
+          <span>{{ membre.nom }}</span>
+        </label>
+      } @empty {
+        <p class="aide-champ">Aucun membre disponible.</p>
+      }
+    </div>
   </fieldset>
   @if (
     formulaire.controls.participantsIds.touched &&
     formulaire.controls.participantsIds.hasError('participantRequis')
   ) {
-    <p class="erreur-champ">Sélectionnez au moins un participant.</p>
+    <p class="erreur-champ erreur-champ--compact">Sélectionnez au moins un participant.</p>
   }
 
   @if (erreur) {
-    <p class="erreur-api" role="alert">{{ erreur }}</p>
+    <p class="alerte" role="alert">{{ erreur }}</p>
   }
 
   <div class="actions">

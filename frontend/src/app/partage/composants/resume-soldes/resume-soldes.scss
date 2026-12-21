@@ -1,59 +1,77 @@
 .soldes {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .solde {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 14px 14px 20px;
-  border: 1px solid var(--ligne);
-  border-radius: 10px 16px 16px 10px;
-  background: var(--surface);
-}
-
-.solde span {
-  color: var(--encre);
-  font-weight: 600;
-}
-
-.solde strong {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.solde::before {
-  position: absolute;
-  inset: 12px auto 12px 8px;
-  width: 4px;
-  border-radius: 999px;
-  background: var(--teal);
-  content: '';
-}
-
-.solde:last-child {
-  border-bottom: 1px solid var(--ligne);
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+  border: 1px solid rgb(27 43 58 / 10%);
+  border-left: 4px solid rgb(27 43 58 / 25%);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.75rem;
+  background-color: rgb(243 234 216 / 60%);
 }
 
 .solde--positif {
-  background: var(--surface-teal);
-  color: var(--teal-fonce);
+  border-left-color: var(--color-sea);
 }
 
 .solde--negatif {
-  background: var(--surface-corail);
-  color: var(--erreur);
+  border-left-color: var(--color-coral);
 }
 
-.solde--negatif::before {
-  background: var(--corail);
+.solde__nom {
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.solde__montant {
+  width: fit-content;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-paper-soft);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.solde__montant--positif {
+  background-color: var(--color-sea-soft);
+  color: var(--color-sea-deep);
+}
+
+.solde__montant--negatif {
+  background-color: var(--color-coral-soft);
+  color: var(--color-coral-texte);
 }
 
 .vide {
-  color: var(--encre-secondaire);
+  border: 1px dashed rgb(27 43 58 / 20%);
+  border-radius: 0.75rem;
+  padding: 1.5rem 1rem;
+  color: rgb(27 43 58 / 60%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (min-width: 40rem) {
+  .solde {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
 }

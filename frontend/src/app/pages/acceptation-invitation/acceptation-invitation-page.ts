@@ -37,9 +37,7 @@ export class AcceptationInvitationPage implements OnInit {
           this.groupeNom.set(reponse.groupeNom);
         },
         error: (erreur: unknown) =>
-          this.erreur.set(
-            messageErreurApi(erreur, 'L’invitation n’a pas pu être acceptée.'),
-          ),
+          this.erreur.set(messageErreurApi(erreur, 'L’invitation n’a pas pu être acceptée.')),
       });
   }
 }

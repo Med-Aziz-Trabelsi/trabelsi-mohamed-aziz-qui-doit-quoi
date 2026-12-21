@@ -6,7 +6,7 @@ import { AuthentificationService } from './core/services/authentification.servic
   selector: 'app-root',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class Application {
   readonly authentification = inject(AuthentificationService);

@@ -1,11 +1,11 @@
 # Compétences mobilisées dans le projet
 
-Cette synthèse recense les compétences techniques mises en pratique avec l'assistance de GitHub Copilot. Elle sert de support à la soutenance : les choix et le code doivent pouvoir être expliqués et défendus par l'étudiant.
+Cette synthèse recense les compétences techniques mobilisées pendant le projet avec l'assistance de GitHub Copilot. Elle décrit le travail réalisé; l'étudiant doit pouvoir expliquer et défendre les choix et le code.
 
 ## Développement web
 
 - **Angular et TypeScript strict :** composants standalone, injection avec `inject()`, routes paresseuses, formulaires réactifs et séparation entre pages, composants et services.
-- **Signaux Angular :** `signal` représente un état réactif modifiable; `set` et `update` le font évoluer; `computed` dérive une valeur telle qu'une liste triée. Les signaux de chargement et d'erreur pilotent aussi l'interface. Les requêtes HTTP restent asynchrones via `HttpClient` et RxJS.
+- **Signaux Angular et mode zoneless :** `signal` représente un état réactif modifiable; `set` et `update` le font évoluer; `computed` dérive une valeur telle qu'une liste triée. Les signaux de chargement et d'erreur pilotent aussi l'interface. Angular 21 utilise par défaut la détection zoneless; les signaux et le mode zoneless sont deux notions distinctes. Les requêtes HTTP restent asynchrones via `HttpClient` et RxJS.
 - **SCSS et interface adaptative :** tokens visuels partagés, composants stylés, états de focus clavier, contrastes et adaptation aux petits écrans.
 - **Java 21 et Spring Boot :** API REST JSON, contrôleurs, services, dépôts, DTO, validation, gestion explicite des erreurs et documentation OpenAPI.
 - **Données et montants :** PostgreSQL et JPA; `BigDecimal` côté Java et calcul des répartitions en unités mineures pour éviter les erreurs d'arrondi.
@@ -21,8 +21,10 @@ Cette synthèse recense les compétences techniques mises en pratique avec l'ass
 
 ## Exemples à montrer au professeur
 
-- Signaux d'état et `computed` : `frontend/src/app/core/services/groupe.service.ts`.
+- Signaux d'état dans un composant : `frontend/src/app/pages/groupes/groupes-page.ts` et `frontend/src/app/pages/groupes/groupes-page.html`.
+- Signaux de collection et `computed` : `frontend/src/app/core/services/groupe.service.ts`.
 - Gestion des chargements et erreurs : `frontend/src/app/core/api/etat-requetes.ts`.
 - Contrat OpenAPI et sécurité Bearer : `backend/src/main/java/com/trabelsi/quidoitquoi/configuration/OpenApiConfiguration.java`.
 - Calcul des soldes et tests : `backend/src/main/java/com/trabelsi/quidoitquoi/service/SoldeService.java` et les tests associés.
 - Environnement de démonstration : `docker-compose.yml` et les instructions de `README.md`.
+- Consignes réutilisables de développement full-stack : `.github/skills/fullstack-angular-springboot/SKILL.md`.

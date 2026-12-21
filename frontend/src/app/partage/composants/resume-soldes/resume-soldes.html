@@ -5,8 +5,14 @@
       [class.solde--positif]="solde.solde > 0"
       [class.solde--negatif]="solde.solde < 0"
     >
-      <span>{{ solde.nom }}</span>
-      <strong>{{ solde.solde | soldeLibelle: devise }}</strong>
+      <span class="solde__nom">{{ solde.nom }}</span>
+      <strong
+        class="solde__montant"
+        [class.solde__montant--positif]="solde.solde > 0"
+        [class.solde__montant--negatif]="solde.solde < 0"
+      >
+        {{ solde.solde | soldeLibelle: devise }}
+      </strong>
     </li>
   } @empty {
     <li class="vide">Aucun solde à afficher.</li>

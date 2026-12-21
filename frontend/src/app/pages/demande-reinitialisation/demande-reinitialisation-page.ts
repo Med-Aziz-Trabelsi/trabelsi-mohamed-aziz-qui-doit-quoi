@@ -10,7 +10,7 @@ import { AuthentificationService } from '../../core/services/authentification.se
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './demande-reinitialisation-page.html',
-  styleUrl: '../courriel-action-page.scss',
+  styleUrl: './demande-reinitialisation-page.scss',
 })
 export class DemandeReinitialisationPage {
   private readonly formulaireBuilder = inject(FormBuilder);

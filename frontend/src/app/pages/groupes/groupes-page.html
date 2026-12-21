@@ -1,27 +1,67 @@
-<section class="page" aria-labelledby="titre-page">
-  <div class="entete-page">
+<section class="page-groupes" aria-labelledby="titre-page">
+  <div class="page-groupes__entete">
     <div>
-      <p class="page__surtitre">Espace partagé</p>
-      <h1 id="titre-page">Vos groupes</h1>
-      <p class="page__description">Retrouvez les dépenses et les soldes de chaque groupe.</p>
+      <p class="page-groupes__rubrique">
+        <span aria-hidden="true"></span>
+        Espace partagé
+      </p>
+      <h1 id="titre-page" class="page-groupes__titre">Vos groupes</h1>
+      <p class="page-groupes__intro">Retrouvez les dépenses et les soldes de chaque groupe.</p>
     </div>
-    <a class="bouton bouton--principal" routerLink="/groupes/nouveau">Créer un groupe</a>
+    <a class="bouton bouton--principal page-groupes__creer" routerLink="/groupes/nouveau">
+      Créer un groupe
+      <svg aria-hidden="true" viewBox="0 0 20 20">
+        <path d="M10 3.5v13m-6.5-6.5h13" stroke-width="1.8" />
+      </svg>
+    </a>
   </div>
 
   @if (erreur()) {
-    <p class="alerte" role="alert">{{ erreur() }}</p>
+    <p class="alerte page-groupes__erreur" role="alert">{{ erreur() }}</p>
   }
 
   @if (chargement()) {
-    <p class="etat">Chargement des groupes…</p>
+    <p class="etat page-groupes__chargement" role="status">Chargement des groupes…</p>
   } @else {
-    <div class="liste">
-      @for (groupe of groupes(); track groupe.id) {
-        <app-carte-groupe [groupe]="groupe" (supprimer)="groupeASupprimer.set($event)" />
-      } @empty {
-        <p class="etat">Aucun groupe pour le moment. Créez-en un pour commencer.</p>
-      }
-    </div>
+    @if (groupes().length) {
+      <div class="page-groupes__liste">
+        @for (groupe of groupes(); track groupe.id) {
+          <app-carte-groupe [groupe]="groupe" (supprimer)="groupeASupprimer.set($event)" />
+        }
+      </div>
+    } @else {
+      <div class="page-groupes__vide">
+        <svg aria-hidden="true" viewBox="0 0 64 64">
+          <path d="M12 9h40v46H12z" fill="none" stroke="currentColor" stroke-width="2" />
+          <path
+            d="M20 21h24M20 30h17M20 39h24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2"
+          />
+          <circle cx="43" cy="40" r="8" fill="#e7b84b" stroke="#1b2b3a" stroke-width="2" />
+          <path
+            d="M43 35v10m-3-7h4a2 2 0 0 1 0 4h-4"
+            fill="none"
+            stroke="#1b2b3a"
+            stroke-width="1.5"
+          />
+        </svg>
+        <h2 class="page-groupes__vide-titre">Le carnet est encore vierge.</h2>
+        <p class="page-groupes__vide-texte">
+          Créez votre premier groupe pour rassembler les frais de votre prochaine aventure.
+        </p>
+        <a
+          class="bouton bouton--secondaire page-groupes__vide-action"
+          routerLink="/groupes/nouveau"
+        >
+          Créer un groupe
+          <svg aria-hidden="true" viewBox="0 0 20 20">
+            <path d="M10 3.5v13m-6.5-6.5h13" stroke-width="1.8" />
+          </svg>
+        </a>
+      </div>
+    }
   }
 
   <app-dialogue-confirmation

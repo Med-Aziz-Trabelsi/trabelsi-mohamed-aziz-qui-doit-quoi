@@ -4,7 +4,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   selector: 'app-dialogue-confirmation',
   standalone: true,
   templateUrl: './dialogue-confirmation.html',
-  styleUrl: './dialogue-confirmation.scss'
+  styleUrl: './dialogue-confirmation.scss',
 })
 export class DialogueConfirmation {
   @Input() ouvert = false;

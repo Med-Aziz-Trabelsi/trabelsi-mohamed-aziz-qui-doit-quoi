@@ -155,3 +155,26 @@
 - **Secrets :** garder `.env` local et ignoré par Git; ne jamais projeter ou communiquer le mot de passe administrateur ni le jeton Bearer.
 - **Compétences :** présenter les signaux Angular comme la gestion de l'état d'interface, distincte du transport HTTP effectué par `HttpClient`/RxJS; l'assistance IA ne remplace ni la compréhension ni la validation de l'étudiant.
 - **Données persistantes :** arrêter la démonstration avec `docker compose down` sans `--volumes`, afin de préserver le volume PostgreSQL.
+
+## Phase 17 — Refonte UI Tailwind
+
+- **Direction visuelle :** adopter une composition éditoriale « carnet de voyage » avec papier chaud, encre bleu nuit, teal, corail et safran; utiliser les illustrations SVG originales en attendant les images locales.
+- **Tailwind :** intégrer Tailwind CSS 4 via PostCSS et Angular; centraliser les couleurs, la typographie, les ombres et les animations dans le thème.
+- **Migration initiale :** convertir le shell, les pages et composants partagés en classes utilitaires Tailwind dans les templates; les feuilles SCSS spécifiques ont été retirées lors de cette première passe.
+- **Comportement :** ne modifier ni les routes, ni les appels API, ni les validations, ni les permissions; maintenir le chargement paresseux et les composants standalone.
+- **Accessibilité :** conserver les libellés français, les focus visibles, les états sémantiques et les adaptations aux écrans étroits; respecter `prefers-reduced-motion`.
+- **Ressources :** ne pas charger de photo, police ou bibliothèque d'icônes distante; les illustrations et icônes intégrées sont des SVG locaux définis dans les gabarits.
+
+## Phase 18 — Feuilles de styles de composants et logo
+
+- **Architecture des styles :** conserver Tailwind CSS 4 pour Preflight, le thème, les tokens et les styles globaux, et utiliser des feuilles SCSS locales pour les règles propres au shell, aux pages et aux composants.
+- **Lisibilité :** remplacer les listes d'utilitaires dans les gabarits par des noms de classes sémantiques; mutualiser les contrôles génériques et états partagés, sans introduire `@apply` dans chaque composant, qui dupliquerait les règles compilées et dépasserait les budgets Angular.
+- **Marque :** intégrer le PNG fourni dans les ressources locales et le présenter dans l'en-tête; aucun chargement distant.
+- **Périmètre :** préserver les routes, API, formulaires, validations, permissions et responsive; aucun changement fonctionnel.
+
+## Phase 19 — Préparation de la démonstration technique
+
+- **Compte de démonstration :** conserver les identifiants réels uniquement dans le fichier local ignoré `docs/comptes-demo.local.md`; ne pas les recopier dans les guides suivis, les captures, le dépôt distant ou la présentation.
+- **Swagger :** montrer la connexion publique, l'autorisation Bearer puis une lecture protégée des groupes et soldes; garder le jeton hors des captures et de l'historique partagé.
+- **Signaux :** présenter `GroupesPage` pour l'état de chargement et d'erreur. Distinguer les signaux d'état de la détection zoneless activée par défaut en Angular 21; `HttpClient` et RxJS restent responsables des requêtes réseau.
+- **Compétences :** décrire les pratiques et compétences mobilisées avec l'assistance IA, sans présenter les consignes du skill comme une preuve d'apprentissage autonome de l'agent.

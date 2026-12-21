@@ -18,8 +18,7 @@ import { PastilleMembre } from '../../partage/composants/pastille-membre/pastill
 import { ResumeSoldes } from '../../partage/composants/resume-soldes/resume-soldes';
 
 type CibleSuppression =
-  | { type: 'membre'; id: number; nom: string }
-  | { type: 'depense'; id: number; nom: string };
+  { type: 'membre'; id: number; nom: string } | { type: 'depense'; id: number; nom: string };
 
 @Component({
   selector: 'app-groupe-detail-page',
@@ -30,10 +29,10 @@ type CibleSuppression =
     PastilleMembre,
     ReactiveFormsModule,
     ResumeSoldes,
-    RouterLink
+    RouterLink,
   ],
   templateUrl: './groupe-detail-page.html',
-  styleUrl: './groupe-detail-page.scss'
+  styleUrl: './groupe-detail-page.scss',
 })
 export class GroupeDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
@@ -73,7 +72,7 @@ export class GroupeDetailPage implements OnInit {
 
   readonly formulaireMembre = this.fb.nonNullable.group({
     nom: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]]
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
   });
   readonly formulaireInvitation = this.fb.nonNullable.group({
     nomUtilisateur: [
@@ -82,9 +81,9 @@ export class GroupeDetailPage implements OnInit {
         Validators.required,
         Validators.minLength(3),
         Validators.maxLength(30),
-        Validators.pattern(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/)
-      ]
-    ]
+        Validators.pattern(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/),
+      ],
+    ],
   });
 
   ngOnInit(): void {
@@ -92,7 +91,7 @@ export class GroupeDetailPage implements OnInit {
       .pipe(
         map((parametres) => Number(parametres.get('id'))),
         distinctUntilChanged(),
-        takeUntilDestroyed(this.destroyRef)
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((id) => {
         if (!Number.isSafeInteger(id) || id < 1) {
@@ -138,7 +137,7 @@ export class GroupeDetailPage implements OnInit {
     this.envoiInvitation.set(true);
     this.invitationGroupeService
       .inviter(groupeId, {
-        nomUtilisateur: this.formulaireInvitation.controls.nomUtilisateur.value.trim()
+        nomUtilisateur: this.formulaireInvitation.controls.nomUtilisateur.value.trim(),
       })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -150,10 +149,10 @@ export class GroupeDetailPage implements OnInit {
         },
         error: (erreur: unknown) => {
           this.erreurInvitation.set(
-            messageErreurApi(erreur, 'L’invitation n’a pas pu être envoyée.')
+            messageErreurApi(erreur, 'L’invitation n’a pas pu être envoyée.'),
           );
           this.envoiInvitation.set(false);
-        }
+        },
       });
   }
 
@@ -194,7 +193,7 @@ export class GroupeDetailPage implements OnInit {
       error: (erreur: unknown) => {
         this.erreur.set(messageErreurApi(erreur, 'L’enregistrement du membre a échoué.'));
         this.enregistrementMembre.set(false);
-      }
+      },
     });
   }
 
@@ -230,10 +229,10 @@ export class GroupeDetailPage implements OnInit {
             erreur,
             cible.type === 'membre'
               ? 'La suppression du membre a échoué.'
-              : 'La suppression de la dépense a échoué.'
-          )
+              : 'La suppression de la dépense a échoué.',
+          ),
         );
-      }
+      },
     });
   }
 
@@ -246,7 +245,7 @@ export class GroupeDetailPage implements OnInit {
       groupe: this.groupeService.obtenir(groupeId),
       membres: this.membreService.lister(groupeId),
       depenses: this.depenseService.lister(groupeId),
-      soldes: this.groupeService.soldes(groupeId)
+      soldes: this.groupeService.soldes(groupeId),
     }).subscribe({
       next: ({ groupe, soldes }) => {
         if (this.groupeId() !== groupeId) {
@@ -264,7 +263,7 @@ export class GroupeDetailPage implements OnInit {
 
         this.erreur.set(messageErreurApi(erreur, 'Le chargement du groupe a échoué.'));
         this.chargement.set(false);
-      }
+      },
     });
   }
 }

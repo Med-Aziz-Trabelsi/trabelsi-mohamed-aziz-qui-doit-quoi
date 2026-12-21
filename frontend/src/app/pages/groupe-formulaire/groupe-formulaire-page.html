@@ -1,68 +1,87 @@
-<section class="page" aria-labelledby="titre-page">
-  <a class="retour" routerLink="/groupes">Retour aux groupes</a>
-  <p class="page__surtitre">Groupe partagé</p>
-  <h1 id="titre-page">{{ groupeId() ? 'Modifier le groupe' : 'Créer un groupe' }}</h1>
+<section class="page-groupe-formulaire" aria-labelledby="titre-page">
+  <a class="lien-retour" routerLink="/groupes">
+    <svg aria-hidden="true" viewBox="0 0 20 20">
+      <path d="M16 10H4m4.5-4.5L4 10l4.5 4.5" stroke-width="1.7" />
+    </svg>
+    Retour aux groupes
+  </a>
+  <p class="page-groupe-formulaire__rubrique">Groupe partagé</p>
+  <h1 id="titre-page" class="page-groupe-formulaire__titre">
+    {{ groupeId() ? 'Modifier le groupe' : 'Créer un groupe' }}
+  </h1>
 
   @if (chargement()) {
-    <p class="etat">Chargement du groupe…</p>
+    <p class="etat page-groupe-formulaire__chargement" role="status">Chargement du groupe…</p>
   } @else {
-    <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="soumettre()">
-      <label>
+    <form class="formulaire-groupe" [formGroup]="formulaire" (ngSubmit)="soumettre()">
+      <label class="etiquette-formulaire">
         Nom du groupe
-        <input formControlName="nom" maxlength="100" autocomplete="off" />
+        <input class="champ" formControlName="nom" maxlength="100" autocomplete="off" />
       </label>
       @if (formulaire.controls.nom.touched && formulaire.controls.nom.hasError('required')) {
-        <p class="erreur-champ">Le nom du groupe est obligatoire.</p>
+        <p class="erreur-champ erreur-champ--compact">Le nom du groupe est obligatoire.</p>
       }
 
-      <label>
-        Description <span class="facultatif">(facultative)</span>
-        <textarea formControlName="description" rows="3" maxlength="500"></textarea>
+      <label class="etiquette-formulaire">
+        Description <span class="etiquette-formulaire__aide">(facultative)</span>
+        <textarea
+          class="champ champ--texte"
+          formControlName="description"
+          rows="3"
+          maxlength="500"
+        ></textarea>
       </label>
 
-      <label for="deviseSelectionnee">
-        Devise
-        <select
-          id="deviseSelectionnee"
-          formControlName="deviseSelectionnee"
-          (change)="mettreAJourValidationDevise()"
-        >
-          <option value="USD">USD — Dollar américain</option>
-          <option value="EUR">EUR — Euro</option>
-          <option value="TND">TND — Dinar tunisien (DT)</option>
-          <option value="AUTRE">Autre code…</option>
-        </select>
-      </label>
-      <p class="aide">Changer la devise ne convertit pas les montants déjà enregistrés.</p>
-      @if (formulaire.controls.deviseSelectionnee.value === 'AUTRE') {
-        <label for="devisePersonnalisee">
-          Code de devise personnalisé
-          <input
-            id="devisePersonnalisee"
-            formControlName="devisePersonnalisee"
-            maxlength="3"
-            autocomplete="off"
-            autocapitalize="characters"
-            aria-describedby="aide-devise-personnalisee"
-          />
+      <div>
+        <label for="deviseSelectionnee" class="etiquette-formulaire">
+          Devise
+          <select
+            id="deviseSelectionnee"
+            class="champ"
+            formControlName="deviseSelectionnee"
+            (change)="mettreAJourValidationDevise()"
+          >
+            <option value="USD">USD — Dollar américain</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="TND">TND — Dinar tunisien (DT)</option>
+            <option value="AUTRE">Autre code…</option>
+          </select>
         </label>
-        <p id="aide-devise-personnalisee" class="aide">
-          Saisissez un code de trois lettres; un code non reconnu utilise deux décimales.
-        </p>
-        @if (
-          formulaire.controls.devisePersonnalisee.touched &&
-          formulaire.controls.devisePersonnalisee.invalid
-        ) {
-          <p class="erreur-champ">Le code personnalisé doit contenir trois lettres.</p>
-        }
+        <p class="aide-champ">Changer la devise ne convertit pas les montants déjà enregistrés.</p>
+      </div>
+
+      @if (formulaire.controls.deviseSelectionnee.value === 'AUTRE') {
+        <div>
+          <label for="devisePersonnalisee" class="etiquette-formulaire">
+            Code de devise personnalisé
+            <input
+              id="devisePersonnalisee"
+              class="champ champ--code"
+              formControlName="devisePersonnalisee"
+              maxlength="3"
+              autocomplete="off"
+              autocapitalize="characters"
+              aria-describedby="aide-devise-personnalisee"
+            />
+          </label>
+          <p id="aide-devise-personnalisee" class="aide-champ">
+            Saisissez un code de trois lettres; un code non reconnu utilise deux décimales.
+          </p>
+          @if (
+            formulaire.controls.devisePersonnalisee.touched &&
+            formulaire.controls.devisePersonnalisee.invalid
+          ) {
+            <p class="erreur-champ">Le code personnalisé doit contenir trois lettres.</p>
+          }
+        </div>
       }
 
       @if (erreur()) {
-        <p class="erreur-api" role="alert">{{ erreur() }}</p>
+        <p class="alerte" role="alert">{{ erreur() }}</p>
       }
 
-      <div class="actions">
-        <a class="bouton bouton--secondaire" routerLink="/groupes">Annuler</a>
+      <div class="formulaire-groupe__actions">
+        <a class="bouton bouton--secondaire" routerLink="/groupes"> Annuler </a>
         <button class="bouton bouton--principal" type="submit" [disabled]="enregistrement()">
           {{ enregistrement() ? 'Enregistrement…' : 'Enregistrer' }}
         </button>
