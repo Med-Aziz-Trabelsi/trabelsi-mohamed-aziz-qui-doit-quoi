@@ -348,9 +348,9 @@
 
    Ouvrir `/swagger`, consulter les opérations et leurs schémas, puis exécuter `POST /api/auth/connexion` avec le compte local de démonstration. Après avoir renseigné le JWT dans **Authorize**, on peut appeler les routes protégées, par exemple `GET /api/groupes` et `GET /api/groupes/{id}/soldes`. Le document OpenAPI brut est accessible sur `/v3/api-docs`.
 
-2. **À quoi servent les signaux Angular dans le projet ?**
+2. **À quoi servent les signaux Angular dans le projet, et remplacent-ils Zone.js ?**
 
-   Un `signal` contient un état réactif, comme la liste des groupes ou l'état de chargement. `set` et `update` modifient cet état; `computed` calcule une vue dérivée, par exemple le tri. Le signal met à jour l'interface lorsque l'état change; `HttpClient` et RxJS gèrent toujours les requêtes réseau asynchrones.
+   Un `signal` contient un état réactif, comme la liste des groupes ou l'état de chargement. `set` et `update` modifient cet état; `computed` calcule une vue dérivée, par exemple le tri. Les signaux ne sont pas Zone.js : ils représentent l'état et notifient Angular lorsqu'une valeur lue par le gabarit change. Le projet utilise Angular 21, dont le mode zoneless est activé par défaut; `HttpClient` et RxJS gèrent toujours les requêtes réseau asynchrones. Un exemple est disponible dans `docs/signaux-angular.md`.
 
 3. **Comment Docker Compose aide-t-il la démonstration ?**
 
@@ -359,3 +359,39 @@
 4. **Quel a été le rôle de l'assistance IA ?**
 
    Elle a aidé à explorer le code, proposer des modifications et exécuter des vérifications. L'étudiant doit toutefois expliquer les décisions, comprendre le code livré et vérifier les résultats; l'assistance ne remplace pas cette responsabilité.
+
+## Phase 17 — Refonte UI Tailwind
+
+1. **Pourquoi retenir une direction « carnet de voyage » ?**
+
+   Elle relie les pages au contexte des séjours et des dépenses partagées, tout en donnant une identité éditoriale cohérente au produit.
+
+2. **Pourquoi migrer les styles vers Tailwind progressivement ?**
+
+   L'intégration a d'abord été vérifiée avec Angular; les pages ont ensuite été converties par familles pour conserver leurs parcours et leurs tests pendant la migration.
+
+3. **Pourquoi utiliser des illustrations SVG originales ?**
+
+   Elles restent légères, adaptables et locales. Elles évitent les images distantes et permettent d'attendre des photos fournies et autorisées.
+
+4. **Comment l'interface tient-elle compte de l'accessibilité et des mobiles ?**
+
+   Les vues se réorganisent sur petits écrans, les actions conservent un focus visible et les animations sont réduites lorsque le système le demande.
+
+5. **La refonte a-t-elle changé les fonctionnalités financières ?**
+
+   Non. Les routes, les API, les formulaires, les calculs et les contrôles de permission existants sont conservés; seuls les gabarits et styles visuels ont été retravaillés.
+
+## Phase 18 — Organisation des styles et logo
+
+1. **Pourquoi garder Tailwind tout en réintroduisant les feuilles SCSS ?**
+
+   Tailwind fournit la normalisation, le thème et les tokens partagés. Les styles propres à chaque page ou composant restent dans des fichiers SCSS locaux afin de garder des templates lisibles et une présentation facile à maintenir.
+
+2. **Les classes Tailwind dans les templates étaient-elles des styles inline ?**
+
+   Non : elles n'étaient pas des attributs HTML `style`, mais les longues listes d'utilitaires mêlaient structure et présentation dans le balisage. Elles ont été remplacées par des classes sémantiques reliées aux feuilles SCSS.
+
+3. **Comment le logo est-il servi ?**
+
+   Le logo est un asset local du frontend; l'interface ne dépend d'aucune ressource distante pour l'afficher.

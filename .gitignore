@@ -12,3 +12,4 @@
 *.iml
 *.log
 Thumbs.db
+/docs/comptes-demo.local.md
