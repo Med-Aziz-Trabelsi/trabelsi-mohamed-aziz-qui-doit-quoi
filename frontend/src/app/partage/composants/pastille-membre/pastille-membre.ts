@@ -5,7 +5,7 @@ import { MembreReponse } from '../../../core/modeles/membre';
   selector: 'app-pastille-membre',
   standalone: true,
   templateUrl: './pastille-membre.html',
-  styleUrl: './pastille-membre.scss'
+  styleUrl: './pastille-membre.scss',
 })
 export class PastilleMembre {
   @Input({ required: true }) membre!: MembreReponse;

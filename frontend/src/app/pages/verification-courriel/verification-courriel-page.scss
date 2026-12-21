@@ -1,0 +1,22 @@
+.courriel-action--verification {
+  border-top-color: var(--color-sea);
+}
+
+.courriel-action--verification .courriel-action__icone {
+  background-color: var(--color-sea-soft);
+  color: var(--color-sea-deep);
+}
+
+.courriel-action--verification .courriel-action__rubrique {
+  color: var(--color-sea);
+}
+
+.courriel-action__chargement {
+  margin-top: 1.25rem;
+  border: 1px solid rgb(27 43 58 / 10%);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: rgb(243 234 216 / 60%);
+  color: rgb(27 43 58 / 70%);
+  font-size: 0.875rem;
+}

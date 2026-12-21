@@ -7,7 +7,7 @@ import { SoldeLibellePipe } from '../../pipes/solde-libelle.pipe';
   standalone: true,
   imports: [SoldeLibellePipe],
   templateUrl: './resume-soldes.html',
-  styleUrl: './resume-soldes.scss'
+  styleUrl: './resume-soldes.scss',
 })
 export class ResumeSoldes {
   @Input() soldes: SoldeReponse[] = [];

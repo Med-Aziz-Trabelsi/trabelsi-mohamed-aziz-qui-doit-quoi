@@ -7,7 +7,7 @@ import { GroupeReponse } from '../../../core/modeles/groupe';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './carte-groupe.html',
-  styleUrl: './carte-groupe.scss'
+  styleUrl: './carte-groupe.scss',
 })
 export class CarteGroupe {
   @Input({ required: true }) groupe!: GroupeReponse;

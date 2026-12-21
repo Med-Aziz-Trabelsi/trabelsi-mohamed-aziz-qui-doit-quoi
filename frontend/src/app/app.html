@@ -1,25 +1,73 @@
-<header class="entete">
-  <a
-    class="marque"
-    [routerLink]="authentification.estAuthentifie() ? '/groupes' : '/'"
-    aria-label="Qui Doit Quoi, accueil"
-  >
-    <span class="marque__icone" aria-hidden="true">Q</span>
-    <span>Qui Doit Quoi</span>
-  </a>
-  <nav class="navigation" aria-label="Navigation principale">
-    @if (authentification.utilisateur(); as utilisateur) {
-      <a routerLink="/groupes" routerLinkActive="navigation__lien--actif">Groupes</a>
-      <a routerLink="/profil" routerLinkActive="navigation__lien--actif">Profil</a>
-      <span class="utilisateur">{{ utilisateur.email }}</span>
-      <button class="deconnexion" type="button" (click)="deconnecter()">Se déconnecter</button>
-    } @else {
-      <a routerLink="/connexion" routerLinkActive="navigation__lien--actif">Connexion</a>
-      <a routerLink="/inscription" routerLinkActive="navigation__lien--actif">Créer un compte</a>
-    }
-  </nav>
-</header>
+<div class="app-shell">
+  <header class="barre">
+    <div class="barre__conteneur">
+      <a
+        class="marque"
+        [routerLink]="authentification.estAuthentifie() ? '/groupes' : '/'"
+        aria-label="Qui Doit Quoi, accueil"
+      >
+        <img class="marque__logo" src="/logo.png" alt="" aria-hidden="true" />
+        <span class="marque__texte">
+          <span class="marque__nom">Qui Doit Quoi</span>
+          <span class="marque__signature">les comptes en commun</span>
+        </span>
+      </a>
 
-<main class="contenu">
-  <router-outlet />
-</main>
+      <nav class="navigation" aria-label="Navigation principale">
+        @if (authentification.utilisateur(); as utilisateur) {
+          <a
+            class="navigation__lien"
+            routerLink="/groupes"
+            routerLinkActive="navigation__lien--actif"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M3 8.5 10 3l7 5.5V17h-5v-5H8v5H3z" stroke-width="1.6" />
+            </svg>
+            Groupes
+          </a>
+          <a
+            class="navigation__lien"
+            routerLink="/profil"
+            routerLinkActive="navigation__lien--actif"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <circle cx="10" cy="6.5" r="3" stroke-width="1.6" />
+              <path d="M4 17c.4-3 2.4-4.5 6-4.5s5.6 1.5 6 4.5" stroke-width="1.6" />
+            </svg>
+            Profil
+          </a>
+          <span class="navigation__courriel">
+            {{ utilisateur.email }}
+          </span>
+          <button
+            class="navigation__bouton navigation__bouton--sortir"
+            type="button"
+            (click)="deconnecter()"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M8 3H4v14h4M11 6l4 4-4 4m4-4H7" stroke-width="1.7" />
+            </svg>
+            <span class="navigation__texte-bouton">Quitter</span>
+          </button>
+        } @else {
+          <a
+            class="navigation__lien"
+            routerLink="/connexion"
+            routerLinkActive="navigation__lien--actif"
+            >Connexion</a
+          >
+          <a class="navigation__bouton navigation__bouton--inscription" routerLink="/inscription">
+            Créer un compte
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M4 10h11m-4-4 4 4-4 4" stroke-width="1.7" />
+            </svg>
+          </a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenu-principal">
+    <router-outlet />
+  </main>
+</div>

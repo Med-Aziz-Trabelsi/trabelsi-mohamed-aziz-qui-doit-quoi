@@ -1,17 +1,25 @@
 <article class="carte">
+  <span class="carte__ornement" aria-hidden="true"></span>
   <div class="carte__contenu">
-    <h2>
-      <a [routerLink]="['/groupes', groupe.id]">{{ groupe.nom }}</a>
+    <p class="carte__rubrique">Carnet partagé</p>
+    <h2 class="carte__titre">
+      <a class="carte__lien" [routerLink]="['/groupes', groupe.id]">
+        {{ groupe.nom }}
+      </a>
     </h2>
-    <p>{{ groupe.description || 'Aucune description.' }}</p>
-    <span class="devise">{{ groupe.devise }}</span>
+    <p class="carte__description">
+      {{ groupe.description || 'Aucune description.' }}
+    </p>
+    <span class="devise">
+      {{ groupe.devise }}
+    </span>
   </div>
   @if (groupe.peutAdministrer) {
     <div class="carte__actions" aria-label="Actions sur le groupe">
-      <a class="action action--secondaire" [routerLink]="['/groupes', groupe.id, 'modifier']">
+      <a class="bouton bouton--pale" [routerLink]="['/groupes', groupe.id, 'modifier']">
         Modifier
       </a>
-      <button class="action action--danger" type="button" (click)="supprimer.emit(groupe)">
+      <button class="bouton bouton--danger" type="button" (click)="supprimer.emit(groupe)">
         Supprimer
       </button>
     </div>

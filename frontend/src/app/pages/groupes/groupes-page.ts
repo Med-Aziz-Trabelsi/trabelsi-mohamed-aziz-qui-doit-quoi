@@ -11,7 +11,7 @@ import { DialogueConfirmation } from '../../partage/composants/dialogue-confirma
   standalone: true,
   imports: [CarteGroupe, DialogueConfirmation, RouterLink],
   templateUrl: './groupes-page.html',
-  styleUrl: './groupes-page.scss'
+  styleUrl: './groupes-page.scss',
 })
 export class GroupesPage {
   private readonly groupeService = inject(GroupeService);
@@ -35,7 +35,7 @@ export class GroupesPage {
     this.groupeService.supprimer(groupe.id).subscribe({
       next: () => this.groupeASupprimer.set(null),
       error: (erreur: unknown) =>
-        this.erreur.set(messageErreurApi(erreur, 'La suppression du groupe a échoué.'))
+        this.erreur.set(messageErreurApi(erreur, 'La suppression du groupe a échoué.')),
     });
   }
 
@@ -45,7 +45,7 @@ export class GroupesPage {
       error: (erreur: unknown) => {
         this.erreur.set(messageErreurApi(erreur, 'Le chargement des groupes a échoué.'));
         this.chargement.set(false);
-      }
+      },
     });
   }
 }

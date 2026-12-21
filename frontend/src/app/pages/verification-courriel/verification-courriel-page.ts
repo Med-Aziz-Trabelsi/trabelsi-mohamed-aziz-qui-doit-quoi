@@ -10,7 +10,7 @@ import { AuthentificationService } from '../../core/services/authentification.se
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './verification-courriel-page.html',
-  styleUrl: '../courriel-action-page.scss',
+  styleUrl: './verification-courriel-page.scss',
 })
 export class VerificationCourrielPage implements OnInit {
   private readonly formulaireBuilder = inject(FormBuilder);

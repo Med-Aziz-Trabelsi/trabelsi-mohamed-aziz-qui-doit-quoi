@@ -1,93 +1,218 @@
-<section class="authentification" aria-labelledby="titre-authentification">
-  <p class="surtitre">Qui Doit Quoi</p>
-  <h1 id="titre-authentification">
-    {{ inscription() ? 'Créer un compte' : 'Connexion' }}
-  </h1>
-  <p class="description">
-    {{
-      inscription()
-        ? 'Créez un compte pour organiser vos groupes et partager les dépenses.'
-        : 'Connectez-vous pour retrouver vos groupes et leurs dépenses.'
-    }}
-  </p>
-
-  @if (erreur()) {
-    <p class="alerte" role="alert">{{ erreur() }}</p>
-  }
-
-  <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
-    @if (inscription()) {
-      <label for="nomUtilisateur">Nom d’utilisateur</label>
-      <input
-        id="nomUtilisateur"
-        type="text"
-        formControlName="nomUtilisateur"
-        autocomplete="username"
-        minlength="3"
-        maxlength="30"
-        required
-      />
-      @if (
-        formulaire.controls.nomUtilisateur.touched && formulaire.controls.nomUtilisateur.invalid
-      ) {
-        <p class="erreur-champ">
-          Choisissez un nom de 3 à 30 caractères : lettres, chiffres, points, tirets ou
-          soulignements.
-        </p>
-      }
-    }
-
-    <label for="email">Adresse courriel</label>
-    <input
-      id="email"
-      type="email"
-      formControlName="email"
-      autocomplete="email"
-      maxlength="254"
-      required
-    />
-    @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
-      <p class="erreur-champ">Saisissez une adresse courriel valide.</p>
-    }
-
-    <label for="motDePasse">Mot de passe</label>
-    <input
-      id="motDePasse"
-      type="password"
-      formControlName="motDePasse"
-      [attr.autocomplete]="inscription() ? 'new-password' : 'current-password'"
-      [attr.minlength]="inscription() ? 12 : null"
-      maxlength="64"
-      required
-    />
-    @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
-      <p class="erreur-champ">
+<section class="page-authentification" aria-labelledby="titre-authentification">
+  <div class="authentification">
+    <div class="authentification__formulaire">
+      <p class="authentification__rubrique">Qui Doit Quoi</p>
+      <h1 id="titre-authentification" class="authentification__titre">
+        {{ inscription() ? 'Créer un compte' : 'Connexion' }}
+      </h1>
+      <p class="authentification__intro">
         {{
           inscription()
-            ? 'Le mot de passe doit comporter au moins 12 caractères.'
-            : 'Saisissez votre mot de passe.'
+            ? 'Créez un compte pour organiser vos groupes et partager les dépenses.'
+            : 'Connectez-vous pour retrouver vos groupes et leurs dépenses.'
         }}
       </p>
-    }
 
-    <button class="bouton" type="submit" [disabled]="envoiEnCours()">
-      {{
-        envoiEnCours() ? 'Veuillez patienter…' : inscription() ? 'Créer mon compte' : 'Se connecter'
-      }}
-    </button>
-  </form>
+      @if (erreur()) {
+        <p class="alerte" role="alert">{{ erreur() }}</p>
+      }
 
-  <p class="lien-alternatif">
-    {{ inscription() ? 'Vous avez déjà un compte ?' : 'Vous n’avez pas encore de compte ?' }}
-    <a [routerLink]="inscription() ? '/connexion' : '/inscription'">
-      {{ inscription() ? 'Se connecter' : 'Créer un compte' }}
-    </a>
-  </p>
-  @if (!inscription()) {
-    <p class="lien-alternatif">
-      <a routerLink="/mot-de-passe-oublie">Mot de passe oublié ?</a>
-      <span aria-hidden="true"> · </span>
-      <a routerLink="/verification-courriel">Renvoyer le lien de vérification</a>
-    </p>
-  }
+      <form
+        class="authentification__champs"
+        [formGroup]="formulaire"
+        (ngSubmit)="soumettre()"
+        novalidate
+      >
+        @if (inscription()) {
+          <label for="nomUtilisateur" class="authentification__label"> Nom d’utilisateur </label>
+          <input
+            id="nomUtilisateur"
+            class="champ"
+            type="text"
+            formControlName="nomUtilisateur"
+            autocomplete="username"
+            minlength="3"
+            maxlength="30"
+            required
+          />
+          @if (
+            formulaire.controls.nomUtilisateur.touched && formulaire.controls.nomUtilisateur.invalid
+          ) {
+            <p class="erreur-champ">
+              Choisissez un nom de 3 à 30 caractères : lettres, chiffres, points, tirets ou
+              soulignements.
+            </p>
+          }
+        }
+
+        <label for="email" class="authentification__label">Adresse courriel</label>
+        <input
+          id="email"
+          class="champ"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        />
+        @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
+          <p class="erreur-champ">Saisissez une adresse courriel valide.</p>
+        }
+
+        <label for="motDePasse" class="authentification__label">Mot de passe</label>
+        <input
+          id="motDePasse"
+          class="champ"
+          type="password"
+          formControlName="motDePasse"
+          [attr.autocomplete]="inscription() ? 'new-password' : 'current-password'"
+          [attr.minlength]="inscription() ? 12 : null"
+          maxlength="64"
+          required
+        />
+        @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
+          <p class="erreur-champ">
+            {{
+              inscription()
+                ? 'Le mot de passe doit comporter au moins 12 caractères.'
+                : 'Saisissez votre mot de passe.'
+            }}
+          </p>
+        }
+
+        <button
+          class="bouton bouton--principal authentification__envoyer"
+          type="submit"
+          [disabled]="envoiEnCours()"
+        >
+          {{
+            envoiEnCours()
+              ? 'Veuillez patienter…'
+              : inscription()
+                ? 'Créer mon compte'
+                : 'Se connecter'
+          }}
+          <svg aria-hidden="true" viewBox="0 0 20 20">
+            <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke-width="1.7" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="authentification__bas">
+        {{ inscription() ? 'Vous avez déjà un compte ?' : 'Vous n’avez pas encore de compte ?' }}
+        <a class="lien-texte" [routerLink]="inscription() ? '/connexion' : '/inscription'">
+          {{ inscription() ? 'Se connecter' : 'Créer un compte' }}
+        </a>
+      </p>
+      @if (!inscription()) {
+        <p class="authentification__liens">
+          <a class="lien-texte" routerLink="/mot-de-passe-oublie">Mot de passe oublié ?</a>
+          <span aria-hidden="true">·</span>
+          <a class="lien-texte" routerLink="/verification-courriel"
+            >Renvoyer le lien de vérification</a
+          >
+        </p>
+      }
+    </div>
+
+    <aside class="authentification__illustration">
+      <div
+        class="authentification__ornement authentification__ornement--grand"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="authentification__ornement authentification__ornement--petit"
+        aria-hidden="true"
+      ></div>
+      <svg
+        role="img"
+        aria-label="Illustration d’un carnet de comptes avec un itinéraire"
+        viewBox="0 0 300 300"
+        class="authentification__dessin"
+      >
+        <path
+          d="M45 73c42-39 97-40 132-12 44-27 90-2 92 44 3 55-16 115-51 141-41 30-102 21-134-3C36 226 13 111 45 73Z"
+          fill="#dbe8de"
+        />
+        <g transform="rotate(-7 151 151)">
+          <rect x="69" y="45" width="166" height="213" rx="9" fill="#1b2b3a" />
+          <rect x="62" y="38" width="166" height="213" rx="9" fill="#fffaf1" />
+          <path d="M71 38h148a9 9 0 0 1 9 9v35H62V47a9 9 0 0 1 9-9Z" fill="#dd6245" />
+          <text
+            x="84"
+            y="65"
+            fill="#fffaf1"
+            font-family="Segoe UI, sans-serif"
+            font-size="8"
+            font-weight="700"
+            letter-spacing="1.5"
+          >
+            CARNET COMMUN
+          </text>
+          <text
+            x="84"
+            y="108"
+            fill="#1b2b3a"
+            font-family="Georgia, serif"
+            font-size="22"
+            font-weight="600"
+          >
+            À plusieurs,
+          </text>
+          <text
+            x="84"
+            y="132"
+            fill="#1b2b3a"
+            font-family="Georgia, serif"
+            font-size="22"
+            font-weight="600"
+          >
+            c’est plus
+          </text>
+          <text
+            x="84"
+            y="156"
+            fill="#1b2b3a"
+            font-family="Georgia, serif"
+            font-size="22"
+            font-weight="600"
+          >
+            simple.
+          </text>
+          <path d="M88 176v47" stroke="#d8cdb8" stroke-dasharray="2 4" stroke-width="2" />
+          <circle cx="88" cy="181" r="4" fill="#e7b84b" />
+          <circle cx="88" cy="202" r="4" fill="#155e63" />
+          <circle cx="88" cy="223" r="4" fill="#dd6245" />
+          <path
+            d="M101 181h85m-85 21h68m-68 21h78"
+            stroke="#626c70"
+            stroke-linecap="round"
+            stroke-width="3"
+          />
+        </g>
+        <circle cx="251" cy="222" r="22" fill="#e7b84b" />
+        <path
+          d="m242 222 6 6 12-14"
+          fill="none"
+          stroke="#1b2b3a"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="3"
+        />
+      </svg>
+      <div class="authentification__message">
+        <p class="authentification__surtitre">Un espace à vous</p>
+        <p class="authentification__promesse">
+          {{
+            inscription()
+              ? 'Votre prochain projet commence ici.'
+              : 'Retrouvez le fil de vos groupes.'
+          }}
+        </p>
+        <p class="authentification__details">
+          Les dépenses sont plus faciles à suivre quand tout le monde partage le même carnet.
+        </p>
+      </div>
+    </aside>
+  </div>
 </section>

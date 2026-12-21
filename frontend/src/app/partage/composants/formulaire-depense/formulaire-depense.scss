@@ -1,137 +1,105 @@
-.formulaire {
+.formulaire-depense {
   display: grid;
-  gap: 12px;
-  padding: clamp(20px, 4vw, 32px);
-  border: 1px solid var(--ligne);
-  border-top: 5px solid var(--corail);
-  border-radius: 8px var(--rayon-carte) var(--rayon-carte) var(--rayon-carte);
-  background: var(--surface);
-  box-shadow: var(--ombre-douce);
-}
-
-label {
-  display: grid;
-  gap: 7px;
-  color: var(--encre);
-  font-weight: 600;
-}
-
-input:not([type='checkbox']),
-select {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--ligne);
-  border-radius: var(--rayon-petit);
-  background: var(--surface);
-  color: var(--encre);
-  font: inherit;
-}
-
-input:not([type='checkbox']):focus-visible,
-select:focus-visible {
-  border-color: var(--teal);
+  gap: 1.25rem;
+  border: 1px solid rgb(27 43 58 / 10%);
+  border-top: 4px solid var(--color-coral);
+  border-radius: 0 1.5rem 0 0;
+  padding: 1.25rem;
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-paper);
 }
 
 .ligne {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 1rem;
 }
 
-fieldset {
+.erreur-champ {
+  margin-top: -0.75rem;
+}
+
+.aide-champ {
+  margin-top: -0.75rem;
+  color: rgb(27 43 58 / 60%);
+  font-size: 0.875rem;
+}
+
+.participants {
+  border: 1px solid rgb(27 43 58 / 15%);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background-color: rgb(243 234 216 / 40%);
+}
+
+.participants legend {
+  padding: 0 0.5rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.participants__liste {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
-  padding: 14px;
-  border: 1px solid var(--ligne);
-  border-radius: var(--rayon-petit);
-  background: var(--surface);
-}
-
-legend {
-  padding: 0 6px;
-  color: var(--encre);
-  font-weight: 600;
+  gap: 0.5rem;
 }
 
 .participant {
   display: inline-flex;
+  min-height: 2.75rem;
   align-items: center;
-  gap: 8px;
-  font-weight: 400;
+  gap: 0.5rem;
+  border: 1px solid rgb(27 43 58 / 15%);
+  border-radius: 9999px;
+  padding: 0 1rem;
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
-.participant input {
-  accent-color: var(--teal);
+.participant:has(:checked) {
+  border-color: var(--color-sea);
+  background-color: var(--color-sea-soft);
+  color: var(--color-sea-deep);
 }
 
-.aide,
-.erreur-champ {
-  margin: 0;
-  font-size: 0.9rem;
-}
-
-.aide {
-  color: var(--encre-discrete);
-}
-
-.erreur-champ,
-.erreur-api {
-  color: var(--erreur);
-}
-
-.erreur-api {
-  margin: 4px 0;
-  padding: 12px;
-  border-left: 4px solid var(--corail);
-  border-radius: var(--rayon-petit);
-  background: var(--surface-corail);
+.participant__case {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-sea);
 }
 
 .actions {
   display: flex;
+  flex-direction: column-reverse;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid rgb(27 43 58 / 10%);
+  padding-top: 1.25rem;
 }
 
-.bouton {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 10px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
+@media (min-width: 40rem) {
+  .formulaire-depense {
+    padding: 2rem;
+  }
 
-.bouton:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.bouton--secondaire {
-  background: var(--surface-teal);
-  color: var(--teal-fonce);
-}
-
-.bouton--principal {
-  background: var(--teal);
-  color: #fff;
-  box-shadow: 3px 3px 0 var(--citron);
-}
-
-.bouton--principal:hover {
-  background: var(--teal-fonce);
-}
-
-@media (max-width: 600px) {
   .ligne {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .participants {
+    padding: 1.25rem;
   }
 
   .actions {
-    align-items: stretch;
-    flex-direction: column-reverse;
+    flex-direction: row;
   }
 }

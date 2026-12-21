@@ -1,21 +1,42 @@
-<section class="courriel-action" aria-labelledby="titre-nouveau-mot-de-passe">
-  <p class="surtitre">Sécurité du compte</p>
-  <h1 id="titre-nouveau-mot-de-passe">Choisir un nouveau mot de passe</h1>
+<section
+  class="courriel-action courriel-action--nouveau-mot-de-passe"
+  aria-labelledby="titre-nouveau-mot-de-passe"
+>
+  <span class="courriel-action__icone" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M6 10V7a6 6 0 0 1 12 0v3m-13 0h14v11H5zM12 14v3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.6"
+      />
+    </svg>
+  </span>
+  <p class="courriel-action__rubrique">Sécurité du compte</p>
+  <h1 id="titre-nouveau-mot-de-passe" class="courriel-action__titre">
+    Choisir un nouveau mot de passe
+  </h1>
 
   @if (erreur()) {
     <p class="alerte" role="alert">{{ erreur() }}</p>
   }
   @if (succes()) {
-    <p class="succes" role="status">
-      Le mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.
-    </p>
-    <a class="bouton" routerLink="/connexion">Aller à la connexion</a>
+    <p class="succes">Le mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.</p>
+    <a class="bouton bouton--principal courriel-action__envoyer" routerLink="/connexion"
+      >Aller à la connexion</a
+    >
   } @else if (jetonPresent) {
-    <p class="description">Choisissez un mot de passe d’au moins 12 caractères.</p>
-    <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
-      <label for="nouveauMotDePasse">Nouveau mot de passe</label>
+    <p class="courriel-action__description">Choisissez un mot de passe d’au moins 12 caractères.</p>
+    <form
+      class="courriel-action__form"
+      [formGroup]="formulaire"
+      (ngSubmit)="soumettre()"
+      novalidate
+    >
+      <label for="nouveauMotDePasse" class="courriel-action__label">Nouveau mot de passe</label>
       <input
         id="nouveauMotDePasse"
+        class="champ"
         type="password"
         formControlName="nouveauMotDePasse"
         autocomplete="new-password"
@@ -30,9 +51,12 @@
         <p class="erreur-champ">Le mot de passe doit comporter entre 12 et 64 caractères.</p>
       }
 
-      <label for="confirmationMotDePasse">Confirmer le nouveau mot de passe</label>
+      <label for="confirmationMotDePasse" class="courriel-action__label">
+        Confirmer le nouveau mot de passe
+      </label>
       <input
         id="confirmationMotDePasse"
+        class="champ"
         type="password"
         formControlName="confirmationMotDePasse"
         autocomplete="new-password"
@@ -52,11 +76,17 @@
         <p class="erreur-champ">Les mots de passe ne correspondent pas.</p>
       }
 
-      <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+      <button
+        class="bouton bouton--principal courriel-action__envoyer"
+        type="submit"
+        [disabled]="envoiEnCours()"
+      >
         {{ envoiEnCours() ? 'Veuillez patienter…' : 'Réinitialiser le mot de passe' }}
       </button>
     </form>
   }
 
-  <p class="lien-alternatif"><a routerLink="/connexion">Retour à la connexion</a></p>
+  <p class="courriel-action__retour">
+    <a class="lien-texte" routerLink="/connexion">Retour à la connexion</a>
+  </p>
 </section>

@@ -11,7 +11,7 @@ import { motsDePasseConcordants } from '../../core/validateurs/mots-de-passe-con
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './reinitialisation-mot-de-passe-page.html',
-  styleUrl: '../courriel-action-page.scss',
+  styleUrl: './reinitialisation-mot-de-passe-page.scss',
 })
 export class ReinitialisationMotDePassePage {
   private readonly formulaireBuilder = inject(FormBuilder);
