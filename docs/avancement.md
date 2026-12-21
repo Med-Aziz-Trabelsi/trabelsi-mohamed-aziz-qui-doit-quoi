@@ -109,6 +109,18 @@
 - Identifiants de démonstration conservés uniquement dans `docs/comptes-demo.local.md`, ignoré par Git; aucun secret n'est ajouté aux documents suivis.
 - Vérifications réussies : connexion locale, lecture authentifiée des groupes et soldes, Swagger et OpenAPI en HTTP 200, Prettier sur les guides, `git diff --check` et exclusion Git du fichier local.
 
+## Phase 20 — Démarrage local sans secrets réels
+
+- La configuration Compose fournit des valeurs de démonstration fictives pour démarrer depuis un clone propre sans fichier `.env` obligatoire; un `.env` local peut les remplacer.
+- La documentation distingue le démarrage sans configuration (Mailpit) de la configuration Gmail facultative, qui nécessite des identifiants privés fournis séparément par chaque clone.
+- Les paramètres PostgreSQL personnalisés sont repris par le backend lorsque les variables Spring correspondantes ne sont pas définies.
+- Mailpit est configuré comme SMTP local de capture afin de tester la vérification d'adresse et la récupération sans compte Gmail ni secret.
+- L'application, l'API et l'interface Mailpit sont liées à `127.0.0.1` uniquement; aucune donnée de compte ou clé réelle n'est publiée dans les fichiers suivis.
+- Vérification depuis une configuration d'environnement vide : résolution Compose, construction des images backend et frontend, état sain de PostgreSQL/backend et réponses HTTP 200 du frontend, de la santé API et de Mailpit.
+- Parcours d'inscription vérifié en HTTP 202; le message de confirmation a été capturé par Mailpit. Les conteneurs et le volume PostgreSQL isolé de test ont ensuite été supprimés; les données locales existantes n'ont pas été touchées.
+- Le build frontend signale deux dépassements du budget d'avertissement SCSS déjà documentés; la construction réussit. Les tests unitaires n'ont pas été exécutés dans cette validation Docker.
+- Gmail réel n'a pas été testé : chaque clone doit fournir ses propres identifiants SMTP privés dans son `.env`.
+
 ## Points a suivre
 
 - Le tableau GitHub Project est configuré; les phases 1 à 4 sont suivies par des Issues dédiées.
