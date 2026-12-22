@@ -395,3 +395,17 @@
 3. **Comment le logo est-il servi ?**
 
    Le logo est un asset local du frontend; l'interface ne dépend d'aucune ressource distante pour l'afficher.
+
+## Phase 20 — Configuration locale et secrets
+
+1. **Pourquoi un clone peut-il démarrer sans recevoir le fichier `.env` de l'auteur ?**
+
+   Docker Compose dispose de valeurs fictives réservées à la démonstration locale. Chaque développeur peut créer son propre `.env` ignoré par Git pour remplacer ces valeurs; les identifiants, secrets JWT, mots de passe SMTP et données PostgreSQL réels ne sont jamais partagés dans le dépôt.
+
+2. **Comment tester les courriels de vérification sans divulguer un mot de passe Gmail ?**
+
+   La configuration Compose par défaut dirige les messages vers Mailpit, accessible sur le poste à `http://localhost:8025`. Pour tester un vrai fournisseur, chaque poste configure son compte SMTP et son secret dans son propre `.env`; ces valeurs ne sont pas publiées.
+
+3. **Pourquoi Gmail n'est-il pas configuré automatiquement dans un clone ?**
+
+   Le dépôt fournit les paramètres SMTP publics, mais pas les identifiants du compte. Sans `.env`, Compose utilise Mailpit; chaque clone doit fournir son propre nom d'utilisateur et son mot de passe d'application Gmail dans son fichier local ignoré par Git. Publier l'adresse seule ne permet pas de s'authentifier ni d'envoyer des messages.

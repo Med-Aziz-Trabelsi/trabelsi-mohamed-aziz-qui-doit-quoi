@@ -178,3 +178,13 @@
 - **Swagger :** montrer la connexion publique, l'autorisation Bearer puis une lecture protégée des groupes et soldes; garder le jeton hors des captures et de l'historique partagé.
 - **Signaux :** présenter `GroupesPage` pour l'état de chargement et d'erreur. Distinguer les signaux d'état de la détection zoneless activée par défaut en Angular 21; `HttpClient` et RxJS restent responsables des requêtes réseau.
 - **Compétences :** décrire les pratiques et compétences mobilisées avec l'assistance IA, sans présenter les consignes du skill comme une preuve d'apprentissage autonome de l'agent.
+
+## Phase 20 — Démarrage local reproductible
+
+- **Démarrage clone propre :** fournir des valeurs de démonstration fictives par défaut dans Compose afin que `docker compose up --build` ne dépende pas de la présence d'un `.env`; un `.env` local demeure prioritaire pour personnaliser les paramètres.
+- **Compte initial :** garder uniquement les identifiants fictifs du compte de démonstration dans la configuration publique; les comptes réels, leurs mots de passe et les bases locales ne sont jamais exportés du poste ni ajoutés au dépôt.
+- **Courriels :** utiliser Mailpit local par défaut pour capturer les courriels d'inscription et de récupération; Gmail reste une option explicitement configurée dans le `.env` de chaque poste.
+- **Configuration Gmail publiée :** conserver dans le README les paramètres SMTP non secrets et un exemple à compléter localement; ne jamais publier l'adresse privée ou le mot de passe d'application. Une adresse d'expéditeur publique ne fournit pas les droits d'authentification Gmail.
+- **Variables PostgreSQL :** faire reprendre au backend les valeurs `POSTGRES_DB`, `POSTGRES_USER` et `POSTGRES_PASSWORD` lorsque leurs équivalents Spring ne sont pas définis, pour éviter une divergence avec une configuration `.env` partielle.
+- **Réseau :** lier les ports publiés à `127.0.0.1` pour limiter l'environnement de démonstration au poste local; tout déploiement accessible à d'autres utilisateurs exige une configuration et des secrets propres.
+- **Vérification :** valider la configuration, les builds et les parcours locaux avec un fichier d'environnement vide pour simuler un clone propre; les identifiants Gmail réels ne font pas partie du smoke test et restent propres à chaque poste.

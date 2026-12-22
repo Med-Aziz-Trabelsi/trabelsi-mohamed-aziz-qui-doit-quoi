@@ -61,20 +61,23 @@ Set-Location backend
 
 ## Lancement avec Docker Compose
 
-Depuis la racine du dépôt, créer le fichier local d'environnement à partir du modèle :
+Prérequis : Docker Desktop (ou Docker Engine) doit être démarré, avec Docker Compose v2. La construction récupère des images et dépendances; une connexion Internet et les accès aux registres Docker, Maven et npm sont donc nécessaires si ces éléments ne sont pas déjà en cache. Les ports locaux `4200`, `5000` et `8025` doivent être disponibles.
+
+Depuis la racine du dépôt, un clone propre démarre sans créer de fichier `.env` :
 
 ```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up --build
 ```
 
-Les valeurs du modèle sont fictives. Modifier les identifiants dans `.env` pour l'environnement local; ce fichier est ignoré par Git.
-Le backend exige `APP_ADMIN_EMAIL`, `APP_ADMIN_PASSWORD` (au moins 12 caractères) et `APP_JWT_SECRET` (au moins 32 octets UTF-8); `APP_JWT_EXPIRATION_SECONDS` règle la durée de validité du jeton et vaut 3600 par défaut. L'administrateur est créé si son adresse n'existe pas déjà; son mot de passe est appliqué à la création seulement. Les groupes historiques sans propriétaire sont alors attribués à cet administrateur. Modifier le secret JWT invalide les jetons déjà émis.
-Si `.env` a été créé avant l'ajout de l'authentification, reporter ces nouvelles variables depuis `.env.example` sans remplacer les identifiants de base de données existants.
-La vérification des nouvelles inscriptions et la récupération du mot de passe nécessitent un serveur SMTP. Pour Gmail, configurez le compte de test avec `smtp.gmail.com` sur le port `587`, authentification et STARTTLS obligatoires. L'adresse `APP_EMAIL_FROM` doit correspondre à `MAIL_USERNAME`.
+Compose utilise par défaut des valeurs de démonstration fictives adaptées à un usage local. Les ports de l'application, de l'API et de Mailpit sont liés à `127.0.0.1`; ils ne sont pas publiés sur le réseau local. Le compte administrateur initial utilise les valeurs fictives de `.env.example`; ne réutilisez pas ces valeurs pour un déploiement ou un serveur accessible à d'autres personnes.
 
-Google exige la validation en deux étapes pour créer un mot de passe d'application. Créez-en un pour un compte Gmail de test et placez-le uniquement dans le fichier `.env` local; retirez les espaces affichés par Google. N'utilisez pas le mot de passe normal du compte et ne copiez jamais le mot de passe d'application dans le code, un commit ou une conversation.
+Les courriels de vérification et de récupération sont capturés localement par Mailpit, accessible sur <http://localhost:8025>. Aucun compte SMTP ni secret n'est requis pour essayer ces parcours; les messages ne sont pas transmis à une boîte externe. Le volume PostgreSQL reste nommé `postgres_data` et conserve les données lors de l'arrêt des conteneurs. Les variables `POSTGRES_*` initialisent la base uniquement lors de la création du volume; modifier ces valeurs ne change pas les identifiants d'une base déjà créée. Conserver les identifiants associés à un volume existant et ne pas supprimer ce volume pour résoudre une erreur de connexion.
 
-Exemple de configuration à compléter localement (les marqueurs sont fictifs) :
+`.env.example` est un modèle suivi par Git, mais Compose ne le charge pas automatiquement. Sans `.env`, les valeurs fictives de Compose sont utilisées et Mailpit reste le serveur de courriel. Pour personnaliser un poste, créer `.env` depuis `.env.example` si le fichier n'existe pas, puis modifier les valeurs voulues. Compose charge automatiquement `.env`, qui est ignoré par Git et remplace les valeurs fictives. Les variables `POSTGRES_DB`, `POSTGRES_USER` et `POSTGRES_PASSWORD` sont reprises par le backend par défaut; les variables `SPRING_DATASOURCE_*` ne sont à ajouter que pour remplacer explicitement ce comportement. Ne jamais copier de secrets ou de mots de passe réels dans `.env.example`, le code, une Issue ou une Pull Request.
+
+### SMTP Gmail facultatif
+
+Pour envoyer les courriels vers une boîte Gmail de test plutôt que de les capturer dans Mailpit, configurer uniquement le `.env` local de chaque clone. Le dépôt fournit les paramètres SMTP non secrets ci-dessous; ils ne suffisent pas à s'authentifier. Chaque clone a besoin de son propre `MAIL_USERNAME` et mot de passe d'application. Google exige la validation en deux étapes pour créer un mot de passe d'application. Utiliser un compte de test dédié, ne pas utiliser le mot de passe normal du compte et ne jamais publier le mot de passe d'application. L'adresse `APP_EMAIL_FROM` doit correspondre à `MAIL_USERNAME`. Une adresse courriel publiée n'autorise pas l'envoi à partir du compte et peut recevoir du spam; ne publier qu'une adresse dédiée prévue à cet effet.
 
 ```dotenv
 MAIL_HOST=smtp.gmail.com
@@ -88,14 +91,14 @@ APP_EMAIL_FROM=adresse-de-test@gmail.com
 APP_PUBLIC_BASE_URL=http://localhost:4200
 ```
 
-Si `.env` existe déjà, ajoutez ou modifiez uniquement ces clés sans remplacer les paramètres de la base ni ceux de l'administrateur. Pour tester, inscrivez le compte Gmail de test depuis `/inscription`, ouvrez le lien de vérification reçu, puis utilisez `/mot-de-passe-oublie` pour valider l'envoi et l'utilisation du lien de réinitialisation. Ne testez pas sur le compte administrateur ni sur une adresse personnelle. Redémarrez le backend après toute modification de `.env` :
+Si `.env` existe déjà, modifier uniquement ces clés sans remplacer les paramètres de la base ni ceux de l'administrateur. Après une modification de `.env`, recréer les services avec :
 
 ```powershell
 docker compose up --build -d backend
 docker compose ps
 ```
 
-Les tests automatisés simulent l'expéditeur et ne contactent jamais Gmail. Aucun endpoint d'envoi libre n'est exposé : seuls les parcours transactionnels du compte peuvent envoyer un courriel. Sans SMTP valide, les demandes échouent explicitement et aucun compte non vérifié n'est conservé. Les comptes déjà présents restent vérifiés.
+Les tests automatisés simulent l'expéditeur et ne contactent jamais Gmail. Aucun endpoint d'envoi libre n'est exposé : seuls les parcours transactionnels du compte peuvent envoyer un courriel. Sans SMTP externe valide, utilisez la boîte locale Mailpit; l'application continue de démarrer et les tests de vérification peuvent être réalisés sans compte Gmail.
 
 Sources officielles : [mots de passe d'application Google](https://support.google.com/accounts/answer/185833?hl=fr) et [paramètres SMTP Gmail](https://support.google.com/mail/answer/7104828?hl=fr).
 
@@ -118,6 +121,7 @@ Accès locaux :
 - API REST : `http://localhost:5000/api/groupes` (et autres ressources sous `/api`)
 - Swagger UI : `http://localhost:5000/swagger`
 - Santé du backend : `http://localhost:5000/actuator/health`
+- Boîte de réception SMTP locale : `http://localhost:8025`
 
 L'inscription est disponible sur `http://localhost:4200/inscription` et la connexion sur `/connexion`. Une nouvelle inscription doit être confirmée par le lien envoyé par courriel avant la première connexion. La page `/mot-de-passe-oublie` demande un lien de récupération et `/verification-courriel` permet de renvoyer le lien de confirmation. Le jeton de session est conservé uniquement en mémoire dans le navigateur; un rechargement ferme la session. L'administrateur initial, configuré dans `.env`, peut gérer tous les groupes; chaque compte utilisateur ne voit que ses propres groupes. Le formulaire d'inscription ne permet pas de choisir le rôle.
 
